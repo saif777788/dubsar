@@ -2833,7 +2833,7 @@
       if([...document.querySelectorAll('.dbx-doc')].some(c=>!c.checked)){document.getElementById('dbxMsg').innerText='أكمل قائمة المستندات أولاً.';return;}
       if(!(a.fee||a.gov||a.cash)){openInfo(a.name,'محاكاة',`<div style="${box}">✔ تمت تجربة الإجراء. لم يرسل أي شيء.</div>`);return;}
       if(a.gold){if(!gold)return;gold--;}
-      tickets.push({name:a.name,slot:document.getElementById('dbxSlot').value,no:'DEMO-'+(1001+tickets.length),cash:a.cash});try{localStorage.setItem('dbx_t',JSON.stringify(tickets))}catch(e){}
+      tickets.push({name:a.name,slot:document.getElementById('dbxSlot').value,no:'DEMO-'+(1001+tickets.length),cash:a.cash});try{localStorage.setItem('dbx_t',JSON.stringify(tickets))}catch(e){}try{window.dbxNewTrack&&dbxNewTrack(a.name,tickets[tickets.length-1].no)}catch(e){}
       D.show(tickets.length-1);},
     show(k){const t=tickets[k];let cells='';for(let n=0;n<121;n++)cells+=`<i style="width:8px;height:8px;background:${(n*7+k*3)%5<2?'#071120':'#fff'}"></i>`;
       openInfo(t.cash?'رمز دفع تجريبي':'تذكرة تجريبية','غير صالحة للاستخدام في أي دائرة',`<div style="${box}text-align:center;"><strong>${t.name}</strong><br>${t.no} · ${t.slot}<div style="display:grid;grid-template-columns:repeat(11,8px);justify-content:center;margin:8px;">${cells}</div>رسم توضيحي وليس رمز QR حقيقياً</div>`+btn('⭐ تقييم الخدمة','dbx.rate()','btn-soft'));},
@@ -3006,6 +3006,81 @@ function renderAll(){
   document.getElementById('dbxLL').innerText=t('langlbl');document.getElementById('dbxLang').value=lang;
   renderTrack();renderWallet();net();applyLang();}
 renderAll();
+})();
+</script>
+<script>
+/* DUBSAR-ADDON3: pre-visit checker, application tracker, reminders. Demo only; stored in this phone's localStorage. */
+(function(){
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const box='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:8px;line-height:1.9;';
+const btn=(l,c,cls)=>`<button type="button" class="btn ${cls||'btn-soft'}" style="margin:3px 0" onclick="${c}">${l}</button>`;
+const mk=id=>{const d=document.createElement('section');d.className='clean-card';d.id=id;return d};
+const wallet=()=>{try{return JSON.parse(LS.g('dbx_wallet','[]'))}catch(e){return[]}};
+const days=d=>Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+
+/* 1. Pre-visit checker */
+const TX=[
+ {n:'تجديد إجازة السوق',svc:[6,2],fee:'600 د.ع + رسوم مرورية',dur:'1 إلى 3 أيام',docs:[['البطاقة الوطنية','w'],['بطاقة السكن','w'],['إجازة السوق','w'],['نتيجة الفحص الطبي','x'],['تسديد كل الغرامات','x']]},
+ {n:'تجديد سنوية المركبة',svc:[6,2],fee:'600 د.ع + رسوم مرورية',dur:'يوم واحد',docs:[['البطاقة الوطنية','w'],['سنوية المركبة','w'],['تسديد كل الغرامات','x']]},
+ {n:'تجديد جواز السفر',svc:null,fee:'حسب رسم الجوازات',dur:'أسبوع تقريباً',docs:[['البطاقة الوطنية','w'],['بطاقة السكن','w'],['جواز السفر','w'],['صور شخصية','x']]},
+ {n:'بيع مركبة',svc:[7,2],fee:'5,000 د.ع + رسوم رسمية',dur:'يوم إلى يومين',docs:[['البطاقة الوطنية','w'],['بطاقة السكن','w'],['دليل الملكية','x'],['تأييد سكن البائع','x'],['تأييد سكن المشتري','x']]},
+ {n:'تسجيل طالب جديد',svc:[2,0],fee:'1,000 د.ع',dur:'يوم واحد',docs:[['البطاقة الوطنية','w'],['تأييد السكن','x'],['شهادة الميلاد','x']]},
+ {n:'التقديم على التقاعد',svc:[4,0],fee:'600 د.ع',dur:'حسب الجهة',docs:[['البطاقة الوطنية','w'],['الأمر الإداري','x']]},
+ {n:'وكالة عامة',svc:[7,0],fee:'600 د.ع + رسم العدل',dur:'يوم واحد',docs:[['البطاقة الوطنية','w'],['بطاقة السكن','w']]}
+];
+const CEN=[ // fictional demo centers
+ {n:'المركز الرئيسي',c:'مزدحم',cls:'#fef2f2',w:55,t:'بعد 1:00 ظهراً'},
+ {n:'الفرع الشرقي',c:'هادئ',cls:'#ecfdf5',w:10,t:'من 9:00 إلى 11:00 صباحاً'},
+ {n:'الفرع الغربي',c:'متوسط',cls:'#fef3c7',w:30,t:'من 10:00 إلى 12:00'}];
+let txSel=0,manual={};
+function renderCheck(){const el=document.getElementById('dbxCheck');if(!el)return;const x=TX[txSel],have=wallet().map(w=>w.t),
+  ok=x.docs.filter(([d,k])=>k==='w'?have.includes(d):manual[txSel+d]).length;
+  const best=CEN.slice().sort((a,b)=>a.w-b.w)[0];
+  el.innerHTML=`<strong>✅ قبل ما تروح</strong><div style="font-size:11px;color:#526071;margin:2px 0 8px">اعرف المطلوب قبل مراجعتك (بيانات توضيحية)</div>
+  <select id="dbxTx" class="ctrl-select" onchange="dbxTxSel(this.value)">${TX.map((t,i)=>`<option value="${i}"${i==txSel?' selected':''}>${t.n}</option>`).join('')}</select>
+  <div style="${box}margin-top:8px"><strong>المستندات (${ok} من ${x.docs.length})</strong>${x.docs.map(([d,k])=>{const has=k==='w'&&have.includes(d);
+   return `<label style="display:block">${k==='w'?(has?'✔':'❌'):`<input type="checkbox" ${manual[txSel+d]?'checked':''} onchange="dbxMan('${txSel+d}',this.checked)">`} ${d}${k==='w'&&!has?' <span style="color:#b91c1c">(غير موجود في محفظتك)</span>':''}</label>`}).join('')}</div>
+  <div style="${box}"><strong>الكلفة:</strong> ${x.fee}<br><strong>المدة:</strong> ${x.dur}<br><strong>أنسب مركز:</strong> ${best.n} · ${best.t}</div>
+  ${CEN.map(c=>`<div style="${box}background:${c.cls};margin-bottom:4px;display:flex;justify-content:space-between"><span>${c.n}</span><span>${c.c} · ~${c.w} دقيقة انتظار</span></div>`).join('')}
+  <div style="font-weight:800;margin:6px 0;color:${ok===x.docs.length?'#047857':'#b45309'}">${ok===x.docs.length?'✔ أنت جاهز للمراجعة':'⚠️ ينقصك '+(x.docs.length-ok)+' من المستندات'}</div>
+  ${x.svc?btn('احجز الآن','dbx.act('+x.svc[0]+','+x.svc[1]+')','btn-navy'):'<div style="font-size:11px;color:#526071">هذه المعاملة غير متوفرة للحجز في النسخة التجريبية.</div>'}`;}
+window.dbxTxSel=i=>{txSel=+i;renderCheck()};
+window.dbxMan=(k,v)=>{manual[k]=v;renderCheck()};
+
+/* 2. Application tracker */
+const ST=['استُلمت','قيد التدقيق','مراجعة المدير','جاهزة للاستلام'];
+let apps=[];try{apps=JSON.parse(LS.g('dbx_apps','[]'))}catch(e){}
+const save=()=>LS.s('dbx_apps',JSON.stringify(apps));
+function renderApps(){const el=document.getElementById('dbxApps');if(!el)return;
+  el.innerHTML=`<strong>📦 تتبّع معاملاتي</strong><div style="font-size:11px;color:#526071;margin:2px 0 8px">كل حجز تؤكده يظهر هنا (محاكاة)</div>`+
+  (apps.length?apps.map((a,k)=>`<div style="${box}"><strong>${a.n}</strong> · ${a.no}
+   <div style="display:flex;gap:4px;margin:8px 0">${ST.map((s,i)=>`<div style="flex:1;text-align:center;font-size:10px"><div style="height:6px;border-radius:3px;background:${i<=a.st?(a.st===3?'#047857':'#d4af37'):'#e2e8f0'}"></div>${s}</div>`).join('')}</div>
+   <div style="color:${a.st===3?'#047857':'#526071'};font-weight:800">${a.st===3?'🔔 جاهزة: راجع الدائرة بالتذكرة':'الحالة: '+ST[a.st]}</div>
+   ${a.st<3?btn('▶ محاكاة المرحلة التالية','dbxAppAdv('+k+')'):''}${btn('حذف','dbxAppDel('+k+')')}</div>`).join(''):`<div style="${box}">لا توجد معاملات بعد. أكّد حجزاً من خدمات المواطن أو أضف معاملة تجريبية.</div>`)+
+  btn('➕ معاملة تجريبية','dbxNewTrack("معاملة تجريبية","DEMO-"+(2000+Math.floor(Math.random()*900)))');
+  const ev=apps.filter(a=>a.log&&a.log.length).slice(-3).reverse();
+  if(ev.length)el.insertAdjacentHTML('beforeend',`<div style="${box}margin-top:6px"><strong>آخر الإشعارات</strong><br>${ev.map(a=>'🔔 '+a.n+': '+a.log[a.log.length-1]).join('<br>')}</div>`);
+  renderRem();}
+window.dbxNewTrack=(n,no)=>{apps.push({n,no,st:0,log:['استُلمت']});save();renderApps();};
+window.dbxAppAdv=k=>{const a=apps[k];if(a.st<3){a.st++;a.log.push(ST[a.st]);save();try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}renderApps();}};
+window.dbxAppDel=k=>{apps.splice(k,1);save();renderApps();};
+
+/* 3. Reminders */
+function renderRem(){const el=document.getElementById('dbxRem');if(!el)return;const items=[];
+  wallet().forEach(w=>{const n=days(w.d);if(n<0)items.push([0,`⛔ ${w.t} منتهية منذ ${-n} يوم`]);else if(n<=60)items.push([n,`⚠️ ${w.t} تنتهي بعد ${n} يوم`+(w.t==='إجازة السوق'||w.t==='سنوية المركبة'?' <a href="#" onclick="dbx.act(6,2);return false">احجز التجديد</a>':'')]);});
+  apps.filter(a=>a.st===3).forEach(a=>items.push([0,`🔔 ${a.n} جاهزة للاستلام`]));
+  items.sort((a,b)=>a[0]-b[0]);
+  el.style.display=items.length?'block':'none';
+  el.innerHTML=`<strong>🔔 تذكيراتي (${items.length})</strong>`+items.map(i=>`<div style="${box}margin:6px 0 0">${i[1]}</div>`).join('');}
+['dbxWAdd','dbxWDel'].forEach(f=>{const o=window[f];window[f]=function(){o.apply(this,arguments);renderRem();renderCheck();};});
+
+/* mount */
+const rem=mk('dbxRem'),chk=mk('dbxCheckCard'),ap=mk('dbxAppsCard');
+chk.innerHTML='<div id="dbxCheck"></div>';ap.innerHTML='<div id="dbxApps"></div>';rem.style.cssText='background:#fffbeb;border:1px solid #fde68a';
+document.getElementById('dbxAssist').before(rem);
+document.getElementById('dbxAssist').after(chk);
+document.getElementById('dbxTrackCard').after(ap);
+renderCheck();renderApps();
 })();
 </script>
 </body>
