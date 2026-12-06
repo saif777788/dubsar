@@ -2819,7 +2819,7 @@
   ];
   const money=n=>n.toLocaleString('en-US')+' د.ع';
   const box='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:8px;line-height:1.9;';
-  const tickets=[]; let cur=null, gold=20;
+  let tickets=[];try{tickets=JSON.parse(localStorage.getItem('dbx_t')||'[]')}catch(e){} let cur=null, gold=20;
   const btn=(label,call,cls='btn-navy')=>`<button type="button" class="btn ${cls}" style="width:100%;margin-top:6px;" onclick="${call}">${label}</button>`;
   const D=window.dbx={
     open(i){const s=S[i];openInfo(s[0]+' '+s[1],'محاكاة للعرض: اختر الخدمة',s[2].map((a,j)=>btn(a.name,`dbx.act(${i},${j})`,'btn-soft')).join(''));},
@@ -2833,7 +2833,7 @@
       if([...document.querySelectorAll('.dbx-doc')].some(c=>!c.checked)){document.getElementById('dbxMsg').innerText='أكمل قائمة المستندات أولاً.';return;}
       if(!(a.fee||a.gov||a.cash)){openInfo(a.name,'محاكاة',`<div style="${box}">✔ تمت تجربة الإجراء. لم يرسل أي شيء.</div>`);return;}
       if(a.gold){if(!gold)return;gold--;}
-      tickets.push({name:a.name,slot:document.getElementById('dbxSlot').value,no:'DEMO-'+(1001+tickets.length),cash:a.cash});
+      tickets.push({name:a.name,slot:document.getElementById('dbxSlot').value,no:'DEMO-'+(1001+tickets.length),cash:a.cash});try{localStorage.setItem('dbx_t',JSON.stringify(tickets))}catch(e){}
       D.show(tickets.length-1);},
     show(k){const t=tickets[k];let cells='';for(let n=0;n<121;n++)cells+=`<i style="width:8px;height:8px;background:${(n*7+k*3)%5<2?'#071120':'#fff'}"></i>`;
       openInfo(t.cash?'رمز دفع تجريبي':'تذكرة تجريبية','غير صالحة للاستخدام في أي دائرة',`<div style="${box}text-align:center;"><strong>${t.name}</strong><br>${t.no} · ${t.slot}<div style="display:grid;grid-template-columns:repeat(11,8px);justify-content:center;margin:8px;">${cells}</div>رسم توضيحي وليس رمز QR حقيقياً</div>`+btn('⭐ تقييم الخدمة','dbx.rate()','btn-soft'));},
@@ -2850,6 +2850,162 @@
   document.getElementById('courtsCard').before(sec);
   [['ministerialMinistrySelect','screen-ministerial'],['pmMinistrySelect','screen-pm']].forEach(([sel,scr])=>{const d=document.createElement('div');d.style.margin='10px 0';d.innerHTML=btn('💰 العائد المالي للوزارة ودوائرها',`dbx.money('${sel}')`,'btn-green');document.getElementById(scr).appendChild(d);});
   const card=document.querySelector('.sheet-card');card.style.maxHeight='85vh';card.style.overflowY='auto';
+})();
+</script>
+<script>
+/* DUBSAR-ADDON2: demo only. Wallet stores names+dates in this phone's localStorage; nothing is sent. */
+(function(){
+const LS={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=LS.g('dbx_lang','ar'); if(!['ar','ku','en'].includes(lang))lang='ar';
+const N=n=>n;
+const T={
+ trk_title:{ar:'تتبع دورك الحي',ku:'بەدواداچوونی نۆرەکەت',en:'Live queue tracker'},
+ trk_ahead:{ar:n=>`أمامك ${n} ${n==1?'شخص':'أشخاص'}`,ku:n=>`${n} کەس لە پێشتەوەن`,en:n=>`${n} ${n==1?'person':'people'} ahead of you`},
+ trk_wait:{ar:m=>`الوقت المتوقع: ${m} دقيقة`,ku:m=>`کاتی چاوەڕوانکراو: ${m} خولەک`,en:m=>`Expected wait: ${m} min`},
+ trk_travel:{ar:'وقت وصولك للدائرة',ku:'کاتی گەیشتنت بۆ دەزگا',en:'Your travel time'},
+ trk_now:{ar:'🚶 اخرج الآن لتصل في الوقت المناسب',ku:'🚶 ئێستا دەرچۆ بۆ ئەوەی لە کاتی گونجاو بگەیت',en:'🚶 Leave now to arrive on time'},
+ trk_after:{ar:m=>`⏳ ما زال الوقت مبكراً، اخرج بعد ${m} دقيقة`,ku:m=>`⏳ هێشتا زووە، دوای ${m} خولەک دەرچۆ`,en:m=>`⏳ Too early, leave in ${m} min`},
+ trk_turn:{ar:'🔔 حان دورك الآن',ku:'🔔 نۆرەی تۆیە ئێستا',en:'🔔 It is your turn now'},
+ trk_adv:{ar:'▶ محاكاة تقدم الدور',ku:'▶ نمایشی پێشکەوتنی نۆرە',en:'▶ Simulate queue progress'},
+ trk_rem:{ar:'⏰ ذكّرني عند بقاء شخصين',ku:'⏰ کاتێک دوو کەس ماوە بیرم بخەرەوە',en:'⏰ Remind me when 2 are left'},
+ trk_remd:{ar:'✔ سيصلك تنبيه عند بقاء شخصين',ku:'✔ ئاگادارکردنەوەت پێدەگات کاتێک دوو کەس ماون',en:'✔ You will be alerted at 2 people left'},
+ trk_rem2:{ar:'🔔 بقي شخصان فقط قبل دورك',ku:'🔔 تەنها دوو کەس ماون پێش نۆرەکەت',en:'🔔 Only 2 people before you'},
+ trk_note:{ar:'محاكاة: الأرقام توضيحية',ku:'نمایش: ژمارەکان نموونەن',en:'Simulation: numbers are illustrative'},
+ as_title:{ar:'🤖 شنو تريد تسوي؟',ku:'🤖 دەتەوێت چی بکەیت؟',en:'🤖 What do you want to do?'},
+ as_ph:{ar:'مثال: أريد أجدد إجازة السوق',ku:'نموونە: دەمەوێت مۆڵەتی شوفێری نوێ بکەمەوە',en:'e.g. I want to renew my driving licence'},
+ as_go:{ar:'ابحث',ku:'بگەڕێ',en:'Find'},
+ as_open:{ar:'افتح الخدمة',ku:'خزمەتگوزارییەکە بکەرەوە',en:'Open service'},
+ as_none:{ar:'ما فهمت طلبك. جرّب إحدى هذه:',ku:'تێنەگەیشتم. یەکێک لەمانە تاقی بکەرەوە:',en:'I did not understand. Try one of these:'},
+ as_best:{ar:'أقرب خدمة لطلبك:',ku:'نزیکترین خزمەتگوزاری:',en:'Closest service:'},
+ as_ex:{ar:['أجدد إجازة السوق','أريد أبيع سيارتي','حجز دكتور','تسجيل ابني بالمدرسة','أريد أسافر'],ku:['مۆڵەتی شوفێری نوێ بکەمەوە','ئوتومبێلەکەم بفرۆشم','نۆرەی دکتۆر','قوتابخانە بۆ کوڕەکەم','دەمەوێت سەفەر بکەم'],en:['renew driving licence','sell my car','book a doctor','register my son in school','I want to travel']},
+ wl_title:{ar:'🗂️ محفظة المستندات',ku:'🗂️ جزدانی بەڵگەنامەکان',en:'🗂️ Document wallet'},
+ wl_note:{ar:'تحفظ الاسم والتاريخ فقط على هاتفك. لا ترفع صور وثائق ولا أرقاماً.',ku:'تەنها ناو و بەروار لەسەر مۆبایلەکەت دەپارێزرێت. وێنە و ژمارە مەخە.',en:'Only the name and date are kept on your phone. Do not add photos or numbers.'},
+ wl_add:{ar:'إضافة',ku:'زیادکردن',en:'Add'},
+ wl_exp:{ar:n=>`⛔ منتهية منذ ${-n} يوم`,ku:n=>`⛔ بەسەرچووە لە ${-n} ڕۆژ لەمەوبەر`,en:n=>`⛔ Expired ${-n} days ago`},
+ wl_soon:{ar:n=>`⚠️ تنتهي بعد ${n} يوم، احجز الآن`,ku:n=>`⚠️ دوای ${n} ڕۆژ بەسەر دەچێت، ئێستا نۆرە بگرە`,en:n=>`⚠️ Expires in ${n} days, book now`},
+ wl_ok:{ar:n=>`✔ سارية (${n} يوم)`,ku:n=>`✔ کارایە (${n} ڕۆژ)`,en:n=>`✔ Valid (${n} days)`},
+ wl_del:{ar:'حذف',ku:'سڕینەوە',en:'Delete'},
+ wl_empty:{ar:'لا توجد مستندات بعد.',ku:'هیچ بەڵگەنامەیەک نییە.',en:'No documents yet.'},
+ wl_book:{ar:'حجز التجديد',ku:'نۆرەی نوێکردنەوە',en:'Book renewal'},
+ off:{ar:'📴 بدون إنترنت: التذاكر والمستندات المحفوظة متاحة',ku:'📴 بێ ئینتەرنێت: بلیت و بەڵگەکانی پاشەکەوتکراو بەردەستن',en:'📴 Offline: saved tickets and documents are available'},
+ langlbl:{ar:'اللغة',ku:'زمان',en:'Language'}
+};
+const t=(k,...a)=>{const v=(T[k][lang]!==undefined?T[k][lang]:T[k].ar);return typeof v==='function'?v(...a):v};
+const norm=s=>(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ۆ/g,'و');
+const btn=(l,c,cls)=>`<button type="button" class="btn ${cls||'btn-soft'}" style="margin:3px 0" onclick="${c}">${l}</button>`;
+const box='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:8px;line-height:1.9;';
+
+/* ---- Assistant (2) ---- */
+const R=[ // [service,act,keywords]
+ [0,1,['رنين','مفراس','اشعه','سونار','تحليل']],[0,2,['عمليه','جراح','حكومي']],[0,3,['عمليه','اهلي','خاص','مستشفي اهلي']],
+ [0,0,['دكتور','طبيب','عياده','مستشفي','مريض','موعد طبي','صحه','استشاري','مرضت','وجع']],[0,4,['وفاه','متوفي','شهاده وفاه','مات']],
+ [1,0,['جامعه','قبول','معدل','كليه','سادس اعدادي','تقديم جامعي']],
+ [2,0,['مدرسه','تسجيل طالب','ابني','بنتي','ابنتي','طالب','تلميذ']],[2,1,['نقل','تنسيب','مدرسه','حول']],[2,2,['مدير مدرسه','رفع نتائج']],
+ [3,0,['وظيفه','تعيين','درجه وظيفيه','توظيف','شغل','عمل حكومي']],
+ [4,0,['تقاعد','متقاعد','اتقاعد']],[4,1,['اثبات','حياه','راتب التقاعد','راتب']],[4,2,['طريح','فراش','زياره ميدانيه','عاجز']],
+ [5,0,['تمويني','تموينيه','بطاقه تموين','حصه','مفردات','وكيل غذائي']],[5,1,['مولود','وكيل','اضافه طفل','ولاده']],
+ [6,0,['غرامه','مخالفه','غرامات','مروري']],[6,1,['فحص','فحص طبي','سواقه']],
+ [6,2,['اجازه سوق','اجازه سياقه','سنويه','جدد','تجديد','سياره','مركبه','اجازه','سواقه','رخصه']],
+ [7,0,['وكاله','كاتب عدل','تصديق','عقد']],[7,1,['عقار','بيت','دار','ارض','عرصه','ايجار','رهن','بيع بيت','تسجيل عقاري']],
+ [7,2,['بيع سياره','معرض','اشتري سياره','ابيع سياره','بيع مركبه','سيارتي','بيع','ابيع']],[7,3,['محكمه','دعوه','قضيه','قاضي','شكوي قضائيه']],[7,4,['تبليغ','تبليغات']],
+ [8,0,['سفر','مسافر','اسافر','جواز','رحله','طياره','تذكره طيران','سافر']],[8,1,['عوده','رجعت','اياب','رجوع من سفر']],
+ [9,0,['طارئ','مستعجل','كبار السن','ذهبي','استعجال','عاجل']],
+ [10,0,['دفع نقدي','ما عندي بطاقه','كاش','صيرفه','نقدا','ما عندي بطاقة']],
+ [11,0,['هاتف جديد','تلفون جديد','غيرت التلفون','غيرت الهاتف','نقل حساب','موبايل جديد']],
+ [12,0,['امان','معقب','رشوه','واسطه','بصمه']]
+];
+const SVC=['صحتي','جامعتي','المدارس','وظيفتي','تقاعدي','تمويني','مروري','توثيقي','رحلتي','الحجز الذهبي','الدفع النقدي','نقل الجهاز','آليات النظام'];
+function ask(q){q=norm(q);const out=document.getElementById('dbxAnsw');if(!out)return;
+  const sc=R.map(([i,j,ks])=>[ks.reduce((a,k)=>a+(q.includes(norm(k))?(k.length>3?2:1):0),0),i,j]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3);
+  if(!q.trim())return;
+  if(!sc.length){out.innerHTML=`<div style="${box}">${t('as_none')}<br>${T.as_ex[lang].map(x=>`<a href="#" style="margin-inline-end:8px" onclick="dbxAsk(this.innerText);return false">${x}</a>`).join('')}</div>`;return;}
+  out.innerHTML=`<div style="font-size:12px;margin:4px 0">${t('as_best')}</div>`+sc.map(([s,i,j])=>`<div style="${box}display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${SVC[i]}</strong>${btn(t('as_open'),`dbx.act(${i},${j})`,'btn-navy')}</div>`).join('');
+  applyLang(out);}
+window.dbxAsk=q=>{const i=document.getElementById('dbxQ');i.value=q;ask(q)};
+
+/* ---- Queue tracker (1) ---- */
+let rem=false,remFired=false;
+const MY=235,AVG=4;
+const cur=()=>parseInt((document.getElementById('liveCurrentNumber')||{}).innerText,10)||228;
+function renderTrack(){const el=document.getElementById('dbxTrack');if(!el)return;
+  const ahead=Math.max(0,MY-cur()-1),wait=ahead*AVG,tr=+(document.getElementById('dbxTravel')||{value:20}).value||20;
+  const go=ahead===0?t('trk_turn'):(wait<=tr+3?t('trk_now'):t('trk_after',wait-tr-3));
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><strong>${t('trk_title')}</strong><span style="font-size:10px;color:#526071">${t('trk_note')}</span></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0"><div style="${box}margin:0;text-align:center"><strong style="font-size:18px">${t('trk_ahead',ahead)}</strong></div><div style="${box}margin:0;text-align:center"><strong style="font-size:15px">${t('trk_wait',wait)}</strong></div></div>
+   <label style="font-size:12px">${t('trk_travel')}: <select id="dbxTravel" class="ctrl-select" style="display:inline-block;width:auto" onchange="dbxTrackUpd()">${[10,20,30,45].map(m=>`<option value="${m}"${m==tr?' selected':''}>${m} ${lang=='en'?'min':lang=='ku'?'خولەک':'دقيقة'}</option>`).join('')}</select></label>
+   <div style="${box}margin-top:8px;font-weight:800;background:${ahead===0?'#fef3c7':'#ecfdf5'}">${go}</div>
+   <div id="dbxRemMsg" style="font-size:12px;color:#047857"></div>
+   ${btn(t('trk_adv'),'dbxTrackAdv()','btn-navy')}${btn(t('trk_rem'),'dbxRemind()')}`;
+  if(rem)document.getElementById('dbxRemMsg').innerText=t('trk_remd');}
+window.dbxTrackUpd=renderTrack;
+window.dbxRemind=()=>{rem=true;remFired=false;renderTrack();};
+window.dbxTrackAdv=()=>{const e=document.getElementById('liveCurrentNumber');if(!e)return;const n=cur();if(n>=MY-1)return;e.innerText=n+1;renderTrack();
+  const ahead=MY-(n+1)-1;
+  if(rem&&!remFired&&ahead<=2){remFired=true;document.getElementById('dbxRemMsg').innerText=t('trk_rem2');try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}}
+  if(ahead===0){try{triggerTurnAlert()}catch(x){}}};
+
+/* ---- Wallet (5) ---- */
+const DOCS=['جواز السفر','إجازة السوق','سنوية المركبة','البطاقة الوطنية','بطاقة السكن','أخرى'];
+const RENEW={'إجازة السوق':[6,2],'سنوية المركبة':[6,2]};
+let wal=[];try{wal=JSON.parse(LS.g('dbx_wallet','[]'))}catch(e){}
+const days=d=>Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+function renderWallet(){const el=document.getElementById('dbxWallet');if(!el)return;
+  el.innerHTML=`<strong>${t('wl_title')}</strong><div style="font-size:11px;color:#526071;margin:4px 0 8px">${t('wl_note')}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px"><select id="dbxWT" class="ctrl-select">${DOCS.map(d=>`<option>${d}</option>`).join('')}</select><input id="dbxWD" type="date" class="ctrl-input"><button type="button" class="btn btn-navy" onclick="dbxWAdd()">${t('wl_add')}</button></div>
+  <div style="margin-top:8px">${wal.length?wal.map((w,k)=>{const n=days(w.d),cls=n<0?'#fef2f2':n<=60?'#fef3c7':'#ecfdf5',msg=n<0?t('wl_exp',n):n<=60?t('wl_soon',n):t('wl_ok',n);
+   return `<div style="${box}background:${cls}"><strong>${w.t}</strong> · ${w.d}<br>${msg}<br>${n<=60&&RENEW[w.t]?btn(t('wl_book'),`dbx.act(${RENEW[w.t][0]},${RENEW[w.t][1]})`,'btn-navy')+' ':''}${btn(t('wl_del'),`dbxWDel(${k})`)}</div>`}).join(''):`<div style="${box}">${t('wl_empty')}</div>`}</div>`;
+  applyLang(el);}
+window.dbxWAdd=()=>{const d=document.getElementById('dbxWD').value;if(!d)return;wal.push({t:document.getElementById('dbxWT').value,d});LS.s('dbx_wallet',JSON.stringify(wal));renderWallet();};
+window.dbxWDel=k=>{wal.splice(k,1);LS.s('dbx_wallet',JSON.stringify(wal));renderWallet();};
+
+/* ---- Language (10) ---- */
+const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف (قفل تسلسلي)':['فەرمانبەر (قفڵی زنجیرەیی)','Employee (sequential lock)'],'اللوحة الإدارية':['پانێڵی بەڕێوەبردن','Admin panel'],'اللوحة الوزارية':['پانێڵی وەزاری','Ministry panel'],'رئاسة الوزراء':['سەرۆکایەتی وەزیران','Prime Minister'],
+'دوبسار: النظام الوطني الذكي':['دوبسار: سیستەمی نیشتمانیی زیرەک','Dubsar: The Smart National System'],'سوبر كي':['سوپەر کی','Super Qi'],'الأسرة':['خێزان','Family'],
+'الرئيسية':['سەرەکی','Home'],'الخارطة':['نەخشە','Map'],'تذاكري':['بلیتەکانم','My tickets'],'ملفي':['پەڕگەکەم','My file'],'الشكاوى':['سکاڵاکان','Complaints'],
+'نسخة تجريبية — غير مرتبطة بأي جهة حكومية، والبيانات المعروضة غير حقيقية':['وەشانی تاقیکاری — پەیوەندی بە هیچ لایەنێکی حکومییەوە نییە و زانیارییەکان ڕاستەقینە نین','Demo version — not affiliated with any government body; data shown is not real'],
+'الوزارات والهيئات (أيقونات موحّدة)':['وەزارەت و دامەزراوەکان','Ministries and agencies'],'اضغط على أي وزارة لعرض دوائرها':['کرتە لە هەر وەزارەتێک بکە بۆ بینینی بەشەکانی','Tap a ministry to see its departments'],
+'رقم تذكرتك':['ژمارەی بلیتەکەت','Your ticket number'],'الرقم الجاري':['ژمارەی ئێستا','Current number'],'بانتظار الدور':['چاوەڕێی نۆرە','Waiting for your turn'],'🎫 تذكرة QR':['بلیتی QR','QR ticket'],'تذكرة QR':['بلیتی QR','QR ticket'],
+'خدمات المواطن':['خزمەتگوزارییەکانی هاوڵاتی','Citizen services'],'تذاكري التجريبية':['بلیتە تاقیکارییەکان','My demo tickets'],'إغلاق':['داخستن','Close'],'رجوع':['گەڕانەوە','Back'],
+'صحتي':['تەندروستیم','My Health'],'جامعتي':['زانکۆکەم','My University'],'المدارس':['قوتابخانەکان','Schools'],'وظيفتي':['کارەکەم','My Job'],'تقاعدي':['خانەنشینیم','My Pension'],'تمويني':['کارتی خۆراک','Food ration'],'مروري':['هاتوچۆ','Traffic'],'توثيقي':['بەڵگەنامەکانم','Notary & Justice'],'رحلتي':['گەشتەکەم','My Trip'],'الحجز الذهبي':['حجزی زێڕین','Gold booking'],'الدفع النقدي':['پارەدانی نەقد','Cash payment'],'نقل الجهاز':['گواستنەوەی ئامێر','Device transfer'],'آليات النظام':['میکانیزمی سیستەم','System mechanics'],
+'المحاكم والعدل — بوابة المحاكم الموحّدة':['دادگا و دادوەری — دەروازەی یەکگرتووی دادگاکان','Courts & Justice — unified courts portal'],'الأحوال المدنية والجوازات':['باری شارستانی و پاسپۆرت','Civil status & passports']};
+const PH={'#quickSearchInput':['لە وەزارەت، دادگا، نەخۆشخانە یان خزمەتگوزارییەک بگەڕێ...','Search a ministry, court, hospital or service...']};
+const orig=new WeakMap(),oph={};
+const LEAD=/^[\s\p{Extended_Pictographic}️‍⬅✔✕]*/u,TRAIL=/[\s\p{Extended_Pictographic}️‍⬅✔✕]*$/u;
+let obs;
+function applyLang(root){const idx=lang==='ku'?0:1;if(obs)obs.disconnect();
+  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{let o=orig.get(n);if(o===undefined){o=n.nodeValue;orig.set(n,o);}
+    if(lang==='ar'){if(n.nodeValue!==o)n.nodeValue=o;return;}
+    const a=o.match(LEAD)[0],b=o.match(TRAIL)[0],core=o.slice(a.length,o.length-b.length),r=D[core]||D[(a+core).trim()];
+    n.nodeValue=r?a+r[idx]+b:o;});
+  Object.entries(PH).forEach(([s,v])=>{const e=document.querySelector(s);if(!e)return;if(!(s in oph))oph[s]=e.placeholder;e.placeholder=lang==='ar'?oph[s]:v[idx];});
+  const q=document.getElementById('dbxQ');if(q)q.placeholder=t('as_ph');
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  if(obs)obs.observe(document.body,{childList:true,subtree:true});}
+function setLang(l){lang=l;LS.s('dbx_lang',l);renderAll();}
+window.dbxLang=setLang;
+
+/* ---- Offline (9) ---- */
+function net(){const b=document.getElementById('dbxNet');if(b){b.style.display=navigator.onLine?'none':'block';b.innerText=t('off');}}
+window.addEventListener('online',net);window.addEventListener('offline',net);
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+
+/* ---- Mount ---- */
+const bar=document.createElement('div');bar.id='dbxBar';bar.style.cssText='background:#0f2442;color:#fff;font-size:11px;padding:6px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between';
+bar.innerHTML=`<span id="dbxNet" style="display:none;background:#fef3c7;color:#78350f;border-radius:8px;padding:3px 8px;font-weight:800"></span><label style="margin-inline-start:auto"><span id="dbxLL"></span> <select id="dbxLang" onchange="dbxLang(this.value)" style="border-radius:6px;padding:2px 4px"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label>`;
+document.querySelector('.role-strip').before(bar);
+const mk=(id,html)=>{const d=document.createElement('section');d.className='clean-card';d.id=id;if(html)d.innerHTML=html;return d};
+const as=mk('dbxAssist');const tr=mk('dbxTrack');const wl=mk('dbxWallet');tr.id='dbxTrackCard';tr.innerHTML='<div id="dbxTrack"></div>';wl.innerHTML='';
+document.querySelector('#screen-citizen .search-box').after(as);
+document.getElementById('queueSpotlight').after(tr);
+document.getElementById('servicesCard').after(wl);
+const le=document.getElementById('liveCurrentNumber');if(le)le.innerText='228';
+function renderAll(){
+  as.innerHTML=`<strong>${t('as_title')}</strong><div style="display:flex;gap:6px;margin-top:8px"><input id="dbxQ" class="ctrl-input" style="flex:1" onkeydown="if(event.key==='Enter')dbxAsk(this.value)"><button type="button" class="btn btn-navy" onclick="dbxAsk(document.getElementById('dbxQ').value)">${t('as_go')}</button></div><div id="dbxAnsw"></div>`;
+  document.getElementById('dbxLL').innerText=t('langlbl');document.getElementById('dbxLang').value=lang;
+  renderTrack();renderWallet();net();applyLang();}
+renderAll();
 })();
 </script>
 </body>
