@@ -920,7 +920,7 @@
 
     <div class="id-card-glass">
       <div>
-        <div class="id-name">سيف داخل ياسر</div>
+        <div class="id-name">مستخدم تجريبي</div>
         <div class="id-meta">✔ هوية موثقة · بصمة وجه حية · سوبر كي</div>
       </div>
       <div class="lock-pill">جهاز معتمد<br>مقفل أمنياً</div>
@@ -1105,7 +1105,7 @@
       </select>
       <div class="action-row">
         <button class="btn btn-navy" onclick="applyFamilyProtocol()">✔ تنفيذ الإجراء العائلي</button>
-        <button class="btn btn-soft" onclick="openInfo('سجل أفراد الأسرة الموثقين', 'يضم السجل العائلي أفراد الأسرة المربوطين بالبطاقة الوطنية وبصمة الوجه الحية (سيف داخل ياسر، الزوجة، والأبناء) مع صلاحيات واضحة ومؤمنة.')">👥 عرض أفراد الأسرة</button>
+        <button class="btn btn-soft" onclick="openInfo('سجل أفراد الأسرة الموثقين', 'يضم السجل العائلي أفراد الأسرة المربوطين بالبطاقة الوطنية وبصمة الوجه الحية (مستخدم تجريبي، الزوجة، والأبناء) مع صلاحيات واضحة ومؤمنة.')">👥 عرض أفراد الأسرة</button>
       </div>
       <div class="feedback-box" id="familyFeedback"></div>
     </section>
@@ -1270,11 +1270,11 @@
           <button class="btn btn-soft" style="padding:7px 9px;font-size:11px;" onclick="setAdminStatusFilter('غائب', this)">⚪ غائب (6)</button>
         </div>
         <select class="ctrl-select" id="adminStatusSampleSelect" onchange="updateAdminStatusPreview()" style="margin-bottom:6px;">
-          <option value="استمارة #229 — سيف داخل ياسر | الحالة: منجز">استمارة #229 — سيف داخل ياسر (منجز)</option>
+          <option value="استمارة #229 — مستخدم تجريبي | الحالة: منجز">استمارة #229 — مستخدم تجريبي (منجز)</option>
           <option value="استمارة #230 — تدقيق بصمة وملف | الحالة: قيد الإنجاز">استمارة #230 — تدقيق بصمة وملف (قيد الإنجاز)</option>
           <option value="استمارة #224 — بانتظار المسح لاحقاً خلال الدوام | الحالة: غائب">استمارة #224 — بانتظار المسح لاحقاً خلال الدوام (غائب)</option>
         </select>
-        <div class="feedback-box ok" id="adminStatusFeedback" style="display:block;margin-top:6px;">✔ الحالة المحددة حالياً: منجز (229) — استمارة #229 — سيف داخل ياسر | الحالة: منجز</div>
+        <div class="feedback-box ok" id="adminStatusFeedback" style="display:block;margin-top:6px;">✔ الحالة المحددة حالياً: منجز (229) — استمارة #229 — مستخدم تجريبي | الحالة: منجز</div>
       </div>
       <button class="btn btn-navy" style="width:100%;" onclick="openInfo('مراقبة الأجهزة الطبية', 'عند تعطل جهاز رنين أو مفراس يصدر تنبيه فوري في لوحة المدير العام واللوحة الوزارية ويتم تجميد الحجز عليه آلياً.')">🩺 فحص جاهزية الأجهزة الطبية</button>
     </section>
@@ -1954,7 +1954,7 @@
     const html = `
       <div class="qr-box">
         <div style="font-size:26px;font-weight:900;color:#071120;">QR #235</div>
-        <div style="font-size:11px;color:#526071;margin-top:4px;">الأحوال المدنية والجوازات · سيف داخل ياسر</div>
+        <div style="font-size:11px;color:#526071;margin-top:4px;">الأحوال المدنية والجوازات · مستخدم تجريبي</div>
         <div style="font-size:11px;color:#047857;font-weight:700;margin-top:4px;">✔ قابلة للطباعة وتبقى فعّالة خلال الدوام</div>
       </div>
     `;
@@ -3081,6 +3081,51 @@ document.getElementById('dbxAssist').before(rem);
 document.getElementById('dbxAssist').after(chk);
 document.getElementById('dbxTrackCard').after(ap);
 renderCheck();renderApps();
+})();
+</script>
+<script>
+/* DUBSAR-ADDON4: citizen screen regrouped into 4 tabs + quick shortcuts + categorized services */
+(function(){
+const scr=document.getElementById('screen-citizen'),$=id=>document.getElementById(id);
+const css=document.createElement('style');
+css.textContent='.dbx-hide{display:none!important}#dbxTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}#dbxTabs button{font-family:inherit;font-weight:800;font-size:12px;border:1px solid #e2e8f0;background:#fff;color:#071120;border-radius:14px;padding:10px 2px;cursor:pointer;line-height:1.5}#dbxTabs button span{display:block;font-size:20px}#dbxTabs button.on{background:#071120;color:#f5d36b;border-color:#071120}.dbx-tile{font-family:inherit;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 4px;min-height:96px;cursor:pointer;color:#071120;text-align:center}.dbx-tile b{display:block;font-size:13px}.dbx-tile small{display:block;font-size:10px;color:#526071;line-height:1.5;margin-top:2px}.dbx-tile i{font-style:normal;font-size:28px;display:block}.dbx-gh{margin:12px 0 6px;font-size:12.5px;font-weight:800;color:#8a6d1d}';
+document.head.appendChild(css);
+const SV=[['🩺','صحتي','حجز طبيب وفحوصات وعمليات'],['🎓','جامعتي','التقديم والقبول'],['🏫','المدارس','تسجيل ونقل الطلبة'],['💼','وظيفتي','التقديم على الدرجات'],['👴','تقاعدي','التقاعد وإثبات الحياة'],['🛒','تمويني','الحصة والمواليد'],['🚗','مروري','إجازة وسنوية وغرامات'],['📜','توثيقي','عقار ومركبة ووكالة ومحاكم'],['✈️','رحلتي','تسجيل السفر والعودة'],['⭐','الحجز الذهبي','مواعيد طارئة'],['💵','الدفع النقدي','بدون بطاقة'],['📱','نقل الجهاز','هاتف جديد'],['⚙️','آليات النظام','الأمان والاستمرارية']];
+const GR=[['الصحة والتعليم',[0,1,2]],['العمل والمعيشة',[3,4,5]],['المركبات والعدل والسفر',[6,7,8]],['خدمات إضافية',[9,10,11,12]]];
+const sc=$('servicesCard');
+sc.innerHTML='<h3 style="margin:0 0 4px">خدمات المواطن</h3><div style="font-size:11px;color:#526071">اختر الخدمة، وسنرشدك خطوة بخطوة (محاكاة)</div>'+
+ GR.map(([h,ix])=>`<div class="dbx-gh">${h}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${ix.map(i=>`<button type="button" class="dbx-tile" onclick="dbx.open(${i})"><i>${SV[i][0]}</i><b>${SV[i][1]}</b><small>${SV[i][2]}</small></button>`).join('')}</div>`).join('')+
+ '<button type="button" class="btn btn-navy" style="width:100%;margin-top:12px" onclick="dbx.list()">🎫 تذاكري التجريبية</button>';
+const Q=[['🩺','صحتي','dbx.open(0)'],['🚗','مروري','dbx.open(6)'],['🛒','تمويني','dbx.open(5)'],['🎫','تذكرتي','openQrPass()'],['📦','معاملاتي',"dbxGo('dbxAppsCard')"],['📣','شكوى',"dbxGo('complaintsAndFeesCard')"]];
+const quick=document.createElement('section');quick.className='clean-card';quick.id='dbxQuick';
+quick.innerHTML='<strong>⚡ الأكثر استخداماً</strong><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">'+Q.map(q=>`<button type="button" class="dbx-tile" style="min-height:78px" onclick="${q[2]}"><i>${q[0]}</i><b>${q[1]}</b></button>`).join('')+'</div>';
+const secHead=[...scr.children].find(e=>e.classList.contains('section-head')&&/الوزارات والهيئات/.test(e.innerText));
+const TABS=[['home','🏠','الرئيسية',['dbxRem','dbxAssist','queueSpotlight','dbxQuick','dbxTrackCard']],
+ ['svc','🧩','الخدمات',['servicesCard','courtsCard','schoolCard']],
+ ['tools','🧰','أدواتي',['dbxCheckCard','dbxAppsCard','dbxWallet','familyProtocolCard','jobAndRetirementCard','complaintsAndFeesCard']],
+ ['dir','📚','الدليل',[secHead,'ministriesIconsGrid','ministriesCard','mapCard']]];
+const tabs=document.createElement('div');tabs.id='dbxTabs';
+tabs.innerHTML=TABS.map(t=>`<button type="button" data-t="${t[0]}" onclick="dbxTab('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+const search=scr.querySelector('.search-box');
+scr.appendChild(tabs);scr.appendChild(search);
+const els={};
+TABS.forEach(([k,,,ids])=>ids.forEach(x=>{const e=typeof x==='string'?$(x):x;if(!e)return;if(e.id==='dbxQuick'||!e.parentNode)scr.appendChild(e);else scr.appendChild(e);e.dataset.dbxg=k;(els[k]=els[k]||[]).push(e);}));
+scr.insertBefore(quick,null);scr.appendChild(quick);quick.dataset.dbxg='home';
+/* keep home order: rem, assist, queue, quick, track */
+['dbxRem','dbxAssist','queueSpotlight','dbxQuick','dbxTrackCard'].forEach(id=>scr.appendChild($(id)));
+['servicesCard','courtsCard','schoolCard'].forEach(id=>scr.appendChild($(id)));
+['dbxCheckCard','dbxAppsCard','dbxWallet','familyProtocolCard','jobAndRetirementCard','complaintsAndFeesCard'].forEach(id=>scr.appendChild($(id)));
+[secHead,$('ministriesIconsGrid'),$('ministriesCard'),$('mapCard')].forEach(e=>e&&scr.appendChild(e));
+let cur='home';
+function setTab(k){cur=k;scr.querySelectorAll('[data-dbxg]').forEach(e=>e.classList.toggle('dbx-hide',e.dataset.dbxg!==k));
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));try{localStorage.setItem('dbx_tab',k)}catch(e){}}
+window.dbxTab=k=>{setTab(k);orig.call(tabs,{behavior:'smooth',block:'start'});};
+const orig=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(){let n=this;while(n&&n!==scr){if(n.parentNode===scr&&n.dataset&&n.dataset.dbxg){if(n.dataset.dbxg!==cur)setTab(n.dataset.dbxg);break;}n=n.parentNode;}return orig.apply(this,arguments);};
+window.dbxGo=id=>$(id).scrollIntoView({behavior:'smooth',block:'start'});
+const ds=window.dockSelect;window.dockSelect=function(tab,btn){ds.apply(this,arguments);if(tab==='citizen')setTab('home');};
+const q=$('quickSearchInput');if(q)q.addEventListener('input',()=>{if(q.value.trim()&&cur!=='dir')setTab('dir');});
+setTab('home');
 })();
 </script>
 </body>
