@@ -3174,7 +3174,7 @@ function recRow(r,withDisb){const l=lvl(r);
   ${btn('التفاصيل',`dbxSpDet('${r.id}')`)}${withDisb&&!r.paid?btn('✔ تأكيد الصرف',`dbxSpPay('${r.id}')`,'btn-green'):''}</div>`;}
 
 /* PM view: ministry > department > full expense details */
-const OPEN=new Set();
+const OPEN=new Set(PR.map((_,i)=>'m'+i));
 const sumPaid=(mi,dn,type)=>ex.filter(e=>e.mi===mi&&(dn==null||e.dept===dn)&&e.paid&&(!type||e.type===type)).reduce((a,e)=>a+e.amt,0);
 function expFull(r){const l=lvl(r),f=flags(r),mn=Math.min(...r.q),pct=Math.round((r.amt/mn-1)*100),
   after=rev(r.mi,r.dept)-ex.filter(e=>e.mi===r.mi&&e.dept===r.dept&&e.paid&&e.dt2<=r.dt2).reduce((a,e)=>a+e.amt,0),row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #e2e8f0"><span style="color:#526071">${k}</span><span style="text-align:left">${v}</span></div>`;
@@ -3192,7 +3192,7 @@ function deptBlock(mi,d,only,type){const recs=ex.filter(e=>e.paid&&e.mi===mi&&e.
   <div style="${box}margin:6px 0">مشتريات: <strong>${M(pur)}</strong> · تصليحات: <strong>${M(rep)}</strong></div>${btn('🖨️ طباعة الدائرة',`dbxSpPrint('dept','${mi},${PR[mi].depts.indexOf(d)}')`)}${recs.length?recs.map(expFull).join(''):`<div style="${box}">لا توجد صرفيات مسجلة لهذه الدائرة.</div>`}</details>`;}
 function minBlock(i,only,type,force){const p=PR[i],st=stats(i),k='m'+i,inner=p.depts.map(d=>deptBlock(i,d,only,type)).join('');if(only&&!inner)return'';
   const fl=ex.filter(e=>e.mi===i&&lvl(e)[0]!=='🟢').length;
-  return `<details data-k="${k}"${force||OPEN.has(k)?' open':''} style="${box}padding:8px 10px"><summary style="cursor:pointer"><strong>🏛️ ${p.name}</strong><br><small>عائد ${M(st.R)} · مصروف ${M(st.S)} · <span style="color:${st.R-st.S<0?'#b91c1c':'#047857'}">متبقٍ ${M(st.R-st.S)}</span>${st.P?' · ⏳ '+st.P:''}${fl?' · ⚠️ '+fl:''}</small></summary><div style="margin-top:6px">${btn('🖨️ طباعة الوزارة',`dbxSpPrint('min','${i}')`)}${inner}</div></details>`;}
+  return `<details data-k="${k}"${force||OPEN.has(k)?' open':''} style="${box}padding:8px 10px"><summary style="cursor:pointer"><strong>🏛️ ${p.name}</strong><br><small>عائد ${M(st.R)} · مصروف ${M(st.S)} · <span style="color:${st.R-st.S<0?'#b91c1c':'#047857'}">متبقٍ ${M(st.R-st.S)}</span>${fl?' · ⚠️ '+fl:''}</small></summary><div style="margin-top:6px">${btn('🖨️ طباعة الوزارة',`dbxSpPrint('min','${i}')`)}${inner}</div></details>`;}
 function renderPM(){const el=$('dbxSpendPM');if(!el)return;const v=$('dbxSpSel')?$('dbxSpSel').value:'all',mi=v==='all'?null:+v,only=$('dbxSpOnly')&&$('dbxSpOnly').checked,type=$('dbxSpTy')?$('dbxSpTy').value:'all',st=stats(mi),rem=st.R-st.S,list=mi==null?PR.map((_,i)=>i):[mi];
   el.innerHTML=`<strong>🧾 الصرفيات والمشتريات</strong><div style="font-size:11px;color:#526071;margin:2px 0 8px">الوزارة ← دوائرها ← كل معاملة بتفاصيلها (بيانات تجريبية). اضغط على الوزارة أو الدائرة لفتحها.</div>
   <select id="dbxSpSel" class="ctrl-select" onchange="dbxSpR()"><option value="all">كل الوزارات</option>${PR.map((p,i)=>`<option value="${i}"${mi===i?' selected':''}>${p.name}</option>`).join('')}</select>
