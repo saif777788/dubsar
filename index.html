@@ -894,7 +894,7 @@
     <button class="role-chip" onclick="switchRole('employee', this)">🖥️ الموظف (قفل تسلسلي)</button>
     <button class="role-chip" onclick="switchRole('admin', this)">🏢 اللوحة الإدارية</button>
     <button class="role-chip" onclick="switchRole('ministerial', this)">🏛️ اللوحة الوزارية</button>
-    <button class="role-chip" onclick="switchRole('pm', this)">👑 رئاسة الوزراء</button>
+    <button class="role-chip" onclick="switchRole('pm', this)">👑 اللوحة السيادية</button>
   </div>
 
   <!-- Sovereign Header -->
@@ -1380,7 +1380,7 @@
             <rect x="8" y="25.5" width="20" height="3" rx="1.5" fill="#fef08a"/>
           </svg>
         </span>
-        <h3 style="margin:0;">لوحة القيادة العليا لرئاسة مجلس الوزراء</h3>
+        <h3 style="margin:0;">اللوحة السيادية</h3>
       </div>
       <p>
         إشراف مباشر على <strong>جميع الوزارات والهيئات</strong>؛ ابحث عن وزارة معينة لعرض نسب <strong>الإنجاز</strong> و<strong>التلكؤ</strong> مع إمكانية إصدار وطباعة <strong>تقرير نهائي لكل وزارة ودوائرها</strong> مباشرة من التطبيق.
@@ -1439,7 +1439,7 @@
         </div>
       </div>
 
-      <div class="feedback-box ok" id="pmFeedback" style="display:block;">✔ لوحة رئاسة الوزراء مفعّلة لجميع الوزارات وجاهزة لطباعة التقارير النهائية.</div>
+      <div class="feedback-box ok" id="pmFeedback" style="display:block;">✔ اللوحة السيادية مفعّلة لجميع الوزارات وجاهزة لطباعة التقارير النهائية.</div>
     </section>
   </main>
 
@@ -2959,7 +2959,7 @@ window.dbxWAdd=()=>{const d=document.getElementById('dbxWD').value;if(!d)return;
 window.dbxWDel=k=>{wal.splice(k,1);LS.s('dbx_wallet',JSON.stringify(wal));renderWallet();};
 
 /* ---- Language (10) ---- */
-const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف (قفل تسلسلي)':['فەرمانبەر (قفڵی زنجیرەیی)','Employee (sequential lock)'],'اللوحة الإدارية':['پانێڵی بەڕێوەبردن','Admin panel'],'اللوحة الوزارية':['پانێڵی وەزاری','Ministry panel'],'رئاسة الوزراء':['سەرۆکایەتی وەزیران','Prime Minister'],
+const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف (قفل تسلسلي)':['فەرمانبەر (قفڵی زنجیرەیی)','Employee (sequential lock)'],'اللوحة الإدارية':['پانێڵی بەڕێوەبردن','Admin panel'],'اللوحة الوزارية':['پانێڵی وەزاری','Ministry panel'],'اللوحة السيادية':['سەرۆکایەتی وەزیران','Prime Minister'],
 'دوبسار: النظام الوطني الذكي':['دوبسار: سیستەمی نیشتمانیی زیرەک','Dubsar: The Smart National System'],'سوبر كي':['سوپەر کی','Super Qi'],'الأسرة':['خێزان','Family'],
 'الرئيسية':['سەرەکی','Home'],'الخارطة':['نەخشە','Map'],'تذاكري':['بلیتەکانم','My tickets'],'ملفي':['پەڕگەکەم','My file'],'الشكاوى':['سکاڵاکان','Complaints'],
 'نسخة تجريبية — غير مرتبطة بأي جهة حكومية، والبيانات المعروضة غير حقيقية':['وەشانی تاقیکاری — پەیوەندی بە هیچ لایەنێکی حکومییەوە نییە و زانیارییەکان ڕاستەقینە نین','Demo version — not affiliated with any government body; data shown is not real'],
@@ -3140,26 +3140,26 @@ const M=n=>Math.round(n).toLocaleString('en-US')+' د.ع';
 const now=()=>new Date().toISOString().slice(0,16).replace('T',' ');
 const ago=d=>new Date(Date.now()-d*864e5).toISOString().slice(0,16).replace('T',' ');
 let ex=[];try{ex=JSON.parse(LS.g('dbx_exp','[]'))}catch(e){}
-const save=()=>LS.s('dbx_exp',JSON.stringify(ex));
+ex.forEach(r=>{if(r.type==='ت'+'صليح')r.type='صيانة';if(r.item)r.item=String(r.item).split('ت'+'صليح').join('صيانة');});const save=()=>LS.s('dbx_exp',JSON.stringify(ex));
 if(!LS.g('dbx_exp_seeded','')){const S=(mi,di,type,item,sup,q,amt,age,paid,com)=>({id:'EXP-'+(1001+ex.length),mi,dept:PR[mi].depts[di].name,type,item,sup,com:com||'لجنة المشتريات (تجريبية)',q,amt,file:'invoice-demo.pdf (تجريبي)',size:0,dt:ago(age),dt2:paid?ago(age-1):'',paid,demo:true});
- [S(0,0,'تصليح','تصليح مولدة كهرباء','شركة النور (وهمية)',[200000,230000,250000],220000,40,1),
-  S(0,1,'تصليح','تصليح مركبة رقم 3','ورشة الأمل (وهمية)',[100000,100000,102000],500000,20,1),
+ [S(0,0,'صيانة','صيانة مولدة كهرباء','شركة النور (وهمية)',[200000,230000,250000],220000,40,1),
+  S(0,1,'صيانة','صيانة مركبة رقم 3','ورشة الأمل (وهمية)',[100000,100000,102000],500000,20,1),
   S(0,1,'شراء','شراء حبر وطابعات','مكتب الرافدين (وهمي)',[60000,66000,70000],64000,12,1),
   S(1,0,'شراء','شراء ورق','مكتب الفرات (وهمي)',[70000,72000,76000],72000,15,1),
   S(1,0,'شراء','شراء ورق','مكتب الفرات (وهمي)',[68000,70000,75000],70000,9,1),
   S(1,0,'شراء','شراء ورق','مكتب الفرات (وهمي)',[69000,71000,74000],69000,3,1),
-  S(2,0,'تصليح','تصليح جهاز أشعة','مختبرات الشفاء (وهمية)',[300000,340000,360000],320000,2,0)].forEach(r=>ex.push(r));
+  S(2,0,'صيانة','صيانة جهاز أشعة','مختبرات الشفاء (وهمية)',[300000,340000,360000],320000,2,0)].forEach(r=>ex.push(r));
  save();LS.s('dbx_exp_seeded','1');}
-if(!LS.g('dbx_exp_seeded2','')){const IT=[['شراء','شراء أجهزة حاسوب'],['تصليح','تصليح مكيفات'],['شراء','شراء قرطاسية'],['تصليح','تصليح مركبة'],['شراء','شراء أثاث مكتبي'],['تصليح','صيانة مولدة كهرباء'],['شراء','شراء أجهزة طباعة'],['تصليح','تصليح شبكة الحاسوب']];let k=0;
+if(!LS.g('dbx_exp_seeded2','')){const IT=[['شراء','شراء أجهزة حاسوب'],['صيانة','صيانة مكيفات'],['شراء','شراء قرطاسية'],['صيانة','صيانة مركبة'],['شراء','شراء أثاث مكتبي'],['صيانة','صيانة مولدة كهرباء'],['شراء','شراء أجهزة طباعة'],['صيانة','صيانة شبكة الحاسوب']];let k=0;
  PR.forEach((p,mi)=>p.depts.slice(0,3).forEach((d,di)=>{if(mi<3&&di<2)return;const rv=d.doneCount*PER,it=IT[(mi*3+di)%IT.length],b=Math.max(10000,Math.round(rv*0.06/1000)*1000),q=[b,Math.round(b*1.08/1000)*1000,Math.round(b*1.15/1000)*1000],bad=k%5===2,amt=bad?b*3:Math.round(b*1.06/1000)*1000,age=5+(k*7)%60,paid=k%6!==4?1:0;
   ex.push({id:'EXP-'+(1001+ex.length),mi,dept:d.name,type:it[0],item:it[1],sup:'مورّد تجريبي '+(k%4+1)+' (وهمي)',com:'لجنة المشتريات (تجريبية)',q,amt,file:'invoice-demo.pdf (تجريبي)',size:0,dt:ago(age),dt2:paid?ago(age-1):'',paid,demo:true});k++;}));
  save();LS.s('dbx_exp_seeded2','1');}
 const rev=(mi,name)=>{const d=PR[mi].depts.find(x=>x.name===name);return d?d.doneCount*PER:0};
-function flags(r){const f=[],mn=Math.min(...r.q),mx=Math.max(...r.q);
+function flags(r){if(r.type==='وقود'){const t0=Date.parse(r.dt.replace(' ','T')),n=ex.filter(o=>o.type==='وقود'&&o.mi===r.mi&&o.dept===r.dept&&o.veh&&o.veh===r.veh&&Math.abs(Date.parse(o.dt.replace(' ','T'))-t0)<7*864e5).length;return n>=3?[[1,'تعبئة وقود متكررة لنفس المركبة: 3 مرات أو أكثر خلال 7 أيام']]:[];}const f=[],mn=Math.min(...r.q),mx=Math.max(...r.q);
   if(r.amt>mn*1.25){const p=Math.round((r.amt/mn-1)*100);f.push([p>=50?2:1,`المبلغ المعتمد أعلى من أقل عرض بنسبة ${p}%`]);}
   if((mx-mn)/mn<0.03)f.push([1,'عروض الأسعار متقاربة جداً: احتمال عروض صورية']);
   const t=Date.parse(r.dt.replace(' ','T'));
-  if(ex.some(o=>o.id!==r.id&&o.mi===r.mi&&o.dept===r.dept&&o.item.trim()===r.item.trim()&&r.type==='تصليح'&&Math.abs(Date.parse(o.dt.replace(' ','T'))-t)<90*864e5))f.push([1,'تكرار تصليح نفس البند خلال 90 يوماً']);
+  if(ex.some(o=>o.id!==r.id&&o.mi===r.mi&&o.dept===r.dept&&o.item.trim()===r.item.trim()&&r.type==='صيانة'&&Math.abs(Date.parse(o.dt.replace(' ','T'))-t)<90*864e5))f.push([1,'تكرار صيانة نفس البند خلال 90 يوماً']);
   if(ex.filter(o=>o.mi===r.mi&&o.dept===r.dept&&o.sup===r.sup&&Math.abs(Date.parse(o.dt.replace(' ','T'))-t)<30*864e5).length>=3)f.push([1,'تجزئة محتملة: 3 معاملات أو أكثر لدى المورّد نفسه خلال 30 يوماً']);
   return f;}
 const lvl=r=>{const f=flags(r),s=f.reduce((a,x)=>a+x[0],0);return s>=2?['🔴','#fef2f2']:s===1?['🟠','#fef3c7']:['🟢','#ecfdf5']};
@@ -3176,53 +3176,67 @@ function recRow(r,withDisb){const l=lvl(r);
 /* PM view: ministry > department > full expense details */
 const OPEN=new Set(PR.map((_,i)=>'m'+i));
 const sumPaid=(mi,dn,type)=>ex.filter(e=>e.mi===mi&&(dn==null||e.dept===dn)&&e.paid&&(!type||e.type===type)).reduce((a,e)=>a+e.amt,0);
-function expFull(r){const l=lvl(r),f=flags(r),mn=Math.min(...r.q),pct=Math.round((r.amt/mn-1)*100),
+function expFull(r){const l=lvl(r),f=flags(r),mn=r.q.length?Math.min(...r.q):r.amt,pct=Math.round((r.amt/mn-1)*100),
   after=rev(r.mi,r.dept)-ex.filter(e=>e.mi===r.mi&&e.dept===r.dept&&e.paid&&e.dt2<=r.dt2).reduce((a,e)=>a+e.amt,0),row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #e2e8f0"><span style="color:#526071">${k}</span><span style="text-align:left">${v}</span></div>`;
   return `<div style="${box}background:${l[1]};margin:6px 0;padding:8px 10px"><strong>${l[0]} ${esc(r.item)}</strong> <small>(${r.id}${r.demo?' · تجريبي':''})</small>
-  ${row('النوع',r.type)}${row('المورّد / الورشة',esc(r.sup))}${row('رئيس اللجنة',esc(r.com))}
+  ${row('النوع',r.type)}${r.type==='وقود'?row('المركبة',esc(r.veh||'-'))+row('الكمية (لتر)',r.liters||'-'):''}${row('المورّد / الورشة',esc(r.sup))}${row('رئيس اللجنة',esc(r.com))}
   ${r.q.map((x,i)=>row('عرض السعر '+(i+1),M(x)+(x===mn?' (الأقل)':''))).join('')}
-  ${row('<strong>المبلغ المعتمد</strong>','<strong>'+M(r.amt)+'</strong>')}${row('الفرق عن أقل عرض',(pct>=0?'+':'')+pct+'%')}
+  ${row('<strong>المبلغ المعتمد</strong>','<strong>'+M(r.amt)+'</strong>')}${r.q.length?row('الفرق عن أقل عرض',(pct>=0?'+':'')+pct+'%'):''}
   ${row('ملف الفاتورة',esc(r.file)+(r.size?' · '+Math.round(r.size/1024)+' KB':''))}${row('تاريخ الرفع',r.dt)}
   ${row('الحالة',r.paid?'✔ مصروف '+r.dt2:'⏳ بانتظار الصرف')}${r.paid?row('المتبقي من عائد الدائرة بعد الصرف','<span style="color:'+(after<0?'#b91c1c':'#047857')+'">'+M(after)+'</span>'):''}
   <div style="margin-top:4px"><strong>تنبيهات التدقيق:</strong> ${f.length?'<br>'+f.map(x=>'• '+x[1]).join('<br>'):'لا توجد'}</div>${btn('🖨️ طباعة المعاملة',`dbxSpPrint('rec','${r.id}')`)}</div>`;}
 const od=k=>OPEN.has(k)?' open':'';
 function deptBlock(mi,d,only,type){const recs=ex.filter(e=>e.paid&&e.mi===mi&&e.dept===d.name&&(!only||lvl(e)[0]!=='🟢')&&(type==='all'||e.type===type)).slice().reverse();
-  if(only&&!recs.length)return'';const r=d.doneCount*PER,pur=sumPaid(mi,d.name,'شراء'),rep=sumPaid(mi,d.name,'تصليح'),sp=pur+rep,pe=ex.filter(e=>e.mi===mi&&e.dept===d.name&&!e.paid).length,fl=ex.filter(e=>e.mi===mi&&e.dept===d.name&&lvl(e)[0]!=='🟢').length,k=mi+'|'+d.name;
+  if(only&&!recs.length)return'';const r=d.doneCount*PER,pur=sumPaid(mi,d.name,'شراء'),rep=sumPaid(mi,d.name,'صيانة'),fu=sumPaid(mi,d.name,'وقود'),sp=pur+rep+fu,pe=ex.filter(e=>e.mi===mi&&e.dept===d.name&&!e.paid).length,fl=ex.filter(e=>e.mi===mi&&e.dept===d.name&&lvl(e)[0]!=='🟢').length,k=mi+'|'+d.name;
   return `<details data-k="${esc(k)}"${od(k)} style="margin:6px 0 6px 0"><summary style="cursor:pointer;font-size:12.5px"><strong>🏢 ${esc(d.name)}</strong><br><small>عائد ${M(r)} · مصروف ${M(sp)} · <span style="color:${r-sp<0?'#b91c1c':'#047857'}">متبقٍ ${M(r-sp)}</span>${fl?' · ⚠️ '+fl:''}</small></summary>
-  <div style="${box}margin:6px 0">مشتريات: <strong>${M(pur)}</strong> · تصليحات: <strong>${M(rep)}</strong></div>${btn('🖨️ طباعة الدائرة',`dbxSpPrint('dept','${mi},${PR[mi].depts.indexOf(d)}')`)}${recs.length?recs.map(expFull).join(''):`<div style="${box}">لا توجد صرفيات مسجلة لهذه الدائرة.</div>`}</details>`;}
+  <div style="${box}margin:6px 0">مشتريات: <strong>${M(pur)}</strong> · صيانة: <strong>${M(rep)}</strong> · وقود: <strong>${M(fu)}</strong></div>${btn('🖨️ طباعة الدائرة',`dbxSpPrint('dept','${mi},${PR[mi].depts.indexOf(d)}')`)}${recs.length?recs.map(expFull).join(''):`<div style="${box}">لا توجد صرفيات مسجلة لهذه الدائرة.</div>`}</details>`;}
 function minBlock(i,only,type,force){const p=PR[i],st=stats(i),k='m'+i,inner=p.depts.map(d=>deptBlock(i,d,only,type)).join('');if(only&&!inner)return'';
   const fl=ex.filter(e=>e.mi===i&&lvl(e)[0]!=='🟢').length;
   return `<details data-k="${k}"${force||OPEN.has(k)?' open':''} style="${box}padding:8px 10px"><summary style="cursor:pointer"><strong>🏛️ ${p.name}</strong><br><small>عائد ${M(st.R)} · مصروف ${M(st.S)} · <span style="color:${st.R-st.S<0?'#b91c1c':'#047857'}">متبقٍ ${M(st.R-st.S)}</span>${fl?' · ⚠️ '+fl:''}</small></summary><div style="margin-top:6px">${btn('🖨️ طباعة الوزارة',`dbxSpPrint('min','${i}')`)}${inner}</div></details>`;}
+const MN=n=>{const d=new Date(),k=[];for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);k.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'));}return k;};
+function monthlyHtml(mi,type,print){const keys=MN(6),T=['شراء','صيانة','وقود'],rows={};keys.forEach(k=>rows[k]={'شراء':0,'صيانة':0,'وقود':0});
+  ex.filter(e=>e.paid&&(mi==null||e.mi===mi)&&(type==='all'||e.type===type)).forEach(e=>{const k=(e.dt2||e.dt).slice(0,7);if(rows[k])rows[k][e.type]=(rows[k][e.type]||0)+e.amt;});
+  const tot=k=>T.reduce((a,t)=>a+rows[k][t],0),mx=Math.max(1,...keys.map(tot)),cell=print?'':'border:1px solid #e2e8f0;padding:3px 4px;',tb=print?'class="pt"':'style="width:100%;border-collapse:collapse;font-size:11px;text-align:center"';
+  return `<table ${tb}><tr>${['الشهر',...T,'المجموع'].map(h=>`<th style="${cell}background:#f1f5f9">${h}</th>`).join('')}</tr>${keys.slice().reverse().map(k=>`<tr><td style="${cell}">${k}</td>${T.map(t=>`<td style="${cell}">${rows[k][t]?M(rows[k][t]):'-'}</td>`).join('')}<td style="${cell}"><b>${M(tot(k))}</b>${print?'':`<div style="height:4px;background:#0ea5e9;width:${Math.round(tot(k)/mx*100)}%;margin-top:2px;border-radius:2px"></div>`}</td></tr>`).join('')}<tr><td style="${cell}"><b>الإجمالي</b></td>${T.map(t=>`<td style="${cell}"><b>${M(keys.reduce((a,k)=>a+rows[k][t],0))}</b></td>`).join('')}<td style="${cell}"><b>${M(keys.reduce((a,k)=>a+tot(k),0))}</b></td></tr></table>`;}
 function renderPM(){const el=$('dbxSpendPM');if(!el)return;const v=$('dbxSpSel')?$('dbxSpSel').value:'all',mi=v==='all'?null:+v,only=$('dbxSpOnly')&&$('dbxSpOnly').checked,type=$('dbxSpTy')?$('dbxSpTy').value:'all',st=stats(mi),rem=st.R-st.S,list=mi==null?PR.map((_,i)=>i):[mi];
   el.innerHTML=`<strong>🧾 الصرفيات والمشتريات</strong><div style="font-size:11px;color:#526071;margin:2px 0 8px">الوزارة ← دوائرها ← كل معاملة بتفاصيلها (بيانات تجريبية). اضغط على الوزارة أو الدائرة لفتحها.</div>
   <select id="dbxSpSel" class="ctrl-select" onchange="dbxSpR()"><option value="all">كل الوزارات</option>${PR.map((p,i)=>`<option value="${i}"${mi===i?' selected':''}>${p.name}</option>`).join('')}</select>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select id="dbxSpTy" class="ctrl-select" onchange="dbxSpR()"><option value="all">كل الأنواع</option><option${type==='شراء'?' selected':''}>شراء</option><option${type==='تصليح'?' selected':''}>تصليح</option></select>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select id="dbxSpTy" class="ctrl-select" onchange="dbxSpR()"><option value="all">كل الأنواع</option><option${type==='شراء'?' selected':''}>شراء</option><option${type==='صيانة'?' selected':''}>صيانة</option><option${type==='وقود'?' selected':''}>وقود</option></select>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0;text-align:center">
    <div style="${box}margin:0"><small>العائد الكلي</small><br><strong>${M(st.R)}</strong></div><div style="${box}margin:0"><small>المصروف</small><br><strong>${M(st.S)}</strong></div>
    <div style="${box}margin:0;background:${rem<0?'#fef2f2':'#ecfdf5'}"><small>المتبقي</small><br><strong>${M(rem)}</strong></div></div>
+  <div style="margin:8px 0 4px;font-weight:800;font-size:12.5px">📅 الصرف الشهري (آخر 6 أشهر)</div><div style="overflow-x:auto">${monthlyHtml(mi,type,false)}</div>
   <div style="margin:6px 0">${btn('🖨️ طباعة تقرير الصرفيات (حسب الاختيار الحالي)',`dbxSpPrint('view','')`,'btn-navy')}</div>${list.map(i=>minBlock(i,only,type,mi!=null)).join('')||`<div style="${box}">لا توجد معاملات مطابقة.</div>`}
   <div style="font-size:10.5px;color:#526071">التنبيهات مؤشرات للتدقيق وليست إثباتاً. لا يمكن حذف السجل بعد الرفع.</div>`;}
-/* Accountant view (ministry panel) */
-function renderAcc(){const el=$('dbxSpendAcc');if(!el)return;const mi=+($('ministerialMinistrySelect')||{value:0}).value||0,keep=$('dbxSpDept')?$('dbxSpDept').value:'';
-  const list=ex.filter(e=>e.mi===mi).slice().reverse();
-  el.innerHTML=`<strong>💼 مدير الحسابات — ${PR[mi].name}</strong><div style="font-size:11px;color:#526071;margin:2px 0 8px">ارفع تفاصيل الشراء أو التصليح قبل الصرف. لا يُقبل الرفع دون ثلاثة عروض أسعار وملف الفاتورة.</div>
-  <select id="dbxSpDept" class="ctrl-select">${PR[mi].depts.map(d=>`<option${d.name===keep?' selected':''}>${d.name}</option>`).join('')}</select>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select id="dbxSpType" class="ctrl-select"><option>شراء</option><option>تصليح</option></select><input id="dbxSpItem" class="ctrl-input" placeholder="البند: ماذا اشتُري أو صُلّح؟"></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="dbxSpSup" class="ctrl-input" placeholder="اسم المورّد أو الورشة"><input id="dbxSpCom" class="ctrl-input" placeholder="رئيس اللجنة"></div>
-  <div style="font-size:11px;margin:6px 0 2px">عروض الأسعار الثلاثة (د.ع)</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><input id="dbxSpQ1" type="number" min="1" class="ctrl-input" placeholder="عرض 1"><input id="dbxSpQ2" type="number" min="1" class="ctrl-input" placeholder="عرض 2"><input id="dbxSpQ3" type="number" min="1" class="ctrl-input" placeholder="عرض 3"></div>
-  <input id="dbxSpAmt" type="number" min="1" class="ctrl-input" style="margin-top:6px" placeholder="المبلغ المطلوب صرفه (د.ع)">
-  <label style="display:block;font-size:11px;margin-top:6px">ملف الفاتورة (يُحفظ اسمه فقط في النسخة التجريبية)<input id="dbxSpFile" type="file" accept="image/*,application/pdf" style="display:block;margin-top:2px"></label>
-  <div id="dbxSpMsg" style="font-size:12px;color:#b91c1c;margin:6px 0"></div>${btn('⬆️ رفع التفاصيل','dbxSpAdd()','btn-navy')}
-  <div style="margin-top:8px"><strong>سجل الدائرة (${list.length})</strong></div>${list.length?list.map(r=>recRow(r,true)).join(''):`<div style="${box}">لا توجد معاملات.</div>`}`;}
+/* Financial control screen: accountant uploads spending */
+let finOk='';
+function renderAcc(){const el=$('dbxSpendAcc');if(!el)return;const mi=+($('dbxFinMin')?$('dbxFinMin').value:0)||0,keep=$('dbxSpDept')?$('dbxSpDept').value:'';
+  const list=ex.filter(e=>e.mi===mi).slice().reverse().slice(0,15);
+  el.innerHTML=`<strong style="font-size:15px">💼 الرقابة المالية — مدير الحسابات</strong><div style="font-size:11.5px;color:#526071;margin:2px 0 8px">عند شراء أجهزة أو آليات أو صرف وقود أو صيانة، يرفع مدير الحسابات التفاصيل هنا، فيظهر حجم الصرف الشهري في اللوحة السيادية مباشرة. (بيانات تجريبية)</div>
+  <select id="dbxFinMin" class="ctrl-select" onchange="renderAcc()">${PR.map((p,i)=>`<option value="${i}"${i===mi?' selected':''}>${p.name}</option>`).join('')}</select>
+  <select id="dbxSpDept" class="ctrl-select" style="margin-top:6px">${PR[mi].depts.map(d=>`<option${d.name===keep?' selected':''}>${d.name}</option>`).join('')}</select>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><select id="dbxSpType" class="ctrl-select" onchange="dbxFinTy()"><option value="شراء">شراء (أجهزة / آليات / مواد)</option><option value="صيانة">صيانة (أجهزة / آليات)</option><option value="وقود">صرف وقود</option></select><input id="dbxSpItem" class="ctrl-input" placeholder="البند: ماذا اشتُري أو صُلّح؟"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="dbxSpSup" class="ctrl-input" placeholder="المورّد / الورشة / المحطة"><input id="dbxSpCom" class="ctrl-input" placeholder="رئيس اللجنة / المسؤول"></div>
+  <div id="dbxQBox"><div style="font-size:11px;margin:6px 0 2px">عروض الأسعار الثلاثة (د.ع)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><input id="dbxSpQ1" type="number" min="1" class="ctrl-input" placeholder="عرض 1"><input id="dbxSpQ2" type="number" min="1" class="ctrl-input" placeholder="عرض 2"><input id="dbxSpQ3" type="number" min="1" class="ctrl-input" placeholder="عرض 3"></div></div>
+  <div id="dbxFuelBox" style="display:none;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="dbxSpVeh" class="ctrl-input" placeholder="رقم / اسم المركبة"><input id="dbxSpLit" type="number" min="1" class="ctrl-input" placeholder="الكمية (لتر)"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px"><input id="dbxSpAmt" type="number" min="1" class="ctrl-input" placeholder="المبلغ المصروف (د.ع)"><input id="dbxFinDate" type="date" class="ctrl-input" value="${now().slice(0,10)}"></div>
+  <label style="display:block;font-size:11px;margin-top:6px">ملف الفاتورة أو الوصل (يُحفظ اسمه فقط في النسخة التجريبية)<input id="dbxSpFile" type="file" accept="image/*,application/pdf" style="display:block;margin-top:2px"></label>
+  <div id="dbxSpMsg" style="font-size:12px;color:#b91c1c;margin:6px 0">${finOk?`<span style="color:#047857">${finOk}</span>`:''}</div>${btn('⬆️ رفع التفاصيل وإظهارها في اللوحة السيادية','dbxSpAdd()','btn-navy')}
+  <div style="margin:10px 0 4px"><strong>📅 الصرف الشهري — ${PR[mi].name}</strong></div><div style="overflow-x:auto">${monthlyHtml(mi,'all',false)}</div>
+  <div style="margin-top:8px"><strong>آخر ما رُفع (${list.length})</strong></div>${list.length?list.map(r=>recRow(r,false)).join(''):`<div style="${box}">لا توجد معاملات.</div>`}`;finOk='';}
+window.renderAcc=renderAcc;
+window.dbxFinTy=()=>{const f=$('dbxSpType').value==='وقود';$('dbxQBox').style.display=f?'none':'block';$('dbxFuelBox').style.display=f?'grid':'none';};
 window.dbxSpR=()=>{renderPM();renderAcc();};
-window.dbxSpAdd=()=>{const g=i=>$(i).value.trim(),mi=+$('ministerialMinistrySelect').value||0,q=[g('dbxSpQ1'),g('dbxSpQ2'),g('dbxSpQ3')].map(Number),amt=+g('dbxSpAmt'),f=$('dbxSpFile').files[0],m=$('dbxSpMsg');
-  if(!g('dbxSpItem')||!g('dbxSpSup')||!g('dbxSpCom')){m.innerText='أكمل البند والمورّد ورئيس اللجنة.';return;}
-  if(q.some(x=>!(x>0))){m.innerText='أدخل عروض الأسعار الثلاثة كاملة.';return;}
-  if(!(amt>0)){m.innerText='أدخل المبلغ المطلوب صرفه.';return;}
-  if(!f){m.innerText='أرفق ملف الفاتورة.';return;}
-  ex.push({id:'EXP-'+(1001+ex.length),mi,dept:g('dbxSpDept'),type:g('dbxSpType'),item:g('dbxSpItem'),sup:g('dbxSpSup'),com:g('dbxSpCom'),q,amt,file:f.name,size:f.size,dt:now(),dt2:'',paid:0});save();dbxSpR();};
+window.dbxSpAdd=()=>{const g=i=>$(i).value.trim(),mi=+$('dbxFinMin').value||0,ty=g('dbxSpType'),fuel=ty==='وقود',q=fuel?[]:[g('dbxSpQ1'),g('dbxSpQ2'),g('dbxSpQ3')].map(Number),amt=+g('dbxSpAmt'),f=$('dbxSpFile').files[0],m=$('dbxSpMsg'),d=g('dbxFinDate')||now().slice(0,10);
+  if(!g('dbxSpItem')||!g('dbxSpSup')||!g('dbxSpCom')){m.innerText='أكمل البند والجهة المجهِّزة والمسؤول.';return;}
+  if(fuel&&(!g('dbxSpVeh')||!(+g('dbxSpLit')>0))){m.innerText='أدخل المركبة وكمية الوقود.';return;}
+  if(!fuel&&q.some(x=>!(x>0))){m.innerText='أدخل عروض الأسعار الثلاثة كاملة.';return;}
+  if(!(amt>0)){m.innerText='أدخل المبلغ المصروف.';return;}
+  if(d>now().slice(0,10)){m.innerText='لا يمكن أن يكون تاريخ الصرف في المستقبل.';return;}
+  if(!f){m.innerText='أرفق ملف الفاتورة أو الوصل.';return;}
+  ex.push({id:'EXP-'+(1001+ex.length),mi,dept:g('dbxSpDept'),type:ty,item:g('dbxSpItem'),sup:g('dbxSpSup'),com:g('dbxSpCom'),q,amt,file:f.name,size:f.size,dt:d+' 00:00',dt2:d+' 00:00',paid:1,veh:fuel?g('dbxSpVeh'):'',liters:fuel?+g('dbxSpLit'):0});save();finOk='✔ تم الرفع، وظهر الصرف في اللوحة السيادية.';dbxSpR();};
 window.dbxSpPay=id=>{const r=ex.find(e=>e.id===id);if(!r||r.paid)return;r.paid=1;r.dt2=now();save();dbxSpR();};
 window.dbxSpDet=id=>{const r=ex.find(e=>e.id===id);if(!r)return;const f=flags(r),rem=rev(r.mi,r.dept)-ex.filter(e=>e.mi===r.mi&&e.dept===r.dept&&e.paid).reduce((a,e)=>a+e.amt,0);
   openInfo(r.item,r.id+(r.demo?' · بيانات تجريبية':''),`<div style="${box}"><strong>${PR[r.mi].name}</strong> — ${esc(r.dept)}<br>النوع: ${r.type}<br>المورّد: ${esc(r.sup)}<br>رئيس اللجنة: ${esc(r.com)}<br><strong>المبلغ المعتمد: ${M(r.amt)}</strong></div>
@@ -3234,14 +3248,13 @@ window.dbxSpReset=()=>{ex=[];LS.s('dbx_exp','[]');dbxSpR();};
 const pcss=document.createElement('style');pcss.textContent='#dbxPrintArea{display:none}@media print{body>*:not(#dbxPrintArea){display:none!important}#dbxPrintArea{display:block!important;direction:rtl;font:12px/1.6 Tahoma,Arial,sans-serif;color:#000;background:#fff}@page{size:A4;margin:12mm}#dbxPrintArea h1{font-size:18px;margin:0 0 4px}#dbxPrintArea h2{font-size:15px;margin:0 0 6px;page-break-before:always}#dbxPrintArea h2.f{page-break-before:auto}#dbxPrintArea h3{font-size:13px;margin:10px 0 4px}.pt{width:100%;border-collapse:collapse;margin:4px 0 8px;page-break-inside:avoid}.pt td,.pt th{border:1px solid #333;padding:3px 6px;text-align:right}.pt th{background:#eee}.pn{border:1px solid #333;padding:6px;margin:6px 0}}';document.head.appendChild(pcss);
 const pa=document.createElement('div');pa.id='dbxPrintArea';document.body.appendChild(pa);
 const st2=r=>lvl(r)[0]==='🟢'?'عادي':lvl(r)[0]==='🟠'?'تنبيه':'مشتبه';
-function pExp(r){const f=flags(r),mn=Math.min(...r.q),pct=Math.round((r.amt/mn-1)*100),after=rev(r.mi,r.dept)-ex.filter(e=>e.mi===r.mi&&e.dept===r.dept&&e.paid&&e.dt2<=r.dt2).reduce((a,e)=>a+e.amt,0);
+function pExp(r){const f=flags(r),mn=r.q.length?Math.min(...r.q):r.amt,pct=Math.round((r.amt/mn-1)*100),after=rev(r.mi,r.dept)-ex.filter(e=>e.mi===r.mi&&e.dept===r.dept&&e.paid&&e.dt2<=r.dt2).reduce((a,e)=>a+e.amt,0);
   return `<table class="pt"><tr><th colspan="4">${esc(r.item)} — ${r.id} — ${st2(r)}${r.demo?' — تجريبي':''}</th></tr><tr><td>النوع</td><td>${r.type}</td><td>المورّد / الورشة</td><td>${esc(r.sup)}</td></tr>
-  <tr><td>رئيس اللجنة</td><td>${esc(r.com)}</td><td>ملف الفاتورة</td><td>${esc(r.file)}</td></tr><tr><td>عرض السعر 1</td><td>${M(r.q[0])}</td><td>عرض السعر 2</td><td>${M(r.q[1])}</td></tr>
-  <tr><td>عرض السعر 3</td><td>${M(r.q[2])}</td><td><b>المبلغ المعتمد</b></td><td><b>${M(r.amt)}</b> (${pct>=0?'+':''}${pct}% عن أقل عرض)</td></tr><tr><td>تاريخ الرفع</td><td>${r.dt}</td><td>الحالة</td><td>${r.paid?'مصروف '+r.dt2:'بانتظار الصرف'}</td></tr>
+  <tr><td>رئيس اللجنة</td><td>${esc(r.com)}</td><td>ملف الفاتورة</td><td>${esc(r.file)}</td></tr>${r.q.length?`<tr><td>عرض السعر 1</td><td>${M(r.q[0])}</td><td>عرض السعر 2</td><td>${M(r.q[1])}</td></tr><tr><td>عرض السعر 3</td><td>${M(r.q[2])}</td><td><b>المبلغ المعتمد</b></td><td><b>${M(r.amt)}</b> (${pct>=0?'+':''}${pct}% عن أقل عرض)</td></tr>`:`<tr><td>المركبة</td><td>${esc(r.veh||'-')}</td><td>الكمية (لتر)</td><td>${r.liters||'-'}</td></tr><tr><td colspan="2"></td><td><b>المبلغ المعتمد</b></td><td><b>${M(r.amt)}</b></td></tr>`}<tr><td>تاريخ الرفع</td><td>${r.dt}</td><td>الحالة</td><td>${r.paid?'مصروف '+r.dt2:'بانتظار الصرف'}</td></tr>
   ${r.paid?`<tr><td>المتبقي من عائد الدائرة بعد الصرف</td><td colspan="3">${M(after)}</td></tr>`:''}<tr><td>تنبيهات التدقيق</td><td colspan="3">${f.length?f.map(x=>esc(x[1])).join('؛ '):'لا توجد'}</td></tr></table>`;}
 function pDept(mi,d,only,type){const recs=ex.filter(e=>e.paid&&e.mi===mi&&e.dept===d.name&&(!only||lvl(e)[0]!=='🟢')&&(type==='all'||e.type===type));if(only&&!recs.length)return'';
-  const r=d.doneCount*PER,pu=sumPaid(mi,d.name,'شراء'),rp=sumPaid(mi,d.name,'تصليح');
-  return `<h3>${esc(d.name)}</h3><div class="pn">العائد: ${M(r)} · المصروف على المشتريات: ${M(pu)} · على التصليحات: ${M(rp)} · إجمالي المصروف: ${M(pu+rp)} · <b>المتبقي: ${M(r-pu-rp)}</b></div>${recs.length?recs.map(pExp).join(''):'<div class="pn">لا توجد صرفيات مسجلة.</div>'}`;}
+  const r=d.doneCount*PER,pu=sumPaid(mi,d.name,'شراء'),rp=sumPaid(mi,d.name,'صيانة'),fu=sumPaid(mi,d.name,'وقود');
+  return `<h3>${esc(d.name)}</h3><div class="pn">العائد: ${M(r)} · المصروف على المشتريات: ${M(pu)} · على الصيانة: ${M(rp)} · على الوقود: ${M(fu)} · إجمالي المصروف: ${M(pu+rp+fu)} · <b>المتبقي: ${M(r-pu-rp-fu)}</b></div>${recs.length?recs.map(pExp).join(''):'<div class="pn">لا توجد صرفيات مسجلة.</div>'}`;}
 function pMin(i,only,type,first){const s=stats(i),body=PR[i].depts.map(d=>pDept(i,d,only,type)).join('');if(only&&!body)return'';
   return `<h2 class="${first?'f':''}">${PR[i].name}</h2><table class="pt"><tr><th>العائد الكلي</th><th>المصروف</th><th>المتبقي</th></tr><tr><td>${M(s.R)}</td><td>${M(s.S)}</td><td>${M(s.R-s.S)}</td></tr></table>${body}`;}
 window.dbxSpPrint=(mode,arg)=>{const only=$('dbxSpOnly')&&$('dbxSpOnly').checked,type=$('dbxSpTy')?$('dbxSpTy').value:'all',v=$('dbxSpSel')?$('dbxSpSel').value:'all';let body='',scope='';
@@ -3250,13 +3263,16 @@ window.dbxSpPrint=(mode,arg)=>{const only=$('dbxSpOnly')&&$('dbxSpOnly').checked
   else if(mode==='min'){scope=PR[+arg].name;body=pMin(+arg,false,'all',true);}
   else{const l=v==='all'?PR.map((_,i)=>i):[+v];scope=v==='all'?'كل الوزارات':PR[+v].name;body=l.map((i,k)=>pMin(i,only,type,k===0)).join('')||'لا توجد معاملات مطابقة.';}
   const t=mode==='view'?(v==='all'?stats(null):stats(+v)):null;
-  pa.innerHTML=`<h1>تقرير الصرفيات والمشتريات</h1><div class="pn">النطاق: ${esc(scope)}${mode==='view'?' · النوع: '+(type==='all'?'الكل':type):''}<br>تاريخ الطباعة: ${now()}<br><b>نسخة تجريبية — البيانات المعروضة غير حقيقية وغير مرتبطة بأي جهة حكومية</b></div>${t?`<table class="pt"><tr><th>العائد الكلي</th><th>المصروف</th><th>المتبقي</th></tr><tr><td>${M(t.R)}</td><td>${M(t.S)}</td><td>${M(t.R-t.S)}</td></tr></table>`:''}${body}
+  pa.innerHTML=`<h1>تقرير الصرفيات والمشتريات</h1><div class="pn">النطاق: ${esc(scope)}${mode==='view'?' · النوع: '+(type==='all'?'الكل':type):''}<br>تاريخ الطباعة: ${now()}<br><b>نسخة تجريبية — البيانات المعروضة غير حقيقية وغير مرتبطة بأي جهة حكومية</b></div>${t?`<table class="pt"><tr><th>العائد الكلي</th><th>المصروف</th><th>المتبقي</th></tr><tr><td>${M(t.R)}</td><td>${M(t.S)}</td><td>${M(t.R-t.S)}</td></tr></table>`:''}${mode==='view'?'<h3>الصرف الشهري (آخر 6 أشهر)</h3>'+monthlyHtml(v==='all'?null:+v,type,true):''}${body}
   <table class="pt" style="margin-top:24px"><tr><td style="height:46px">مدير الحسابات:</td><td>رئيس اللجنة:</td><td>التدقيق:</td></tr></table><div style="font-size:10px">التنبيهات مؤشرات للتدقيق وليست إثباتاً.</div>`;
   window.addEventListener('afterprint',()=>{pa.innerHTML=''},{once:true});window.print();};
 /* mount */
 const pm=document.createElement('section');pm.className='clean-card';pm.id='dbxSpendPM';$('screen-pm').appendChild(pm);
 const rs=document.createElement('div');rs.style.cssText='margin:6px 0 14px';rs.innerHTML=btn('🧹 مسح بيانات الصرف التجريبية','dbxSpReset()');$('screen-pm').appendChild(rs);
 $('dbxSpendPM').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){e.target.open?OPEN.add(k):OPEN.delete(k);}},true);
+const fs=document.createElement('main');fs.className='screen';fs.id='screen-fin';fs.innerHTML='<section class="clean-card" id="dbxSpendAcc"></section>';$('screen-pm').after(fs);
+const fb=document.createElement('button');fb.className='role-chip';fb.textContent='💼 الرقابة المالية';fb.onclick=function(){switchRole('fin',this)};
+const pb=[...document.querySelectorAll('.role-strip .role-chip')].find(b=>(b.getAttribute('onclick')||'').includes("'pm'"));pb.after(fb);
 renderPM();renderAcc();
 })();
 </script>
