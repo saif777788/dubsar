@@ -3370,9 +3370,10 @@ trade:`<path d="M16 17c0-6 3.5-10 8-10s8 4 8 10" ${ln(3,A)}/><path d="M7 17h34l-
 build:`<rect x="5" y="20" width="19" height="23" fill="${W}"/><rect x="9" y="25" width="4.5" height="4.5" fill="${SH}"/><rect x="16" y="25" width="4.5" height="4.5" fill="${SH}"/><rect x="9" y="33" width="4.5" height="4.5" fill="${SH}"/><rect x="16" y="33" width="4.5" height="4.5" fill="${SH}"/><path d="M34 44V8M26 8h18M34 8l-8 7M34 8l8 7M40 8v10" ${ln(2.8,A)}/><rect x="37" y="18" width="6" height="5" fill="${W}"/>`,
 fin:`<circle cx="24" cy="24" r="19" fill="${A}" stroke="${W}" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="${SH}" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="900" fill="${SH}" font-family="Tahoma,Arial,sans-serif">د</text>`,
 dna:`<path d="M14 5c0 9 20 10 20 19S14 33 14 43" ${ln(3.4)}/><path d="M34 5c0 9-20 10-20 19s20 10 20 19" ${ln(3.4,A)}/><path d="M17.500 12h13M15 24h18M17.500 36h13" ${ln(2.400,SH)}/>`,
+pin:`<path d="M24 3C15 3 8.500 9.500 8.500 18c0 11 15.500 27 15.500 27s15.500-16 15.500-27C39.500 9.500 33 3 24 3z" fill="${W}"/><circle cx="24" cy="18" r="6.500" fill="${A}"/><path d="M14 44h20" ${ln(3,A)}/>`,
 flag:`<rect x="8" y="5" width="3.8" height="39" rx="1.9" fill="${W}"/><path d="M12 8h30l-6 8 6 8H12z" fill="${A}"/><path d="M12 14h24M12 19h26" ${ln(1.8,SH)}/>`
 };
-const EM={'🧬':'dna','🩺':'steth','🎓':'cap','🏫':'school','💼':'brief','👴':'elder','🛒':'basket','🚗':'car','📜':'doc','✈️':'plane','⭐':'star','💵':'money','📱':'phone','⚙️':'shield','🎫':'ticket','📦':'folder','📣':'mega','🏠':'home','🧩':'grid','🧰':'tools','📚':'book'};
+const EM={'📍':'pin','🧬':'dna','🩺':'steth','🎓':'cap','🏫':'school','💼':'brief','👴':'elder','🛒':'basket','🚗':'car','📜':'doc','✈️':'plane','⭐':'star','💵':'money','📱':'phone','⚙️':'shield','🎫':'ticket','📦':'folder','📣':'mega','🏠':'home','🧩':'grid','🧰':'tools','📚':'book'};
 const MIN=[['التعليم العالي','cap'],['الداخلية','interior'],['العدل','justice'],['الصحة','health'],['التربية','edu'],['العمل','labor'],['النقل','bus'],['الزراعة','agri'],['التجارة','trade'],['الإعمار','build'],['المالية','fin'],['الاتحادية','flag']];
 const svg=n=>`<svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true">${I[n]}</svg>`;
 function run(){
@@ -3495,6 +3496,99 @@ const anchor=$('dbxSpendPM');if(anchor)anchor.after(sec);else $('screen-pm').app
 pmRender();
 setTimeout(()=>{const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxMP.open()');b.innerHTML='<i>🧬</i><b>المفقودون</b><small>تسجيل والبحث عبر الطب العدلي</small>';g.appendChild(b);}},0);
 }catch(e){console.error('addon10',e)}})();
+</script>
+
+
+
+<!--DUBSAR-ADDON11-BALAGHI-->
+<script>
+(function(){try{
+const K='dbx_bl',KS='dbx_bl_s',$=id=>document.getElementById(id),PR=ministerialProfiles;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HR=3600e3,SLA=24*HR;let L=[],SUP={},flt='all',tab='feed';
+const MI=n=>PR.findIndex(p=>p.name===n);
+const BL='وزارة الإعمار والإسكان والبلديات',BLD='المديرية العامة للبلديات والماء والمجاري',OTH='الوزارات والهيئات الاتحادية الأخرى (الدفاع، الخارجية، الكهرباء، النفط، وغيرها)';
+const CATS=[['⚡','كهرباء',OTH,'دوائر الخدمات والاتصالات والبنى التحتية'],['💧','ماء ومجاري',BL,BLD],['🗑️','نفايات ونظافة',BL,BLD],['🕳️','شوارع وحفر',BL,'دائرة الطرق والجسور والمشاريع الهندسية'],['💡','إنارة',BL,BLD],['🏥','صحة','وزارة الصحة','المستشفيات والعيادات الاستشارية'],['🏫','مدرسة','وزارة التربية','المديريات العامة للتربية والمدارس'],['🚦','مرور','وزارة الداخلية','مديرية المرور العامة وفروعها'],['📋','معاملة أو موظف','','']];
+const TYPES=['انقطاع الخدمة','عطل أو تلف','تأخير معاملة','سوء معاملة أو طلب مبلغ غير رسمي','نقص مواد أو أدوية','أخرى'];
+function seed(){const n=Date.now(),R=(id,cat,mn,dn,area,type,desc,ageH,doneAfterH,sup)=>({id,cat,mi:MI(mn),dept:dn,area,type,desc,photo:'',created:n-ageH*HR,responded:doneAfterH==null?null:n-ageH*HR+doneAfterH*HR,sup:sup||0,demo:1});
+  L=[R('BL-2001','كهرباء',OTH,'دوائر الخدمات والاتصالات والبنى التحتية','حي تجريبي ١ — بغداد','انقطاع الخدمة','انقطاع الكهرباء الوطنية أكثر من ١٢ ساعة متواصلة.',3,null,41),
+   R('BL-2002','ماء ومجاري',BL,BLD,'منطقة تجريبية ٢ — البصرة','عطل أو تلف','انفجار أنبوب ماء وتجمّع مياه في الشارع.',10,null,63),
+   R('BL-2003','صحة','وزارة الصحة','المستشفيات والعيادات الاستشارية','مدينة تجريبية ٣ — النجف','نقص مواد أو أدوية','نقص أدوية الأمراض المزمنة في المركز الصحي.',19,null,88),
+   R('BL-2004','شوارع وحفر',BL,'دائرة الطرق والجسور والمشاريع الهندسية','طريق تجريبي ٤ — الموصل','عطل أو تلف','حفرة كبيرة في الشارع العام تسبب حوادث.',27,null,152),
+   R('BL-2005','مدرسة','وزارة التربية','المديريات العامة للتربية والمدارس','قضاء تجريبي ٥ — ديالى','عطل أو تلف','المدرسة بلا تدفئة ولا نوافذ سليمة.',44,null,97),
+   R('BL-2006','مرور','وزارة الداخلية','مديرية المرور العامة وفروعها','تقاطع تجريبي ٦ — بغداد','عطل أو تلف','إشارة المرور معطلة منذ أيام.',6,2,35),
+   R('BL-2007','نفايات ونظافة',BL,BLD,'حي تجريبي ٧ — كربلاء','تأخير معاملة','تراكم النفايات وعدم مرور الآليات.',30,14,58)];
+  SUP={};save();}
+function load(){try{L=JSON.parse(localStorage.getItem(K))}catch(e){L=null}try{SUP=JSON.parse(localStorage.getItem(KS))||{}}catch(e){SUP={}}if(!Array.isArray(L)||!L.length)seed();}
+function save(){try{localStorage.setItem(K,JSON.stringify(L));localStorage.setItem(KS,JSON.stringify(SUP))}catch(e){}pmRender();minRender();}
+const st=r=>r.responded?'done':(Date.now()>r.created+SLA?'esc':'open');
+const dur=ms=>{ms=Math.abs(ms);const h=Math.floor(ms/HR),m=Math.floor(ms%HR/60000);return h+' س '+m+' د';};
+const ago=ms=>{const h=Math.floor((Date.now()-ms)/HR);return h<1?'قبل أقل من ساعة':h<24?'قبل '+h+' ساعة':'قبل '+Math.floor(h/24)+' يوم';};
+const CH={open:['قيد الانتظار','#0369a1'],esc:['🚨 صُعِّد إلى الوزير ورئيس الوزراء','#b91c1c'],done:['✔ تمت الاستجابة','#047857']};
+const box='border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-top:8px;background:#fff';
+const inp='width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;box-sizing:border-box';
+const B=(l,fn,c,x)=>`<button type="button" class="btn ${c||'btn-navy'}" style="width:100%;margin-top:6px;${x||''}" onclick="${fn}">${l}</button>`;
+const GREY='background:#e2e8f0;color:#0f172a;box-shadow:none';
+function sla(r){const s=st(r);if(s==='done')return `استجابة خلال ${dur(r.responded-r.created)}`;if(s==='esc')return `تجاوزت المهلة بـ ${dur(Date.now()-r.created-SLA)} — رُفع تلقائيًا إلى الوزير ورئيس الوزراء`;return `متبقي للاستجابة: <b>${dur(r.created+SLA-Date.now())}</b> من 24 ساعة`;}
+function card(r){const s=st(r),c=CH[s],mine=SUP[r.id];
+  return `<div style="${box}"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><b>${esc(r.cat)} — ${esc(r.type)}</b><span style="font-size:10.5px;font-weight:800;color:#fff;background:${c[1]};padding:2px 8px;border-radius:999px;text-align:center">${c[0]}</span></div>
+  <div style="font-size:11.5px;color:#526071;margin-top:3px">${r.id} · ${esc(r.area)} · ${ago(r.created)}</div>
+  <div style="font-size:12.5px;line-height:1.8;margin-top:4px">${esc(r.desc)}</div>
+  <div style="font-size:11.5px;color:#475569;margin-top:4px">الجهة: ${esc(PR[r.mi]?PR[r.mi].name:'')} — ${esc(r.dept)}</div>
+  <div style="font-size:11.5px;margin-top:4px;color:${s==='esc'?'#b91c1c':'#334155'}">⏱ ${sla(r)}</div>
+  <div style="margin-top:6px"><button type="button" class="btn" style="${mine?'background:#dcfce7;color:#166534':GREY};font-size:12px;padding:6px 12px" onclick="dbxBL.sup('${r.id}')">${mine?'✔ ':'🙋 '}أنا أيضًا أعاني (${r.sup})</button></div></div>`;}
+function draw(body){openInfo('📍 بلاغي','أبلِغ عن أي مشكلة خدمية — اسمك لا يظهر لأحد',`<div style="background:#ecfeff;border:1px solid #67e8f9;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.8;margin-bottom:8px">🔒 البلاغ <b>مجهول الهوية</b> ويظهر لجميع المواطنين. لكل بلاغ مهلة <b>24 ساعة</b>، وإن لم تتم الاستجابة يُرفع تلقائيًا إلى <b>الوزير المختص ورئيس الوزراء معًا</b>. (نسخة تجريبية — بيانات وهمية)</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${B('📋 بلاغات المواطنين',"dbxBL.tab('feed')",tab==='feed'?'btn-navy':'',tab==='feed'?'margin-top:0':GREY+';margin-top:0')}${B('➕ تقديم بلاغ',"dbxBL.tab('form')",tab==='form'?'btn-navy':'',tab==='form'?'margin-top:0':GREY+';margin-top:0')}</div>`+body);}
+function feed(){const F=[['all','الكل'],['open','قيد الانتظار'],['esc','المُصعَّدة'],['done','تمت الاستجابة']],list=L.filter(r=>flt==='all'||st(r)===flt).sort((a,b)=>b.created-a.created);
+  const n=k=>k==='all'?L.length:L.filter(r=>st(r)===k).length;
+  return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${F.map(([k,l])=>`<button type="button" class="btn" style="${flt===k?'':GREY};padding:5px 10px;font-size:11.5px;width:auto" onclick="dbxBL.flt('${k}')">${l} (${n(k)})</button>`).join('')}</div>`+(list.map(card).join('')||`<div style="${box};color:#64748b">لا توجد بلاغات.</div>`);}
+const fld=(id,l,x)=>`<label style="display:block;font-size:12px;margin-top:8px">${l}${x}</label>`;
+function form(){return `<div style="${box}"><b>تقديم بلاغ جديد</b><div style="font-size:11.5px;color:#526071;margin-top:6px">اختر نوع الخدمة (يملأ الجهة تلقائيًا):</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${CATS.map((c,i)=>`<button type="button" class="btn" style="${GREY};padding:6px 10px;font-size:12px;width:auto" onclick="dbxBL.pick(${i})">${c[0]} ${c[1]}</button>`).join('')}</div>
+  ${fld('blMin','الوزارة',`<select id="blMin" onchange="dbxBL.deps()" style="${inp}"><option value="">— اختر —</option>${PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select>`)}
+  ${fld('blDept','الدائرة',`<select id="blDept" style="${inp}"><option value="">— اختر الوزارة أولًا —</option></select>`)}
+  ${fld('blType','نوع المشكلة',`<select id="blType" style="${inp}">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select>`)}
+  ${fld('blArea','المنطقة أو الحي',`<input id="blArea" style="${inp}" placeholder="مثال: حي ... — مدينة ...">`)}
+  ${fld('blDesc','وصف المشكلة',`<textarea id="blDesc" rows="3" style="${inp}" placeholder="اكتب ما حدث باختصار (لا تكتب اسمك)"></textarea>`)}
+  ${fld('blPh','صورة (اختيارية — يُحفظ اسم الملف فقط في النسخة التجريبية)',`<input id="blPh" type="file" accept="image/*" style="display:block;margin-top:4px">`)}
+  <div id="blMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('إرسال البلاغ (بدون اسمك)','dbxBL.send()','btn-green')}</div>`;}
+function render(){draw(tab==='feed'?feed():form());}
+const api={
+ open(){load();tab='feed';flt='all';render();},
+ tab(t){tab=t;render();},flt(k){flt=k;render();},
+ sup(id){const r=L.find(x=>x.id===id);if(!r)return;if(SUP[id]){delete SUP[id];r.sup=Math.max(0,r.sup-1);}else{SUP[id]=1;r.sup++;}save();render();},
+ deps(sel){const m=+$('blMin').value,d=$('blDept');d.innerHTML=isNaN(m)||$('blMin').value===''?'<option value="">— اختر الوزارة أولًا —</option>':PR[m].depts.map(x=>`<option>${esc(x.name)}</option>`).join('');},
+ pick(i){const c=CATS[i];if(!c[2])return;$('blMin').value=MI(c[2]);api.deps();$('blDept').value=c[3];},
+ send(){const g=i=>$(i).value.trim(),m=$('blMsg');if(g('blMin')===''||!g('blDept')){m.innerText='اختر الوزارة والدائرة.';return;}if(!g('blArea')||g('blDesc').length<10){m.innerText='اكتب المنطقة ووصفًا لا يقل عن 10 أحرف.';return;}
+  const f=$('blPh').files[0],id='BL-'+(2001+L.length);const mi=+g('blMin');
+  L.push({id,cat:(CATS.find(c=>c[2]&&MI(c[2])===mi&&c[3]===g('blDept'))||[0,'بلاغ عام'])[1],mi,dept:g('blDept'),area:g('blArea'),type:g('blType'),desc:g('blDesc'),photo:f?f.name:'',created:Date.now(),responded:null,sup:0});
+  save();tab='feed';flt='all';draw(`<div style="${box};text-align:center"><div style="font-size:34px">✅</div><b>تم إرسال البلاغ رقم ${id}</b><div style="font-size:12.5px;line-height:1.9;margin-top:6px">لا يظهر اسمك لأي جهة. أمام الجهة المختصة <b>24 ساعة</b> للاستجابة، وإن لم تتم يُرفع تلقائيًا إلى الوزير ورئيس الوزراء معًا. يمكنك متابعته من «بلاغات المواطنين».</div></div>`+B('عرض البلاغات',"dbxBL.tab('feed')",'btn-navy'));},
+ resp(id){const r=L.find(x=>x.id===id);if(r&&!r.responded){r.responded=Date.now();save();}}
+};
+window.dbxBL=api;
+/* ministerial panel: responders */
+let msel=0;
+function minRender(){const el=$('dbxBLmin');if(!el)return;const list=L.filter(r=>r.mi===msel).sort((a,b)=>(st(a)==='esc'?0:st(a)==='open'?1:2)-(st(b)==='esc'?0:st(b)==='open'?1:2)||a.created-b.created),e=list.filter(r=>st(r)==='esc').length,o=list.filter(r=>st(r)==='open').length;
+  el.innerHTML=`<strong style="font-size:14.5px">📍 بلاغات المواطنين على وزارتك</strong><div style="font-size:11.5px;color:#526071;margin:2px 0 6px">مهلة الاستجابة 24 ساعة، وبعدها يُرفع البلاغ تلقائيًا إليك وإلى رئيس الوزراء. (بيانات تجريبية)</div>
+  <select class="ctrl-select" onchange="dbxBL.msel(this.value)">${PR.map((p,i)=>`<option value="${i}"${i===msel?' selected':''}>${esc(p.name)}</option>`).join('')}</select>
+  <div style="font-size:12px;margin:8px 0 2px">🚨 مُصعَّدة: <b style="color:#b91c1c">${e}</b> · قيد الانتظار: <b>${o}</b> · تمت الاستجابة: <b style="color:#047857">${list.length-e-o}</b></div>`+(list.map(r=>{const s=st(r);return `<div style="${box}"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(r.cat)} — ${esc(r.type)}</b><span style="font-size:10.5px;font-weight:800;color:#fff;background:${CH[s][1]};padding:2px 8px;border-radius:999px">${s==='esc'?'🚨 مُصعَّد':CH[s][0]}</span></div><div style="font-size:11.5px;color:#526071">${r.id} · ${esc(r.dept)} · ${esc(r.area)} · 🙋 ${r.sup}</div><div style="font-size:12.5px;margin-top:3px">${esc(r.desc)}</div><div style="font-size:11.5px;margin-top:3px;color:${s==='esc'?'#b91c1c':'#334155'}">⏱ ${sla(r)}</div>${s==='done'?'':B('✔ تمت الاستجابة',`dbxBL.resp('${r.id}')`,'btn-green')}</div>`}).join('')||`<div style="${box};color:#64748b">لا توجد بلاغات على هذه الوزارة.</div>`);}
+api.msel=v=>{msel=+v;minRender();};
+/* sovereign panel: aggregate + escalated */
+function pmRender(){const el=$('dbxBLpm');if(!el)return;const S=k=>L.filter(r=>st(r)===k),esc_=S('esc'),done=S('done'),ok=done.filter(r=>r.responded-r.created<=SLA).length,avg=done.length?done.reduce((a,r)=>a+(r.responded-r.created),0)/done.length:0;
+  const by={};esc_.forEach(r=>{const n=PR[r.mi]?PR[r.mi].name:'—';by[n]=(by[n]||0)+1;});
+  const t=(v,l,c)=>`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center"><div style="font-size:20px;font-weight:900;color:${c||'#0f172a'}">${v}</div><div style="font-size:11px;color:#526071">${l}</div></div>`;
+  el.innerHTML=`<strong style="font-size:14.5px">📍 بلاغات المواطنين (مجهولة الهوية)</strong><div style="font-size:11.5px;color:#526071;margin:2px 0 8px">أي بلاغ لم تتم الاستجابة له خلال 24 ساعة يصلك مع الوزير المختص تلقائيًا. (بيانات تجريبية)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${t(L.length,'إجمالي البلاغات')}${t(S('open').length,'قيد الانتظار','#0369a1')}${t(esc_.length,'مُصعَّدة إليك','#b91c1c')}${t(done.length,'تمت الاستجابة','#047857')}${t(done.length?Math.round(ok/done.length*100)+'%':'—','استجابة ضمن 24 ساعة')}${t(done.length?dur(avg):'—','متوسط زمن الاستجابة')}</div>`+
+  (esc_.length?`<div style="margin-top:8px;font-weight:800;font-size:12.5px">🚨 مُصعَّدة بحسب الوزارة</div>${Object.entries(by).map(([n,c])=>`<div style="display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #f1f5f9;padding:4px 0"><span>${esc(n)}</span><b style="color:#b91c1c">${c}</b></div>`).join('')}<div style="margin-top:8px;font-weight:800;font-size:12.5px">أقدم المُصعَّدة</div>`+esc_.sort((a,b)=>a.created-b.created).slice(0,5).map(r=>`<div style="${box};font-size:12px"><b>${esc(r.cat)}</b> — ${esc(PR[r.mi].name)} / ${esc(r.dept)}<div style="color:#b91c1c">تجاوزت المهلة بـ ${dur(Date.now()-r.created-SLA)} · 🙋 ${r.sup}</div></div>`).join(''):'<div style="margin-top:8px;font-size:12px;color:#047857">لا توجد بلاغات متأخرة.</div>');}
+load();
+const m1=document.createElement('section');m1.className='clean-card';m1.id='dbxBLmin';$('screen-ministerial').appendChild(m1);
+const m2=document.createElement('section');m2.className='clean-card';m2.id='dbxBLpm';const an=$('dbxMPpm')||$('dbxSpendPM');if(an)an.after(m2);else $('screen-pm').appendChild(m2);
+pmRender();minRender();
+/* citizen entry points */
+setTimeout(()=>{const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxBL.open()');b.innerHTML='<i>📍</i><b>بلاغي</b><small>بلّغ عن مشكلة خدمية</small>';const mp=[...g.children].find(x=>/المفقودون/.test(x.innerText));if(mp)g.insertBefore(b,mp);else g.appendChild(b);}
+ const scr=$('screen-citizen'),tr=$('dbxTrackCard'),c=document.createElement('section');c.className='clean-card';c.id='dbxBLhome';c.dataset.dbxg='home';
+ c.innerHTML='<strong>📍 بلاغي — صوتك يصل</strong><div style="font-size:12px;color:#526071;margin:4px 0 8px;line-height:1.8">بلّغ عن أي مشكلة خدمية (كهرباء، ماء، شوارع، مستشفى، مدرسة...) دون ذكر اسمك. إن لم تتم الاستجابة خلال <b>24 ساعة</b> يُرفع بلاغك إلى الوزير ورئيس الوزراء معًا.</div><button type="button" class="btn btn-green" style="width:100%" onclick="dbxBL.open()">📍 افتح بلاغي</button>';
+ if(tr)scr.insertBefore(c,tr);else scr.appendChild(c);},0);
+}catch(e){console.error('addon11',e)}})();
 </script>
 
 </body>
