@@ -3412,7 +3412,7 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d);};
 const CEN=['دائرة الطب العدلي — بغداد (الكرخ)','دائرة الطب العدلي — بغداد (الرصافة)','دائرة الطب العدلي — نينوى','دائرة الطب العدلي — البصرة','دائرة الطب العدلي — النجف','دائرة الطب العدلي — أربيل'];
 const PRV=['بغداد','نينوى','الأنبار','صلاح الدين','ديالى','كركوك','بابل','كربلاء','النجف','واسط','ذي قار','ميسان','البصرة','المثنى','القادسية','دهوك','أربيل','السليمانية'];
-let st=null,tab='fam';
+let st=null,tab='fam';const FEE=5000;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}pmRender();};
 function seed(){
   const R=(n,place,age,note,m)=>({id:'R-'+String(n).padStart(3,'0'),place,age,note,matched:m||null,created:addD(-40-n)});
@@ -3437,7 +3437,7 @@ function steps(c){const n=STEP[c.status]||1,L=['تسجيل','العيّنات','
 function msg(c){const rm=c.matched&&st.remains.find(r=>r.id===c.matched);
   switch(c.status){
    case 'registered':return 'تم تسجيل القضية. الخطوة التالية: حجز موعد لسحب عيّنات الأقارب (أم أو أب أو أخ أو ابن).';
-   case 'sample_booked':return `موعد سحب العيّنات: <b>${c.appt.date}</b> — ${esc(c.appt.center)}. أحضر هويات الأقارب الذين سيقدمون العيّنات.`;
+   case 'sample_booked':return `موعد سحب العيّنات: <b>${c.appt.date}</b> — ${esc(c.appt.center)}. أحضر هويات الأقارب الذين سيقدمون العيّنات.${c.fee?`<br>✔ رسم الحجز المدفوع: <b>${c.fee.toLocaleString('en-US')} د.ع</b> (لا يشمل رسوم الدولة).`:''}`;
    case 'sample_taken':return 'سُحبت العيّنات وهي قيد المقارنة مع سجل الرفات المجهول. ستصلك إشعارات عند ورود أي جديد.';
    case 'no_match':return 'لا يوجد تشابه حتى الآن. تُعاد المقارنة كلما أُضيف رفات جديد إلى السجل.';
    case 'possible_match':return `🔔 يوجد <b>تشابه محتمل</b>. هذه ليست نتيجة نهائية. راجعوا دائرة الطب العدلي في موعد التأكيد: <b>${c.review}</b> ليؤكدها الخبير.`;
@@ -3466,8 +3466,8 @@ const api={
  add(){const g=i=>$(i).value.trim(),m=$('mpMsg');
   if(!g('mpName')||!g('mpPlace')||!g('mpLast')||!(+g('mpAge')>=0)||g('mpAge')===''){m.innerText='أكمل الاسم والعمر وتاريخ آخر ظهور والمكان.';return;}
   st.cases.push({id:'MP-'+(1001+st.cases.length),name:g('mpName'),age:+g('mpAge'),gender:g('mpGen')||$('mpGen').value,last:g('mpLast'),place:g('mpPlace'),desc:'',rel:$('mpRel').value,status:'registered',appt:null,review:null,handover:null,matched:null,court:null,created:iso(new Date())});save();tab='fam';render();},
- book(id){const c=st.cases.find(x=>x.id===id);if(!c)return;draw(`<div style="${box}"><b>حجز موعد سحب العيّنات — ${esc(c.name)}</b><label style="display:block;font-size:12px;margin-top:8px">المركز<select id="mpCen" style="${inp}">${CEN.map(x=>`<option>${x}</option>`).join('')}</select></label>${field('mpDate','التاريخ','date','min="'+addD(1)+'" value="'+addD(3)+'"')}<div style="font-size:11.5px;color:#526071;margin-top:6px">يحضر الأقارب بالهوية الوطنية. تُسحب العيّنة في المركز تحت إشراف موظف مختص، ولا تُرفع من الهاتف.</div><div id="mpMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('تأكيد الحجز',`dbxMP.doBook('${id}')`,'btn-green')}${B('رجوع',"dbxMP.tab('fam')",'',GREY)}</div>`);},
- doBook(id){const c=st.cases.find(x=>x.id===id),d=$('mpDate').value;if(!d||d<addD(1)){$('mpMsg').innerText='اختر تاريخًا لاحقًا.';return;}c.appt={center:$('mpCen').value,date:d};c.status='sample_booked';save();tab='fam';render();},
+ book(id){const c=st.cases.find(x=>x.id===id);if(!c)return;draw(`<div style="${box}"><b>حجز موعد سحب العيّنات — ${esc(c.name)}</b><label style="display:block;font-size:12px;margin-top:8px">المركز<select id="mpCen" style="${inp}">${CEN.map(x=>`<option>${x}</option>`).join('')}</select></label>${field('mpDate','التاريخ','date','min="'+addD(1)+'" value="'+addD(3)+'"')}<div style="font-size:11.5px;color:#526071;margin-top:6px">يحضر الأقارب بالهوية الوطنية. تُسحب العيّنة في المركز تحت إشراف موظف مختص، ولا تُرفع من الهاتف.</div><div style="margin-top:8px;border:1px solid #fcd34d;background:#fffbeb;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.8">💳 <b>رسم حجز تحليل DNA: ${FEE.toLocaleString('en-US')} د.ع</b> (رسم التطبيق فقط)<br><span style="color:#92400e">لا يشمل رسوم الدولة أو المختبر، وتُدفع في المركز حسب التعرفة الرسمية.</span></div><div id="mpMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('تأكيد الحجز ودفع '+FEE.toLocaleString('en-US')+' د.ع (سوبر كي — محاكاة)',`dbxMP.doBook('${id}')`,'btn-green')}${B('رجوع',"dbxMP.tab('fam')",'',GREY)}</div>`);},
+ doBook(id){const c=st.cases.find(x=>x.id===id),d=$('mpDate').value;if(!d||d<addD(1)){$('mpMsg').innerText='اختر تاريخًا لاحقًا.';return;}c.appt={center:$('mpCen').value,date:d};c.fee=FEE;c.status='sample_booked';save();tab='fam';render();},
  court(id){const c=st.cases.find(x=>x.id===id);if(!c)return;c.court={no:'JD-'+(5000+st.cases.filter(x=>x.court).length+1),date:iso(new Date())};save();render();},
  taken(id){const c=st.cases.find(x=>x.id===id);if(c){c.status='sample_taken';save();render();}},
  cmp(id,quiet){const c=st.cases.find(x=>x.id===id);if(!c)return;const free=st.remains.filter(r=>!r.matched);let h=0;for(const ch of c.id)h+=ch.charCodeAt(0);
@@ -3493,7 +3493,7 @@ load();
 const sec=document.createElement('section');sec.className='clean-card';sec.id='dbxMPpm';
 const anchor=$('dbxSpendPM');if(anchor)anchor.after(sec);else $('screen-pm').appendChild(sec);
 pmRender();
-setTimeout(()=>{const g=document.querySelector('#servicesCard div[style*="grid-template-columns"]');if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxMP.open()');b.innerHTML='<i>🧬</i><b>المفقودون</b><small>تسجيل والبحث عبر الطب العدلي</small>';g.appendChild(b);}},0);
+setTimeout(()=>{const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxMP.open()');b.innerHTML='<i>🧬</i><b>المفقودون</b><small>تسجيل والبحث عبر الطب العدلي</small>';g.appendChild(b);}},0);
 }catch(e){console.error('addon10',e)}})();
 </script>
 
