@@ -891,7 +891,7 @@
   <!-- Role Switcher -->
   <div class="role-strip">
     <button class="role-chip active" onclick="switchRole('citizen', this)">👤 المواطن</button>
-    <button class="role-chip" onclick="switchRole('employee', this)">🖥️ الموظف (قفل تسلسلي)</button>
+    <button class="role-chip" onclick="switchRole('employee', this)">🖥️ الموظف</button>
     <button class="role-chip" onclick="switchRole('admin', this)">🏢 اللوحة الإدارية</button>
     <button class="role-chip" onclick="switchRole('ministerial', this)">🏛️ اللوحة الوزارية</button>
     <button class="role-chip" onclick="switchRole('pm', this)">👑 اللوحة السيادية</button>
@@ -1804,6 +1804,8 @@
     let extraAction = '';
     if (m.name === "وزارة التربية") {
       extraAction = `<div style="margin-top:10px;"><button class="btn btn-green" style="width:100%;" onclick="openExamResultsFromMinistry()">📄 فتح نتائج الامتحانات والاعتراضات</button></div>`;
+    } else if (m.name === "وزارة الصحة") {
+      extraAction = `<div style="margin-top:10px;"><button class="btn btn-green" style="width:100%;" onclick="hideSheet();dbxMP.open()">🧬 المفقودون والطب العدلي</button></div>`;
     } else if (m.name === "وزارة العدل") {
       extraAction = `<div style="margin-top:10px;"><button class="btn btn-navy" style="width:100%;" onclick="openCourtsPortalFromMinistry()">⚖️ فتح بوابة المحاكم الموحّدة</button></div>`;
     }
@@ -2959,7 +2961,7 @@ window.dbxWAdd=()=>{const d=document.getElementById('dbxWD').value;if(!d)return;
 window.dbxWDel=k=>{wal.splice(k,1);LS.s('dbx_wallet',JSON.stringify(wal));renderWallet();};
 
 /* ---- Language (10) ---- */
-const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف (قفل تسلسلي)':['فەرمانبەر (قفڵی زنجیرەیی)','Employee (sequential lock)'],'اللوحة الإدارية':['پانێڵی بەڕێوەبردن','Admin panel'],'اللوحة الوزارية':['پانێڵی وەزاری','Ministry panel'],'اللوحة السيادية':['سەرۆکایەتی وەزیران','Prime Minister'],
+const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف':['فەرمانبەر (قفڵی زنجیرەیی)','Employee (sequential lock)'],'اللوحة الإدارية':['پانێڵی بەڕێوەبردن','Admin panel'],'اللوحة الوزارية':['پانێڵی وەزاری','Ministry panel'],'اللوحة السيادية':['سەرۆکایەتی وەزیران','Prime Minister'],
 'دوبسار: النظام الوطني الذكي':['دوبسار: سیستەمی نیشتمانیی زیرەک','Dubsar: The Smart National System'],'سوبر كي':['سوپەر کی','Super Qi'],'الأسرة':['خێزان','Family'],
 'الرئيسية':['سەرەکی','Home'],'الخارطة':['نەخشە','Map'],'تذاكري':['بلیتەکانم','My tickets'],'ملفي':['پەڕگەکەم','My file'],'الشكاوى':['سکاڵاکان','Complaints'],
 'نسخة تجريبية — غير مرتبطة بأي جهة حكومية، والبيانات المعروضة غير حقيقية':['وەشانی تاقیکاری — پەیوەندی بە هیچ لایەنێکی حکومییەوە نییە و زانیارییەکان ڕاستەقینە نین','Demo version — not affiliated with any government body; data shown is not real'],
@@ -3329,6 +3331,171 @@ renderPM();renderAcc();
 .dock-btn:nth-child(5) .dock-3d-wrap{background:linear-gradient(150deg,#fb7185,#be123c)!important;color:#fff}
 .dock-btn.active .dock-3d-wrap{background:linear-gradient(150deg,#fff3c4,#f5c518 55%,#b8860b)!important;color:#071120!important;box-shadow:0 8px 14px -3px rgba(245,197,24,.55),0 3px 0 #7a5a05,inset 0 2px 2px rgba(255,255,255,.8)!important}
 </style>
+
+<!--DUBSAR-ADDON8-SVG-->
+<style>.dbxsvg{width:31px;height:31px;display:block;position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}#dbxTabs button span .dbxsvg{width:27px;height:27px}.tile-icon-3d .dbxsvg{width:38px;height:38px}.mini-3d-badge .dbxsvg{width:24px;height:24px}</style>
+<script>
+(function(){try{
+const A='#fde047',SH='rgba(15,23,42,.32)',W='#fff';
+const ln=(w,c)=>`stroke="${c||W}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+const I={
+steth:`<path d="M13 7v13a8 8 0 0 0 16 0V7" ${ln(3.5)}/><circle cx="13" cy="7" r="2.5" fill="${W}"/><circle cx="29" cy="7" r="2.5" fill="${W}"/><path d="M21 28v5a8 8 0 0 0 16 0v-3" ${ln(3.5)}/><circle cx="37" cy="26" r="5" fill="${A}" stroke="${W}" stroke-width="2.5"/>`,
+cap:`<polygon points="24,8 45,19 24,30 3,19" fill="${W}"/><path d="M12 25v9c0 3 5.5 6 12 6s12-3 12-6v-9l-12 6z" fill="#dbeafe"/><path d="M42 20v14" ${ln(2.5,A)}/><circle cx="42" cy="36" r="2.8" fill="${A}"/>`,
+school:`<polygon points="24,5 43,19 5,19" fill="${A}"/><rect x="8" y="19" width="32" height="21" fill="${W}"/><rect x="20" y="28" width="8" height="12" rx="1.5" fill="${SH}"/><rect x="11" y="24" width="6" height="7" rx="1" fill="${SH}"/><rect x="31" y="24" width="6" height="7" rx="1" fill="${SH}"/><circle cx="24" cy="14" r="2.6" fill="${W}"/>`,
+brief:`<path d="M17 16v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4" ${ln(3)}/><rect x="5" y="16" width="38" height="24" rx="4.5" fill="${W}"/><rect x="5" y="26" width="38" height="3.2" fill="${SH}"/><rect x="20.5" y="23.5" width="7" height="8" rx="2" fill="${A}"/>`,
+elder:`<circle cx="19" cy="9" r="5.5" fill="${W}"/><path d="M12 41l3.5-18c.6-3 3-4.6 6-4.6s5.4 1.6 6 4.6l1.2 8" ${ln(5.5)}/><path d="M35 41V26a4.5 4.5 0 0 0-9 0" ${ln(3.2,A)}/>`,
+basket:`<path d="M15 22c0-9 4-14 9-14s9 5 9 14" ${ln(3,A)}/><path d="M6 22h36l-4.5 19h-27z" fill="${W}"/><path d="M17 27v10M24 27v10M31 27v10" ${ln(2.4,SH)}/><circle cx="19" cy="17" r="4.5" fill="#f87171"/><circle cx="29.5" cy="16" r="4" fill="${A}"/>`,
+car:`<path d="M5 31l4.2-10.5c1-2.8 3-4.2 6-4.2h18c3 0 5 1.4 6 4.2L43 31v8H5z" fill="${W}"/><polygon points="14,20 34,20 37.5,28 10.5,28" fill="${SH}"/><circle cx="14" cy="38.5" r="5" fill="${SH}" stroke="${W}" stroke-width="2.5"/><circle cx="34" cy="38.5" r="5" fill="${SH}" stroke="${W}" stroke-width="2.5"/><circle cx="10" cy="32" r="2.2" fill="${A}"/><circle cx="38" cy="32" r="2.2" fill="${A}"/>`,
+doc:`<rect x="9" y="5" width="30" height="38" rx="4" fill="${W}"/><path d="M15 13h18M15 19h18M15 25h11" ${ln(2.6,SH)}/><circle cx="32" cy="35" r="8" fill="${A}" stroke="${W}" stroke-width="2.5"/><path d="M28.5 35l2.7 2.8 4.8-5.2" ${ln(2.4,SH)}/>`,
+plane:`<g transform="rotate(45 24 24)"><rect x="21" y="3" width="6" height="40" rx="3" fill="${W}"/><polygon points="24,16 4,31 4,35 24,28 44,35 44,31" fill="${W}"/><polygon points="24,36 15,43 15,46 24,43 33,46 33,43" fill="${A}"/></g>`,
+star:`<polygon points="24,4 29.8,17 44,18.6 33.4,28.2 36.4,42 24,35 11.6,42 14.6,28.2 4,18.6 18.2,17" fill="${A}" stroke="${W}" stroke-width="2.6" stroke-linejoin="round"/>`,
+money:`<rect x="4" y="12" width="40" height="24" rx="4.5" fill="${W}"/><circle cx="24" cy="24" r="7" fill="${A}"/><circle cx="11" cy="24" r="2.3" fill="${SH}"/><circle cx="37" cy="24" r="2.3" fill="${SH}"/>`,
+phone:`<rect x="14" y="5" width="20" height="38" rx="4.5" fill="${W}"/><rect x="17.5" y="10" width="13" height="24" rx="1.8" fill="${SH}"/><path d="M3 18h9M9 14l4 4-4 4" ${ln(3,A)}/><path d="M45 30h-9M39 26l-4 4 4 4" ${ln(3,A)}/>`,
+shield:`<path d="M24 4l16 5.5V22c0 10.5-6.5 18-16 22-9.5-4-16-11.5-16-22V9.5z" fill="${W}"/><path d="M16 24l6 6 11-12" ${ln(4,'#10b981')}/>`,
+ticket:`<path d="M5 12h38v8a4 4 0 0 0 0 8v8H5v-8a4 4 0 0 0 0-8z" fill="${W}"/><path d="M19 15v18" stroke="${SH}" stroke-width="2.2" stroke-dasharray="3 3"/><rect x="25" y="17" width="6" height="6" fill="${SH}"/><rect x="33" y="17" width="5" height="5" fill="${SH}"/><rect x="25" y="25" width="5" height="5" fill="${SH}"/><rect x="32" y="25" width="6" height="6" fill="${A}"/>`,
+folder:`<path d="M4 12h15l4.5 5H44v24H4z" fill="${W}"/><polygon points="4,12 19,12 23.5,17 4,17" fill="${A}"/><path d="M12 26h24M12 32h16" ${ln(2.6,SH)}/>`,
+mega:`<path d="M5 19h9l17-10v30L14 29H5z" fill="${W}"/><rect x="9" y="29" width="7" height="12" rx="2.2" fill="${SH}"/><path d="M36 17c4 3 4 11 0 14M41 12c7 6 7 18 0 24" ${ln(3,A)}/>`,
+home:`<polygon points="24,4 45,23 3,23" fill="${A}"/><rect x="9" y="23" width="30" height="19" fill="${W}"/><rect x="20" y="29" width="8" height="13" rx="1.5" fill="${SH}"/><rect x="33" y="8" width="5" height="10" fill="${W}"/>`,
+grid:`<rect x="5" y="5" width="17" height="17" rx="4.5" fill="${W}"/><rect x="26" y="5" width="17" height="17" rx="4.5" fill="${A}"/><rect x="5" y="26" width="17" height="17" rx="4.5" fill="${A}"/><rect x="26" y="26" width="17" height="17" rx="4.5" fill="${W}"/>`,
+tools:`<path d="M16 17v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4" ${ln(3)}/><rect x="4" y="17" width="40" height="24" rx="4.5" fill="${W}"/><rect x="4" y="27" width="40" height="3.2" fill="${SH}"/><rect x="19.5" y="24" width="9" height="8.5" rx="2" fill="${A}"/>`,
+book:`<path d="M24 11c-5-3.5-12-4.5-19-3.5v29c7-1 14 0 19 3.5z" fill="${W}"/><path d="M24 11c5-3.5 12-4.5 19-3.5v29c-7-1-14 0-19 3.5z" fill="#dbeafe"/><path d="M24 11v29" stroke="${SH}" stroke-width="2"/><path d="M33 7.5v13l3.5-3 3.5 3v-13" fill="${A}"/>`,
+interior:`<path d="M24 4l16 5.5V22c0 10.5-6.5 18-16 22-9.5-4-16-11.5-16-22V9.5z" fill="${W}"/><polygon points="24,13 27.2,20.4 35,21.2 29.2,26.4 30.9,34 24,30 17.1,34 18.8,26.4 13,21.2 20.8,20.4" fill="${A}"/>`,
+justice:`<rect x="22" y="7" width="4" height="31" rx="1.5" fill="${W}"/><rect x="13" y="38" width="22" height="4.5" rx="2" fill="${W}"/><rect x="6" y="11" width="36" height="3.2" rx="1.6" fill="${W}"/><path d="M10 14l-6 14M10 14l6 14M38 14l-6 14M38 14l6 14" ${ln(1.8)}/><path d="M3 28h14a7 7 0 0 1-14 0zM31 28h14a7 7 0 0 1-14 0z" fill="${A}"/>`,
+health:`<path d="M18 5h12v13h13v12H30v13H18V30H5V18h13z" fill="${W}"/><path d="M21 12h6v11h9v6H27v9h-6v-9h-9v-6h9z" fill="#ef4444" opacity=".0"/><rect x="20.5" y="14" width="7" height="20" rx="1.5" fill="#ef4444"/><rect x="14" y="20.5" width="20" height="7" rx="1.5" fill="#ef4444"/>`,
+edu:`<rect x="4" y="7" width="40" height="27" rx="4" fill="${SH}" stroke="${W}" stroke-width="3.2"/><text x="24" y="28" text-anchor="middle" font-size="19" font-weight="900" fill="${W}" font-family="Tahoma,Arial,sans-serif">أ ب</text><path d="M15 41h18" ${ln(3.2,A)}/>`,
+labor:`<circle cx="16" cy="14" r="6" fill="${W}"/><path d="M4 41c0-8.5 5-14 12-14s12 5.5 12 14z" fill="${W}"/><circle cx="33" cy="16" r="5.2" fill="${A}"/><path d="M24 41c0-6.5 3.5-11 9-11.5 6 .5 10 5 10 11.5z" fill="${A}"/>`,
+bus:`<rect x="6" y="6" width="36" height="31" rx="7" fill="${W}"/><rect x="10" y="12" width="28" height="12" rx="2.5" fill="${SH}"/><rect x="6" y="28" width="36" height="3" fill="${A}"/><circle cx="15" cy="40" r="4.5" fill="${SH}" stroke="${W}" stroke-width="2.4"/><circle cx="33" cy="40" r="4.5" fill="${SH}" stroke="${W}" stroke-width="2.4"/>`,
+agri:`<path d="M13 44V13" ${ln(2.6)}/><ellipse cx="8.5" cy="19" rx="3.2" ry="5.2" transform="rotate(-25 8.5 19)" fill="${A}"/><ellipse cx="17.5" cy="19" rx="3.2" ry="5.2" transform="rotate(25 17.5 19)" fill="${A}"/><ellipse cx="8.5" cy="29" rx="3.2" ry="5.2" transform="rotate(-25 8.5 29)" fill="${A}"/><ellipse cx="17.5" cy="29" rx="3.2" ry="5.2" transform="rotate(25 17.5 29)" fill="${A}"/><ellipse cx="13" cy="10" rx="3" ry="5" fill="${A}"/><path d="M34 14c6 8 9.5 12.5 9.5 18a9.5 9.5 0 0 1-19 0c0-5.5 3.5-10 9.5-18z" fill="${W}"/><path d="M29.5 33a5 5 0 0 0 4.5 4.5" ${ln(2.2,SH)}/>`,
+trade:`<path d="M16 17c0-6 3.5-10 8-10s8 4 8 10" ${ln(3,A)}/><path d="M7 17h34l-3 26H10z" fill="${W}"/><circle cx="24" cy="29" r="7" fill="${A}"/><path d="M24 25v8M21 27.5h5.5" ${ln(2,SH)}/>`,
+build:`<rect x="5" y="20" width="19" height="23" fill="${W}"/><rect x="9" y="25" width="4.5" height="4.5" fill="${SH}"/><rect x="16" y="25" width="4.5" height="4.5" fill="${SH}"/><rect x="9" y="33" width="4.5" height="4.5" fill="${SH}"/><rect x="16" y="33" width="4.5" height="4.5" fill="${SH}"/><path d="M34 44V8M26 8h18M34 8l-8 7M34 8l8 7M40 8v10" ${ln(2.8,A)}/><rect x="37" y="18" width="6" height="5" fill="${W}"/>`,
+fin:`<circle cx="24" cy="24" r="19" fill="${A}" stroke="${W}" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="${SH}" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="900" fill="${SH}" font-family="Tahoma,Arial,sans-serif">د</text>`,
+dna:`<path d="M14 5c0 9 20 10 20 19S14 33 14 43" ${ln(3.4)}/><path d="M34 5c0 9-20 10-20 19s20 10 20 19" ${ln(3.4,A)}/><path d="M17.500 12h13M15 24h18M17.500 36h13" ${ln(2.400,SH)}/>`,
+flag:`<rect x="8" y="5" width="3.8" height="39" rx="1.9" fill="${W}"/><path d="M12 8h30l-6 8 6 8H12z" fill="${A}"/><path d="M12 14h24M12 19h26" ${ln(1.8,SH)}/>`
+};
+const EM={'🧬':'dna','🩺':'steth','🎓':'cap','🏫':'school','💼':'brief','👴':'elder','🛒':'basket','🚗':'car','📜':'doc','✈️':'plane','⭐':'star','💵':'money','📱':'phone','⚙️':'shield','🎫':'ticket','📦':'folder','📣':'mega','🏠':'home','🧩':'grid','🧰':'tools','📚':'book'};
+const MIN=[['التعليم العالي','cap'],['الداخلية','interior'],['العدل','justice'],['الصحة','health'],['التربية','edu'],['العمل','labor'],['النقل','bus'],['الزراعة','agri'],['التجارة','trade'],['الإعمار','build'],['المالية','fin'],['الاتحادية','flag']];
+const svg=n=>`<svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true">${I[n]}</svg>`;
+function run(){
+  document.querySelectorAll('.dbx-tile i,#dbxTabs button span').forEach(e=>{if(e.querySelector('svg'))return;const k=EM[e.textContent.trim()];if(k)e.innerHTML=svg(k);});
+  document.querySelectorAll('.tile-card,.ministry-hub-btn').forEach(c=>{const b=c.querySelector('.tile-icon-3d,.mini-3d-badge');if(!b||b.dataset.dbxs)return;const t=(c.querySelector('.tile-title')||c).innerText||'';const m=MIN.find(x=>t.includes(x[0]));if(m){b.innerHTML=svg(m[1]);b.dataset.dbxs='1';}});
+}
+run();
+let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,60);}).observe(document.body,{childList:true,subtree:true});
+}catch(e){console.error('addon8',e)}})();
+</script>
+
+<!--DUBSAR-ADDON9-POLISH-->
+<style>
+.dbx-staff .bottom-dock{display:none!important}
+.dbx-staff .hero-top>div[style*="display:flex"],.dbx-staff .id-card-glass{display:none!important}
+.dbx-staff .hero-header{padding-bottom:14px!important;border-bottom-left-radius:22px;border-bottom-right-radius:22px}
+.dbx-staff .screen{padding-bottom:24px!important}
+.role-strip{scroll-behavior:smooth;scroll-snap-type:x proximity}.role-chip{scroll-snap-align:center;white-space:nowrap}
+input[type=file]{font-family:inherit;font-size:12px;max-width:100%}
+input[type=file]::file-selector-button{font-family:inherit;font-weight:800;border:0;border-radius:10px;background:linear-gradient(180deg,#14213d,#071120);color:#f5d36b;padding:8px 14px;margin-inline-end:10px;cursor:pointer}
+</style>
+<script>
+(function(){try{
+const _sr=window.switchRole;
+window.switchRole=function(role,btn){_sr(role,btn);document.body.classList.toggle('dbx-staff',role!=='citizen');
+  try{btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}catch(e){}
+  window.scrollTo(0,0);const f=document.querySelector('.phone-frame');if(f&&f.scrollTo)f.scrollTo(0,0);};
+}catch(e){console.error('addon9',e)}})();
+</script>
+
+<!--DUBSAR-ADDON10-MISSING-->
+<script>
+(function(){try{
+const K='dbx_mp',$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d);};
+const CEN=['دائرة الطب العدلي — بغداد (الكرخ)','دائرة الطب العدلي — بغداد (الرصافة)','دائرة الطب العدلي — نينوى','دائرة الطب العدلي — البصرة','دائرة الطب العدلي — النجف','دائرة الطب العدلي — أربيل'];
+const PRV=['بغداد','نينوى','الأنبار','صلاح الدين','ديالى','كركوك','بابل','كربلاء','النجف','واسط','ذي قار','ميسان','البصرة','المثنى','القادسية','دهوك','أربيل','السليمانية'];
+let st=null,tab='fam';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}pmRender();};
+function seed(){
+  const R=(n,place,age,note,m)=>({id:'R-'+String(n).padStart(3,'0'),place,age,note,matched:m||null,created:addD(-40-n)});
+  st={remains:[R(1,'نينوى','25–35','موقع مقبرة جماعية (تجريبي)','MP-1006'),R(2,'الأنبار','18–25','عُثر عليه ضمن بقايا مجهولة (تجريبي)','MP-1005'),R(3,'ديالى','40–50','بقايا مجهولة (تجريبي)'),R(4,'بابل','30–40','بقايا مجهولة (تجريبي)'),R(5,'صلاح الدين','20–30','بقايا مجهولة (تجريبي)')],cases:[]};
+  const C=(n,name,age,g,last,place,status,x)=>Object.assign({id:'MP-'+(1000+n),name,age,gender:g,last,place,desc:'بيانات تجريبية',rel:'أخ',status,appt:null,review:null,handover:null,matched:null,court:null,created:addD(-30+n),demo:1},x||{});
+  st.cases=[C(1,'مفقود تجريبي 1',24,'ذكر','2014-06-10','الموصل','registered'),C(2,'مفقود تجريبي 2',31,'ذكر','2016-03-02','بغداد','sample_booked',{appt:{center:CEN[0],date:addD(4)}}),C(3,'مفقودة تجريبية 3',19,'أنثى','2015-08-21','الرمادي','sample_taken',{appt:{center:CEN[2],date:addD(-12)}}),C(4,'مفقود تجريبي 4',45,'ذكر','2007-01-15','ديالى','sample_taken',{appt:{center:CEN[1],date:addD(-20)}}),C(5,'مفقود تجريبي 5',22,'ذكر','2014-08-10','الأنبار','possible_match',{matched:'R-002',review:addD(3),appt:{center:CEN[0],date:addD(-15)}}),C(6,'مفقود تجريبي 6',29,'ذكر','2014-06-12','نينوى','confirmed_remains',{matched:'R-001',handover:addD(5),appt:{center:CEN[2],date:addD(-25)}})];
+  save();
+}
+function load(){try{st=JSON.parse(localStorage.getItem(K))}catch(e){st=null}if(!st||!st.cases||!st.remains)seed();}
+const S={registered:['مسجَّلة','#475569'],sample_booked:['موعد العيّنات محجوز','#0369a1'],sample_taken:['قيد المقارنة','#b45309'],no_match:['لا يوجد تشابه حتى الآن','#64748b'],possible_match:['تشابه محتمل — بانتظار تأكيد الخبير','#c2410c'],confirmed_remains:['تأكّدت الهوية — رفات','#047857'],confirmed_alive:['تأكّد أنه على قيد الحياة','#047857']};
+const STEP={registered:1,sample_booked:2,sample_taken:3,no_match:3,possible_match:3,confirmed_remains:4,confirmed_alive:4};
+const B=(l,fn,c,x)=>`<button type="button" class="btn ${c||'btn-navy'}" style="width:100%;margin-top:6px;${x||''}" onclick="${fn}">${l}</button>`;
+const GREY='background:#e2e8f0;color:#0f172a;box-shadow:none';
+const box='border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-top:8px;background:#fff';
+const inp='width:100%;margin-top:4px;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;box-sizing:border-box';
+const BD=h=>h.replace(/>([^<]*)</g,(m,t)=>'>'+t.replace(/\d{4}-\d{2}-\d{2}/g,'<bdi dir="ltr">$&</bdi>')+'<');
+function draw(body){openInfo('🧬 المفقودون والطب العدلي','وزارة الصحة — دائرة الطب العدلي',BD(
+ `<div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.8;margin-bottom:8px">⚠️ نسخة تجريبية ببيانات وهمية — لا تُدخل بيانات حقيقية. في النظام الفعلي لا تُعرض أي نتيجة وراثية للمواطن، ولا يُعلَن التطابق إلا بعد تأكيد خبير الطب العدلي.</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px">${B('👨‍👩‍👧 العائلة',"dbxMP.tab('fam')",tab==='fam'?'btn-navy':'',tab==='fam'?'margin-top:0':GREY+';margin-top:0')}${B('🏥 الطب العدلي (واجهة الموظف)',"dbxMP.tab('staff')",tab==='staff'?'btn-navy':'',tab==='staff'?'margin-top:0':GREY+';margin-top:0')}</div>`+body));}
+function steps(c){const n=STEP[c.status]||1,L=['تسجيل','العيّنات','المقارنة','النتيجة'];
+  return `<div style="display:flex;gap:4px;margin:8px 0">${L.map((l,i)=>`<div style="flex:1;text-align:center;font-size:10.5px"><div style="height:6px;border-radius:3px;background:${i<n?'#10b981':'#e2e8f0'}"></div><div style="margin-top:3px;color:${i<n?'#047857':'#94a3b8'};font-weight:${i===n-1?800:500}">${l}</div></div>`).join('')}</div>`;}
+function msg(c){const rm=c.matched&&st.remains.find(r=>r.id===c.matched);
+  switch(c.status){
+   case 'registered':return 'تم تسجيل القضية. الخطوة التالية: حجز موعد لسحب عيّنات الأقارب (أم أو أب أو أخ أو ابن).';
+   case 'sample_booked':return `موعد سحب العيّنات: <b>${c.appt.date}</b> — ${esc(c.appt.center)}. أحضر هويات الأقارب الذين سيقدمون العيّنات.`;
+   case 'sample_taken':return 'سُحبت العيّنات وهي قيد المقارنة مع سجل الرفات المجهول. ستصلك إشعارات عند ورود أي جديد.';
+   case 'no_match':return 'لا يوجد تشابه حتى الآن. تُعاد المقارنة كلما أُضيف رفات جديد إلى السجل.';
+   case 'possible_match':return `🔔 يوجد <b>تشابه محتمل</b>. هذه ليست نتيجة نهائية. راجعوا دائرة الطب العدلي في موعد التأكيد: <b>${c.review}</b> ليؤكدها الخبير.`;
+   case 'confirmed_remains':return `تأكدت الهوية من الطب العدلي (رفات). موعد استلام الرفات والوثائق: <b>${c.handover}</b>. تُستكمل شهادة الوفاة وإجراءات الدفن عبر المحكمة المختصة.`;
+   case 'confirmed_alive':return c.court?`تم التعرف على الشخص وهو على قيد الحياة. الطلب القضائي رقم <b>${c.court.no}</b> بتاريخ ${c.court.date} قيد النظر لدى المحكمة المختصة.`:'تم التعرف على الشخص وهو على قيد الحياة. لا تُعطى بيانات الاتصال إلا بموافقته وبقرار قضائي. قدّم طلبًا إلى القضاء.';}
+  return '';}
+function card(c){const s=S[c.status]||S.registered;let act='';
+  if(c.status==='registered')act=B('📅 حجز موعد سحب العيّنات',`dbxMP.book('${c.id}')`,'btn-green');
+  if(c.status==='confirmed_alive'&&!c.court)act=B('⚖️ تقديم طلب إلى القضاء',`dbxMP.court('${c.id}')`,'btn-navy');
+  return `<div style="${box}"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><b>${esc(c.name)}</b><span style="font-size:11px;font-weight:800;color:#fff;background:${s[1]};padding:2px 8px;border-radius:999px">${s[0]}</span></div>
+  <div style="font-size:11.5px;color:#526071;margin-top:3px">رقم القضية ${c.id} · ${c.gender} · ${c.age} سنة عند الاختفاء · آخر ظهور ${esc(c.last)} — ${esc(c.place)}</div>${steps(c)}<div style="font-size:12.5px;line-height:1.8">${msg(c)}</div>${act}</div>`;}
+function famView(){return B('➕ تسجيل مفقود',"dbxMP.form()",'btn-green')+(st.cases.length?st.cases.slice().reverse().map(card).join(''):`<div style="${box}">لا توجد قضايا مسجلة.</div>`);}
+function staffView(){
+  const sb=st.cases.filter(c=>c.status==='sample_booked'),cm=st.cases.filter(c=>c.status==='sample_taken'||c.status==='no_match'),pm=st.cases.filter(c=>c.status==='possible_match'),free=st.remains.filter(r=>!r.matched);
+  const row=(c,btn)=>`<div style="${box}"><b>${esc(c.name)}</b> <span style="font-size:11px;color:#64748b">${c.id}${c.appt?' · '+c.appt.date:''}</span>${btn}</div>`;
+  return `<div style="margin-top:10px;font-weight:800">1) عيّنات مجدولة (${sb.length})</div>${sb.map(c=>row(c,B('✔ تم سحب العيّنات وإرسالها للمختبر',`dbxMP.taken('${c.id}')`,'btn-green'))).join('')||`<div style="${box};color:#64748b">لا توجد.</div>`}
+  <div style="margin-top:12px;font-weight:800">2) المقارنة مع الرفات المجهول (${cm.length})</div>${cm.length>1?B('🔬 تشغيل المقارنة للجميع (محاكاة)',"dbxMP.cmpAll()",'btn-navy'):''}${cm.map(c=>row(c,B('🔬 مقارنة هذه القضية (محاكاة)',`dbxMP.cmp('${c.id}')`,'btn-navy'))).join('')||`<div style="${box};color:#64748b">لا توجد قضايا بانتظار المقارنة.</div>`}
+  <div style="margin-top:12px;font-weight:800">3) تشابه محتمل بانتظار تأكيد الخبير (${pm.length})</div>${pm.map(c=>row(c,`<div style="font-size:12px;margin-top:4px">الرفات المرجعي: <b>${c.matched}</b> · موعد التأكيد ${c.review}</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${B('رفات',`dbxMP.conf('${c.id}','remains')`,'btn-green','font-size:12px')}${B('حيّ',`dbxMP.conf('${c.id}','alive')`,'btn-navy','font-size:12px')}${B('استبعاد',`dbxMP.conf('${c.id}','no')`,'',GREY+';font-size:12px')}</div>`)).join('')||`<div style="${box};color:#64748b">لا توجد.</div>`}
+  <div style="margin-top:12px;font-weight:800">4) سجل الرفات المجهول (${st.remains.length} — ${free.length} غير مطابق)</div>${B('➕ إضافة رفات مجهول',"dbxMP.remForm()",'',GREY)}${st.remains.slice().reverse().map(r=>`<div style="${box};font-size:12px"><b>${r.id}</b> · ${esc(r.place)} · عمر تقديري ${esc(r.age)} · ${r.matched?'<span style="color:#047857">مربوط بقضية '+r.matched+'</span>':'غير مطابق'}<div style="color:#64748b">${esc(r.note||'')}</div></div>`).join('')}`;}
+function render(){draw(tab==='fam'?famView():staffView());}
+const field=(id,l,t,x)=>`<label style="display:block;font-size:12px;margin-top:8px">${l}<input id="${id}" type="${t||'text'}" style="${inp}" ${x||''}></label>`;
+const api={
+ open(){load();tab='fam';render();},
+ tab(t){tab=t;render();},
+ form(){draw(`<div style="${box}"><b>تسجيل مفقود</b>${field('mpName','الاسم (وهمي في النسخة التجريبية)')}${field('mpAge','العمر عند الاختفاء','number','min="0" max="110"')}<label style="display:block;font-size:12px;margin-top:8px">الجنس<select id="mpGen" style="${inp}"><option>ذكر</option><option>أنثى</option></select></label>${field('mpLast','تاريخ آخر ظهور','date','max="'+iso(new Date())+'"')}${field('mpPlace','مكان الاختفاء (مدينة أو منطقة)')}<label style="display:block;font-size:12px;margin-top:8px">صلتك بالمفقود<select id="mpRel" style="${inp}"><option>أم</option><option>أب</option><option>أخ</option><option>أخت</option><option>ابن</option><option>ابنة</option><option>قريب آخر</option></select></label><div id="mpMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('حفظ القضية','dbxMP.add()','btn-green')}${B('رجوع',"dbxMP.tab('fam')",'',GREY)}</div>`);},
+ add(){const g=i=>$(i).value.trim(),m=$('mpMsg');
+  if(!g('mpName')||!g('mpPlace')||!g('mpLast')||!(+g('mpAge')>=0)||g('mpAge')===''){m.innerText='أكمل الاسم والعمر وتاريخ آخر ظهور والمكان.';return;}
+  st.cases.push({id:'MP-'+(1001+st.cases.length),name:g('mpName'),age:+g('mpAge'),gender:g('mpGen')||$('mpGen').value,last:g('mpLast'),place:g('mpPlace'),desc:'',rel:$('mpRel').value,status:'registered',appt:null,review:null,handover:null,matched:null,court:null,created:iso(new Date())});save();tab='fam';render();},
+ book(id){const c=st.cases.find(x=>x.id===id);if(!c)return;draw(`<div style="${box}"><b>حجز موعد سحب العيّنات — ${esc(c.name)}</b><label style="display:block;font-size:12px;margin-top:8px">المركز<select id="mpCen" style="${inp}">${CEN.map(x=>`<option>${x}</option>`).join('')}</select></label>${field('mpDate','التاريخ','date','min="'+addD(1)+'" value="'+addD(3)+'"')}<div style="font-size:11.5px;color:#526071;margin-top:6px">يحضر الأقارب بالهوية الوطنية. تُسحب العيّنة في المركز تحت إشراف موظف مختص، ولا تُرفع من الهاتف.</div><div id="mpMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('تأكيد الحجز',`dbxMP.doBook('${id}')`,'btn-green')}${B('رجوع',"dbxMP.tab('fam')",'',GREY)}</div>`);},
+ doBook(id){const c=st.cases.find(x=>x.id===id),d=$('mpDate').value;if(!d||d<addD(1)){$('mpMsg').innerText='اختر تاريخًا لاحقًا.';return;}c.appt={center:$('mpCen').value,date:d};c.status='sample_booked';save();tab='fam';render();},
+ court(id){const c=st.cases.find(x=>x.id===id);if(!c)return;c.court={no:'JD-'+(5000+st.cases.filter(x=>x.court).length+1),date:iso(new Date())};save();render();},
+ taken(id){const c=st.cases.find(x=>x.id===id);if(c){c.status='sample_taken';save();render();}},
+ cmp(id,quiet){const c=st.cases.find(x=>x.id===id);if(!c)return;const free=st.remains.filter(r=>!r.matched);let h=0;for(const ch of c.id)h+=ch.charCodeAt(0);
+  if(free.length&&h%2===0){const r=free[h%free.length];r.matched=c.id;c.matched=r.id;c.status='possible_match';c.review=addD(3);}else c.status='no_match';
+  save();if(!quiet)render();},
+ cmpAll(){st.cases.filter(c=>c.status==='sample_taken'||c.status==='no_match').forEach(c=>api.cmp(c.id,true));render();},
+ conf(id,how){const c=st.cases.find(x=>x.id===id);if(!c)return;const r=st.remains.find(x=>x.id===c.matched);
+  if(how==='remains'){c.status='confirmed_remains';c.handover=addD(5);}
+  else if(how==='alive'){c.status='confirmed_alive';if(r){r.matched=null;}}
+  else{if(r)r.matched=null;c.matched=null;c.review=null;c.status='sample_taken';}
+  save();render();},
+ remForm(){draw(`<div style="${box}"><b>إضافة رفات مجهول (تجريبي)</b><label style="display:block;font-size:12px;margin-top:8px">مكان العثور<select id="mpRp" style="${inp}">${PRV.map(x=>`<option>${x}</option>`).join('')}</select></label>${field('mpRa','العمر التقديري (مثال 25–35)')}${field('mpRn','ملاحظات')}<div id="mpMsg" style="color:#b91c1c;font-size:12px;margin-top:6px"></div>${B('حفظ في السجل','dbxMP.remAdd()','btn-green')}${B('رجوع',"dbxMP.tab('staff')",'',GREY)}</div>`);},
+ remAdd(){const a=$('mpRa').value.trim();if(!a){$('mpMsg').innerText='أدخل العمر التقديري.';return;}st.remains.push({id:'R-'+String(st.remains.length+1).padStart(3,'0'),place:$('mpRp').value,age:a,note:$('mpRn').value.trim(),matched:null,created:iso(new Date())});
+  save();/* new remains: retry no_match cases */st.cases.filter(c=>c.status==='no_match').forEach(c=>api.cmp(c.id,true));tab='staff';render();}
+};
+window.dbxMP=api;
+/* sovereign panel: aggregate counters only */
+function stats(){const c=st.cases,n=s=>c.filter(x=>s.includes(x.status)).length;return{tot:c.length,samples:n(['sample_taken','no_match','possible_match','confirmed_remains','confirmed_alive']),rem:st.remains.length,free:st.remains.filter(r=>!r.matched).length,pend:n(['possible_match']),cr:n(['confirmed_remains']),ca:n(['confirmed_alive']),court:c.filter(x=>x.court).length};}
+function pmRender(){const el=$('dbxMPpm');if(!el||!st)return;const s=stats(),t=(v,l,c)=>`<div style="border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center"><div style="font-size:20px;font-weight:900;color:${c||'#0f172a'}">${v}</div><div style="font-size:11px;color:#526071">${l}</div></div>`;
+  el.innerHTML=`<strong style="font-size:14.5px">🧬 ملف المفقودين والطب العدلي</strong><div style="font-size:11.5px;color:#526071;margin:2px 0 8px">أرقام إجمالية فقط — لا تظهر هنا أسماء أو بيانات وراثية. (بيانات تجريبية)</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${t(s.tot,'مفقود مسجَّل')}${t(s.samples,'عيّنات قيد الفحص')}${t(s.free+'/'+s.rem,'رفات غير مطابق')}${t(s.pend,'تشابه محتمل بانتظار التأكيد','#c2410c')}${t(s.cr,'تأكدت هويتهم (رفات)','#047857')}${t(s.ca,'تأكد أنهم أحياء','#047857')}</div><div style="font-size:11.5px;margin-top:6px;color:#526071">طلبات قضائية مقدَّمة: <b>${s.court}</b></div>`;}
+/* mounts */
+load();
+const sec=document.createElement('section');sec.className='clean-card';sec.id='dbxMPpm';
+const anchor=$('dbxSpendPM');if(anchor)anchor.after(sec);else $('screen-pm').appendChild(sec);
+pmRender();
+setTimeout(()=>{const g=document.querySelector('#servicesCard div[style*="grid-template-columns"]');if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxMP.open()');b.innerHTML='<i>🧬</i><b>المفقودون</b><small>تسجيل والبحث عبر الطب العدلي</small>';g.appendChild(b);}},0);
+}catch(e){console.error('addon10',e)}})();
+</script>
 
 </body>
 </html>
