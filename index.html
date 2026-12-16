@@ -3960,5 +3960,93 @@ renderHero();window.dbxPM('ov');
 }catch(e){console.error('addon14',e)}})();
 </script>
 
+<!--DUBSAR-ADDON15-EMP-->
+<style>
+#screen-employee .emp-off{display:none!important}
+.eh{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:11px 12px;margin-bottom:11px}
+.eh .av{flex:0 0 46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#0f2442,#173a6b);color:#f6e29c;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(15,36,66,.3)}
+.eh b{display:block;font-size:13px;color:#071120}.eh small{display:block;font-size:10.8px;color:#64748b;margin-top:2px;line-height:1.5}
+.eh .on{margin-right:auto;text-align:center;font-size:10px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.en{background:linear-gradient(150deg,#071120 0%,#0f2442 62%,#173a6b 100%);border-radius:24px;padding:16px 14px 14px;color:#fff;text-align:center;position:relative;overflow:hidden;margin-bottom:11px;box-shadow:0 12px 28px rgba(7,17,32,.3)}
+.en:before{content:"";position:absolute;left:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(246,226,156,.22),transparent 70%)}
+.en .lb{font-size:11.5px;color:#cbd5e1;font-weight:700}
+.en .big{font-size:76px;line-height:1.05;font-weight:900;color:#f6e29c;letter-spacing:1px;margin:2px 0 6px;text-shadow:0 4px 18px rgba(246,226,156,.35)}
+.en .chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:800;margin-bottom:10px}
+.en #empCallCountdownBanner{margin:0!important;text-align:right;background:rgba(255,255,255,.08)!important;border-radius:14px!important}
+.ea{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-bottom:11px}
+.ea .main{width:100%;border:0;border-radius:16px;padding:15px 10px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,#059669,#047857);box-shadow:0 6px 14px rgba(5,150,105,.35);cursor:pointer;margin-bottom:8px}
+.ea .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ea .row2 .btn,.ea .chk .btn{width:100%;margin:0}
+.ea .chk{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.ea .chk input{margin:0!important}
+.ep{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-bottom:11px}
+.ep h4,.eq h4,.el h4{margin:0 0 9px;font-size:13px;font-weight:900;color:#071120}
+.ep .stats-grid{margin:0 0 10px!important;grid-template-columns:1fr 1fr 1fr 1fr!important;gap:6px!important}
+.ep .stat-item{padding:7px 4px!important;text-align:center}.ep .stat-item span{font-size:9.6px!important;display:block;line-height:1.35}.ep .stat-item strong{font-size:15px!important}
+.pbar{height:10px;background:#eef2f7;border-radius:6px;overflow:hidden}.pbar u{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#10b981);border-radius:6px}
+.pm2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pm2 div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center;font-size:10.6px;color:#64748b}.pm2 b{display:block;font-size:15px;color:#0f2442;margin-top:2px}
+.eq,.el{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-bottom:11px}
+.qi{display:flex;align-items:center;gap:10px;border-radius:12px;padding:7px 9px;margin:6px 0;background:#f8fafc;font-size:11.8px}
+.qi .n{flex:0 0 46px;text-align:center;font-weight:900;font-size:15px;color:#0f2442;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:3px 0}
+.qi.nx{background:#fffbeb;border:1px solid #fcd34d}.qi.nx .n{background:#f6e29c;border-color:#d4af37}
+.qi span{flex:1;color:#475569}.qi em{font-style:normal;font-size:10.4px;color:#64748b;white-space:nowrap}
+.li{display:flex;gap:8px;align-items:center;font-size:11.6px;padding:6px 0;border-bottom:1px dashed #e2e8f0}.li:last-child{border:0}
+.li i{font-style:normal;flex:0 0 22px;height:22px;border-radius:50%;background:#ecfdf5;color:#047857;display:flex;align-items:center;justify-content:center;font-size:11px}
+.li small{margin-right:auto;color:#94a3b8;font-size:10.2px}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),scr=$('screen-employee');if(!scr)return;
+const sec=scr.querySelector('section');if(!sec)return;
+const q=s=>sec.querySelector(s);
+const banner=$('empCallCountdownBanner'),grid=q('.stats-grid'),inp=$('empTicketInput'),fb=$('empFeedback');
+const btn=t=>[...sec.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').indexOf(t)>-1);
+const bCheck=btn('checkEmpTicket'),bProg=btn('setEmpInProgress'),bCall=btn('startEmployeeCallCountdown'),bFin=btn('finishEmpTicket');
+const h3=sec.querySelector('h3'),p=sec.querySelector(':scope > p');if(h3)h3.style.display='none';if(p)p.style.display='none';
+const log=(()=>{try{return JSON.parse(localStorage.getItem('dbx_emp_log')||'[]')}catch(e){return[]}})();
+const tm=()=>new Date().toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+const saveLog=()=>{try{localStorage.setItem('dbx_emp_log',JSON.stringify(log.slice(0,30)))}catch(e){}};
+/* profile */
+const hd=document.createElement('div');hd.className='eh';
+hd.innerHTML=`<div class="av">٣</div><div><b>شباك رقم 3 — موظف الاستقبال</b><small>مديرية الأحوال المدنية والجوازات · الدوام 8:00 ص – 2:00 م<br>(حساب تجريبي)</small></div><span class="on">● على رأس العمل</span>`;
+/* now serving */
+const nw=document.createElement('div');nw.className='en';
+nw.innerHTML=`<div class="lb">الدور الحالي</div><div class="big" id="dbxEmpBig">—</div><div class="chip" id="dbxEmpChip">—</div>`;
+if(banner)nw.appendChild(banner);
+/* actions */
+const ac=document.createElement('div');ac.className='ea';
+if(bFin){bFin.className='main';bFin.removeAttribute('style');bFin.textContent='✔ منجز واستدعاء التالي';ac.appendChild(bFin);}
+const r2=document.createElement('div');r2.className='row2';if(bProg)r2.appendChild(bProg);if(bCall){bCall.textContent='🔔 استدعاء / إعادة العدّ';r2.appendChild(bCall);}ac.appendChild(r2);
+const ck=document.createElement('div');ck.className='chk';if(inp)ck.appendChild(inp);if(bCheck)ck.appendChild(bCheck);ac.appendChild(ck);
+if(fb)ac.appendChild(fb);
+/* performance */
+const pf=document.createElement('div');pf.className='ep';pf.innerHTML='<h4>📊 أداء اليوم</h4>';
+if(grid)pf.appendChild(grid);
+const pr=document.createElement('div');pr.id='dbxEmpPerf';pf.appendChild(pr);
+/* queue + log */
+const qu=document.createElement('div');qu.className='eq';qu.id='dbxEmpQ';
+const lg=document.createElement('div');lg.className='el';lg.id='dbxEmpLog';
+sec.after(hd);hd.after(nw);nw.after(ac);ac.after(pf);pf.after(qu);qu.after(lg);
+sec.classList.add('emp-off');
+function cur(){try{return +activeTurn}catch(e){return +($('empNumBox')||{}).textContent||0}}
+function done(){try{return +doneTotal}catch(e){return +($('empDoneBox')||{}).textContent||0}}
+let last=cur();
+function render(){const a=cur(),d=done(),st=($('empCurrentStatusBox')||{}).textContent||'';
+  $('dbxEmpBig').textContent=a;$('dbxEmpChip').textContent=st?('حالة المعاملة: '+st):'جاهز';
+  const T=250,pct=Math.min(100,Math.round(d/T*100));
+  pr.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span>الهدف اليومي (${T} معاملة)</span><b>${pct}%</b></div><div class="pbar"><u style="width:${pct}%"></u></div>
+  <div class="pm2"><div>متوسط زمن المعاملة<b>4 د 12 ث</b></div><div>تقييم المواطنين<b dir="ltr">4.6 / 5 ★</b></div></div>`;
+  const wait=Math.max(0,290-a);
+  qu.innerHTML=`<h4>🎟️ الأدوار القادمة <small style="font-weight:700;color:#64748b">· المنتظرون تقريباً ${wait}</small></h4>`+[1,2,3,4,5].map(i=>`<div class="qi${i===1?' nx':''}"><span class="n">${a+i}</span><span>${i===1?'الدور التالي':'بانتظار الاستدعاء'}</span><em>≈ ${i*4} دقيقة</em></div>`).join('');
+  lg.innerHTML=`<h4>🕘 آخر العمليات</h4>`+(log.length?log.slice(0,6).map(x=>`<div class="li"><i>✔</i>${x[0]}<small>${x[1]}</small></div>`).join(''):'<div style="font-size:11.5px;color:#64748b">لا توجد عمليات بعد في هذه الجلسة.</div>');
+}
+function tick(){const a=cur();if(a>last){for(let k=last;k<a;k++)log.unshift(['أُنجز الدور #'+k,tm()]);saveLog();}last=a;render();}
+const mo=new MutationObserver(()=>tick());
+['empNumBox','empDoneBox','empCurrentStatusBox','empInProgressBox'].forEach(id=>{const e=$(id);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true});});
+render();
+}catch(e){console.error('addon15',e)}})();
+</script>
+
 </body>
 </html>
