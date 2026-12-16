@@ -3854,5 +3854,111 @@ render();
 }catch(e){console.error('addon13',e)}})();
 </script>
 
+<!--DUBSAR-ADDON14-PM-->
+<style>
+#screen-pm .pm-off{display:none!important}
+.pmh{background:linear-gradient(145deg,#071120 0%,#0f2442 60%,#173a6b 100%);border-radius:22px;padding:16px 16px 14px;color:#fff;position:relative;overflow:hidden;margin-bottom:12px;box-shadow:0 10px 26px rgba(7,17,32,.28)}
+.pmh:before{content:"";position:absolute;inset:auto -40px -60px auto;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(246,226,156,.28),transparent 70%)}
+.pmh-top{display:flex;align-items:center;gap:10px}
+.pmh-crown{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#fde68a,#d4af37);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:0 0 44px}
+.pmh h2{margin:0;font-size:18px;font-weight:900;color:#f6e29c}
+.pmh small{display:block;font-size:11px;color:#cbd5e1;margin-top:2px}
+.pmh-live{margin-right:auto;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.5);color:#6ee7b7;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pmh-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pmh-k div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 10px}
+.pmh-k span{display:block;font-size:10.5px;color:#cbd5e1}
+.pmh-k b{display:block;font-size:15px;margin-top:2px;color:#fff;font-weight:900}
+.pmh-k b i{font-style:normal;font-size:10px;color:#94a3b8;font-weight:700;margin-right:3px}
+.pmh.mini .pmh-k,.pmh.mini>small{display:none}.pmh.mini{padding-bottom:12px}
+.pmt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#e8edf4;border-radius:16px;padding:4px;margin-bottom:12px;position:sticky;top:0;z-index:5}
+.pmt button{border:0;background:transparent;border-radius:12px;padding:8px 2px;font:inherit;font-size:11.2px;font-weight:800;color:#475569;cursor:pointer;line-height:1.3}
+.pmt button.on{background:#fff;color:#0f2442;box-shadow:0 2px 8px rgba(15,36,66,.18)}
+.pmc{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:13px;margin-bottom:12px}
+.pmc h4{margin:0 0 9px;font-size:13px;color:#071120;font-weight:900}
+.pmb{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:7px;margin:7px 0;font-size:11px}
+.pmb em{font-style:normal;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmb i{display:block;height:9px;border-radius:6px;background:#eef2f7;overflow:hidden}
+.pmb i u{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#d4af37,#f6e29c)}
+.pmb b{font-size:10.5px;color:#0f2442}
+.pma{display:flex;align-items:center;gap:9px;border-radius:14px;padding:9px 10px;margin:7px 0;font-size:11.8px;line-height:1.5}
+.pma .ic{flex:0 0 30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.pma div{flex:1}.pma button{border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:10.8px;font-weight:800;cursor:pointer;color:#fff;white-space:nowrap}
+.pm-mo{display:flex;align-items:flex-end;gap:7px;height:96px;padding-top:6px}
+.pm-mo div{flex:1;text-align:center;font-size:9.5px;color:#475569;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pm-mo u{display:block;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#38bdf8,#0369a1);min-height:3px;margin-bottom:3px}
+.pm-mo b{font-size:9px;color:#0f2442}
+.pmq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pmq button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:10px 6px;font:inherit;font-size:11.4px;font-weight:800;color:#0f2442;cursor:pointer}
+.pmx{display:flex;gap:8px;margin-bottom:8px}.pmx button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:7px;font:inherit;font-size:11px;font-weight:800;color:#0f2442;cursor:pointer}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),PR=ministerialProfiles,PER=600;
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+const M=n=>Math.round(n).toLocaleString('en-US');
+const short=n=>n.replace(/^وزارة\s*/,'').replace(/^الهيئات\s*/,'هيئات ');
+const scr=$('screen-pm');if(!scr)return;
+const kids=[...scr.children];
+const first=kids.find(e=>e.tagName==='SECTION'&&!e.id);
+const moneyBtn=kids.find(e=>e.tagName==='DIV'&&/العائد المالي/.test(e.textContent)&&e.querySelector('button'));
+const clearBtn=kids.find(e=>e.tagName==='DIV'&&/مسح بيانات/.test(e.textContent));
+const G={min:[first],sp:[moneyBtn,$('dbxSpendPM'),clearBtn],rep:[$('dbxBLpm'),$('dbxMPpm')]};
+/* hero */
+const hero=document.createElement('section');hero.className='pmh';hero.id='dbxPMhero';
+const tabs=document.createElement('div');tabs.className='pmt';tabs.id='dbxPMtabs';
+const ov=document.createElement('div');ov.id='dbxPMov';G.ov=[ov];
+scr.insertBefore(hero,scr.firstChild);hero.after(tabs);tabs.after(ov);
+const T=[['ov','نظرة عامة'],['min','الوزارات'],['sp','الصرفيات'],['rep','البلاغات والمفقودون']];
+tabs.innerHTML=T.map(t=>`<button type="button" data-g="${t[0]}" onclick="dbxPM('${t[0]}')">${t[1]}</button>`).join('');
+/* extra bar in spend tab */
+const bar=document.createElement('div');bar.className='pmx';bar.id='dbxPMx';
+bar.innerHTML='<button type="button" onclick="dbxPMall(1)">📂 فتح كل الوزارات</button><button type="button" onclick="dbxPMall(0)">📁 طي الكل</button>';
+if(G.sp[1])G.sp[1].before(bar);G.sp.splice(1,0,bar);
+window.dbxPMall=o=>{document.querySelectorAll('#dbxSpendPM details[data-k]').forEach(d=>{if(/^m\d+$/.test(d.dataset.k))d.open=!!o;});};
+function data(){
+  let R=0,Dn=0,Lg=0;const rows=PR.map((p,i)=>{const d=p.depts.reduce((a,x)=>a+x.doneCount,0),l=p.depts.reduce((a,x)=>a+x.lagCount,0);R+=d*PER;Dn+=d;Lg+=l;return{i,n:p.name,r:d*PER,lag:l/(d+l)*100};});
+  const ex=LS('dbx_exp').filter(e=>e.paid),S=ex.reduce((a,e)=>a+e.amt,0);
+  const mo=[];const d=new Date();for(let k=5;k>=0;k--){const x=new Date(d.getFullYear(),d.getMonth()-k,1);mo.push({k:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),l:['كانون2','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين1','تشرين2','كانون1'][x.getMonth()],v:0});}
+  ex.forEach(e=>{const m=mo.find(z=>z.k===(e.dt2||e.dt).slice(0,7));if(m)m.v+=e.amt;});
+  const bl=LS('dbx_bl'),esc=bl.filter(r=>!r.responded&&Date.now()>r.created+864e5).length;
+  return{R,S,rows,mo,Dn,Lg,comp:Dn/(Dn+Lg)*100,esc,bl:bl.length};
+}
+function renderHero(){const D=data();
+  const dt=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  hero.innerHTML=`<div class="pmh-top"><div class="pmh-crown"><svg width="26" height="26" viewBox="0 0 36 36"><path d="M7 24L10 11L18 17L26 11L29 24H7Z" fill="#071120"/><rect x="8" y="25.5" width="20" height="3" rx="1.5" fill="#071120"/></svg></div><div><h2>اللوحة السيادية</h2><small>${dt}</small></div><span class="pmh-live">● بيانات تجريبية</span></div>
+  <small style="margin-top:10px;font-size:11.5px">مرحباً بك. هذه نظرة موحّدة على <b style="color:#f6e29c">${PR.length}</b> وزارة وهيئة: العائد والصرف والإنجاز وبلاغات المواطنين.</small>
+  <div class="pmh-k"><div><span>إجمالي العائد</span><b>${M(D.R)}<i>د.ع</i></b></div><div><span>إجمالي المصروف</span><b>${M(D.S)}<i>د.ع</i></b></div><div><span>المتبقي</span><b style="color:#6ee7b7">${M(D.R-D.S)}<i>د.ع</i></b></div><div><span>معدل الإنجاز العام</span><b>${D.comp.toFixed(1)}%</b></div></div>`;
+}
+function renderOv(){const D=data();
+  const top=D.rows.slice().sort((a,b)=>b.r-a.r).slice(0,6),mx=top[0].r;
+  const lag=D.rows.filter(r=>r.lag>=10).sort((a,b)=>b.lag-a.lag).slice(0,3);
+  const mm=Math.max(1,...D.mo.map(m=>m.v));
+  const al=[];
+  if(D.esc)al.push(['#fef2f2','#dc2626','🚨',`<b>${D.esc}</b> بلاغ مواطن لم يُستجب له خلال 24 ساعة وصُعّد إلى الوزير ورئيس الوزراء.`,'rep','عرض']);
+  if(lag.length)al.push(['#fffbeb','#d97706','⏱️',`وزارات تتجاوز نسبة التلكؤ فيها 10%: <b>${lag.map(r=>short(r.n)+' ('+r.lag.toFixed(1)+'%)').join('، ')}</b>.`,'min','تفاصيل']);
+  if(!al.length)al.push(['#ecfdf5','#059669','✅','لا توجد تنبيهات حرجة حالياً.','ov','']);
+  ov.innerHTML=`<div class="pmc"><h4>🚩 تنبيهات تحتاج انتباهك</h4>${al.map(a=>`<div class="pma" style="background:${a[0]}"><span class="ic" style="background:#fff">${a[2]}</span><div>${a[3]}</div>${a[5]?`<button style="background:${a[1]}" onclick="dbxPM('${a[4]}')">${a[5]}</button>`:''}</div>`).join('')}</div>
+  <div class="pmc"><h4>🏛️ أعلى الوزارات عائداً</h4>${top.map(r=>`<div class="pmb"><em>${short(r.n)}</em><i><u style="width:${Math.round(r.r/mx*100)}%"></u></i><b>${M(r.r/1000)} ألف</b></div>`).join('')}</div>
+  <div class="pmc"><h4>📅 الصرف الشهري (آخر 6 أشهر)</h4><div class="pm-mo">${D.mo.map(m=>`<div><b>${m.v?M(m.v/1000)+' ألف':'-'}</b><u style="height:${Math.round(m.v/mm*62)}px"></u>${m.l}</div>`).join('')}</div></div>
+  <div class="pmc"><h4>⚡ إجراءات سريعة</h4><div class="pmq"><button onclick="openPmAllMinistriesComparisonReport()">📈 مقارنة جميع الوزارات</button><button onclick="dbx.all()">💰 مجموع العائد</button><button onclick="dbxPM('min')">🏛️ البحث عن وزارة</button><button onclick="dbxPM('sp')">🧾 تفاصيل الصرفيات</button></div></div>`;
+}
+window.dbxPM=g=>{
+  Object.keys(G).forEach(k=>G[k].forEach(e=>{if(e)e.classList.toggle('pm-off',k!==g);}));
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));hero.classList.toggle('mini',g!=='ov');
+  if(g==='ov'){renderOv();renderHero();}
+  try{window.scrollTo({top:0})}catch(e){}
+};
+/* tidy the old header card */
+if(first){const p=first.querySelector(':scope > p');if(p)p.style.display='none';
+  first.querySelectorAll('.stat-item strong').forEach(e=>{if(/جميع الوزارات \(\d+\)/.test(e.textContent))e.textContent='جميع الوزارات ('+PR.length+')';});
+  const h=first.querySelector('.card-title-3d');if(h)h.style.display='none';}
+/* ministries start collapsed (24 of them) */
+setTimeout(()=>window.dbxPMall(0),50);
+const sr=window.switchRole;
+window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='pm'){renderHero();renderOv();}return r;};
+renderHero();window.dbxPM('ov');
+}catch(e){console.error('addon14',e)}})();
+</script>
+
 </body>
 </html>
