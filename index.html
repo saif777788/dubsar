@@ -1566,9 +1566,69 @@
       depts: ["الخدمات الزراعية والبيطرية", "إدارة المياه والري والمبازل", "الاستصلاح وحماية المحاصيل"]
     },
     {
-      name: "الوزارات والهيئات الاتحادية الأخرى",
+      name: "وزارة الخارجية",
       pedestal: "pedestal-gov",
-      depts: ["الدفاع، الخارجية، الكهرباء، النفط", "الاتصالات، الصناعة، الثقافة، الشباب", "البيئة، الهجرة، العلوم والتكنولوجيا"]
+      depts: ["تصديق الوثائق والمستندات الرسمية", "الشؤون القنصلية والجوازات الدبلوماسية", "رعاية العراقيين في الخارج والبعثات"]
+    },
+    {
+      name: "وزارة الدفاع",
+      pedestal: "pedestal-traffic",
+      depts: ["التجنيد والتطوع والمعاملات العسكرية", "الخدمات الطبية العسكرية", "شؤون المتقاعدين العسكريين وذوي الشهداء"]
+    },
+    {
+      name: "وزارة الكهرباء",
+      pedestal: "pedestal-jobs",
+      depts: ["التوزيع والجباية وربط العدادات", "الشكاوى وانقطاع التيار", "التجهيز والصيانة والمشاريع"]
+    },
+    {
+      name: "وزارة النفط",
+      pedestal: "pedestal-ration",
+      depts: ["توزيع المنتجات النفطية والغاز السائل", "محطات الوقود وبطاقات الوقود", "الشركات النفطية والتعيين والتدريب"]
+    },
+    {
+      name: "وزارة الاتصالات",
+      pedestal: "pedestal-uni",
+      depts: ["الإنترنت والبنى التحتية", "البريد والتوفير", "تراخيص شركات الاتصالات والإعلام"]
+    },
+    {
+      name: "وزارة الصناعة والمعادن",
+      pedestal: "pedestal-pension",
+      depts: ["الإجازات الصناعية وتسجيل المصانع", "الشركات العامة والمنتجات المحلية", "المعادن والمقالع والتعدين"]
+    },
+    {
+      name: "وزارة الشباب والرياضة",
+      pedestal: "pedestal-school",
+      depts: ["المنح والمبادرات للشباب", "الأندية والملاعب والاتحادات", "المدن الرياضية والفعاليات"]
+    },
+    {
+      name: "وزارة الثقافة والسياحة والآثار",
+      pedestal: "pedestal-courts",
+      depts: ["المواقع السياحية والفنادق وتراخيصها", "الآثار والمتاحف", "الفعاليات والمهرجانات والمكتبات"]
+    },
+    {
+      name: "وزارة البيئة",
+      pedestal: "pedestal-health",
+      depts: ["شكاوى التلوث والنفايات", "التقييم البيئي وإجازات المشاريع", "المحميات والتشجير"]
+    },
+    {
+      name: "وزارة التخطيط",
+      pedestal: "pedestal-gov",
+      depts: ["الجهاز المركزي للإحصاء", "التعداد والبيانات السكانية", "متابعة المشاريع والخطط التنموية"]
+    },
+    {
+      name: "وزارة الهجرة والمهجرين",
+      pedestal: "pedestal-pension",
+      depts: ["النازحون والعائدون", "منح العودة وإعادة التوطين", "شؤون الهجرة والمهاجرين"]
+    },
+    {
+      name: "وزارة العلوم والتكنولوجيا",
+      pedestal: "pedestal-uni",
+      depts: ["براءات الاختراع وحقوق الملكية", "مراكز البحث والتطوير", "الابتكار والتحول الرقمي"]
+    },
+    {
+      name: "الهيئات المستقلة والاتحادية الأخرى",
+      pedestal: "pedestal-gov",
+      depts: ["هيئة الاستثمار الوطنية", "هيئة النزاهة والرقابة", "البنك المركزي والهيئات المستقلة"]
     }
   ];
 
@@ -2255,11 +2315,119 @@
     },
     {
       id: 'other_ministries',
-      name: 'الوزارات والهيئات الاتحادية الأخرى (الدفاع، الخارجية، الكهرباء، النفط، وغيرها)',
+      name: 'الهيئات المستقلة والاتحادية الأخرى (الاستثمار، النزاهة، البنك المركزي)',
       depts: [
         { name: 'شؤون المواطنين والملفات المشتركة للوزارات', completion: '92.6%', delay: '7.4%', lagNote: 'متابعة المعاملات والطلبات الواردة', warn: false, doneCount: 1120, lagCount: 90 },
         { name: 'دوائر الخدمات والاتصالات والبنى التحتية', completion: '90.4%', delay: '9.6%', lagNote: 'معالجة البلاغات والطلبات الفنية', warn: false, doneCount: 860, lagCount: 91 },
         { name: 'لجان المتابعة والرقابة الإدارية', completion: '89.0%', delay: '11.0%', lagNote: 'تدقيق الملفات المتأخرة ورفع التوصيات', warn: true, doneCount: 534, lagCount: 66 }
+      ]
+    },
+    {
+      id: 'min_x0',
+      name: 'وزارة الخارجية',
+      depts: [
+        { name: 'تصديق الوثائق والمستندات الرسمية', completion: '93.1%', delay: '6.9%', lagNote: 'إنجاز منتظم للتصديقات', warn: false, doneCount: 1240, lagCount: 92 },
+        { name: 'الشؤون القنصلية والجوازات الدبلوماسية', completion: '91.0%', delay: '9.0%', lagNote: 'متابعة طلبات الجوازات الخاصة', warn: false, doneCount: 430, lagCount: 43 },
+        { name: 'رعاية العراقيين في الخارج والبعثات', completion: '88.5%', delay: '11.5%', lagNote: 'متابعة معاملات البعثات', warn: false, doneCount: 310, lagCount: 40 }
+      ]
+    },
+    {
+      id: 'min_x1',
+      name: 'وزارة الدفاع',
+      depts: [
+        { name: 'التجنيد والتطوع والمعاملات العسكرية', completion: '90.2%', delay: '9.8%', lagNote: 'متابعة طلبات التطوع', warn: false, doneCount: 720, lagCount: 78 },
+        { name: 'الخدمات الطبية العسكرية', completion: '92.5%', delay: '7.5%', lagNote: 'انتظام المواعيد الطبية', warn: false, doneCount: 390, lagCount: 32 },
+        { name: 'شؤون المتقاعدين العسكريين وذوي الشهداء', completion: '87.0%', delay: '13.0%', lagNote: 'تدقيق الملفات القديمة', warn: true, doneCount: 540, lagCount: 81 }
+      ]
+    },
+    {
+      id: 'min_x2',
+      name: 'وزارة الكهرباء',
+      depts: [
+        { name: 'التوزيع والجباية وربط العدادات', completion: '86.0%', delay: '14.0%', lagNote: 'تأخر في ربط العدادات الجديدة', warn: true, doneCount: 1350, lagCount: 220 },
+        { name: 'الشكاوى وانقطاع التيار', completion: '83.5%', delay: '16.5%', lagNote: 'بلاغات الأعطال في أوقات الذروة', warn: true, doneCount: 1100, lagCount: 217 },
+        { name: 'التجهيز والصيانة والمشاريع', completion: '89.0%', delay: '11.0%', lagNote: 'متابعة مشاريع المحطات', warn: false, doneCount: 460, lagCount: 57 }
+      ]
+    },
+    {
+      id: 'min_x3',
+      name: 'وزارة النفط',
+      depts: [
+        { name: 'توزيع المنتجات النفطية والغاز السائل', completion: '91.4%', delay: '8.6%', lagNote: 'انتظام التوزيع', warn: false, doneCount: 980, lagCount: 92 },
+        { name: 'محطات الوقود وبطاقات الوقود', completion: '89.8%', delay: '10.2%', lagNote: 'متابعة محطات التعبئة', warn: false, doneCount: 640, lagCount: 73 },
+        { name: 'الشركات النفطية والتعيين والتدريب', completion: '92.0%', delay: '8.0%', lagNote: 'إنجاز منتظم', warn: false, doneCount: 300, lagCount: 26 }
+      ]
+    },
+    {
+      id: 'min_x4',
+      name: 'وزارة الاتصالات',
+      depts: [
+        { name: 'الإنترنت والبنى التحتية', completion: '85.5%', delay: '14.5%', lagNote: 'شكاوى سرعة الإنترنت', warn: true, doneCount: 870, lagCount: 148 },
+        { name: 'البريد والتوفير', completion: '93.0%', delay: '7.0%', lagNote: 'أداء منتظم', warn: false, doneCount: 420, lagCount: 32 },
+        { name: 'تراخيص شركات الاتصالات والإعلام', completion: '90.0%', delay: '10.0%', lagNote: 'متابعة التراخيص', warn: false, doneCount: 210, lagCount: 23 }
+      ]
+    },
+    {
+      id: 'min_x5',
+      name: 'وزارة الصناعة والمعادن',
+      depts: [
+        { name: 'الإجازات الصناعية وتسجيل المصانع', completion: '88.0%', delay: '12.0%', lagNote: 'تدقيق الإجازات', warn: false, doneCount: 380, lagCount: 52 },
+        { name: 'الشركات العامة والمنتجات المحلية', completion: '90.5%', delay: '9.5%', lagNote: 'متابعة الإنتاج', warn: false, doneCount: 260, lagCount: 27 },
+        { name: 'المعادن والمقالع والتعدين', completion: '87.5%', delay: '12.5%', lagNote: 'تأخر الكشف الميداني', warn: true, doneCount: 190, lagCount: 27 }
+      ]
+    },
+    {
+      id: 'min_x6',
+      name: 'وزارة الشباب والرياضة',
+      depts: [
+        { name: 'المنح والمبادرات للشباب', completion: '92.0%', delay: '8.0%', lagNote: 'إنجاز منتظم', warn: false, doneCount: 520, lagCount: 45 },
+        { name: 'الأندية والملاعب والاتحادات', completion: '90.0%', delay: '10.0%', lagNote: 'متابعة الحجوزات', warn: false, doneCount: 330, lagCount: 37 },
+        { name: 'المدن الرياضية والفعاليات', completion: '94.0%', delay: '6.0%', lagNote: 'أداء جيد', warn: false, doneCount: 280, lagCount: 18 }
+      ]
+    },
+    {
+      id: 'min_x7',
+      name: 'وزارة الثقافة والسياحة والآثار',
+      depts: [
+        { name: 'المواقع السياحية والفنادق وتراخيصها', completion: '89.5%', delay: '10.5%', lagNote: 'متابعة تراخيص الفنادق', warn: false, doneCount: 340, lagCount: 40 },
+        { name: 'الآثار والمتاحف', completion: '93.5%', delay: '6.5%', lagNote: 'أداء منتظم', warn: false, doneCount: 230, lagCount: 16 },
+        { name: 'الفعاليات والمهرجانات والمكتبات', completion: '91.0%', delay: '9.0%', lagNote: 'إنجاز جيد', warn: false, doneCount: 270, lagCount: 27 }
+      ]
+    },
+    {
+      id: 'min_x8',
+      name: 'وزارة البيئة',
+      depts: [
+        { name: 'شكاوى التلوث والنفايات', completion: '84.0%', delay: '16.0%', lagNote: 'تأخر معالجة البلاغات', warn: true, doneCount: 410, lagCount: 78 },
+        { name: 'التقييم البيئي وإجازات المشاريع', completion: '88.5%', delay: '11.5%', lagNote: 'تدقيق التقارير', warn: false, doneCount: 250, lagCount: 32 },
+        { name: 'المحميات والتشجير', completion: '92.0%', delay: '8.0%', lagNote: 'إنجاز منتظم', warn: false, doneCount: 160, lagCount: 14 }
+      ]
+    },
+    {
+      id: 'min_x9',
+      name: 'وزارة التخطيط',
+      depts: [
+        { name: 'الجهاز المركزي للإحصاء', completion: '94.0%', delay: '6.0%', lagNote: 'أداء منتظم', warn: false, doneCount: 300, lagCount: 19 },
+        { name: 'التعداد والبيانات السكانية', completion: '91.0%', delay: '9.0%', lagNote: 'متابعة تحديث البيانات', warn: false, doneCount: 420, lagCount: 42 },
+        { name: 'متابعة المشاريع والخطط التنموية', completion: '88.0%', delay: '12.0%', lagNote: 'مراجعة التقارير الدورية', warn: false, doneCount: 240, lagCount: 33 }
+      ]
+    },
+    {
+      id: 'min_x10',
+      name: 'وزارة الهجرة والمهجرين',
+      depts: [
+        { name: 'النازحون والعائدون', completion: '87.0%', delay: '13.0%', lagNote: 'متابعة ملفات العودة', warn: true, doneCount: 610, lagCount: 91 },
+        { name: 'منح العودة وإعادة التوطين', completion: '85.0%', delay: '15.0%', lagNote: 'تدقيق الاستحقاق', warn: true, doneCount: 440, lagCount: 78 },
+        { name: 'شؤون الهجرة والمهاجرين', completion: '91.0%', delay: '9.0%', lagNote: 'إنجاز جيد', warn: false, doneCount: 180, lagCount: 18 }
+      ]
+    },
+    {
+      id: 'min_x11',
+      name: 'وزارة العلوم والتكنولوجيا',
+      depts: [
+        { name: 'براءات الاختراع وحقوق الملكية', completion: '92.0%', delay: '8.0%', lagNote: 'أداء منتظم', warn: false, doneCount: 150, lagCount: 13 },
+        { name: 'مراكز البحث والتطوير', completion: '90.0%', delay: '10.0%', lagNote: 'متابعة المشاريع', warn: false, doneCount: 210, lagCount: 23 },
+        { name: 'الابتكار والتحول الرقمي', completion: '93.0%', delay: '7.0%', lagNote: 'إنجاز جيد', warn: false, doneCount: 260, lagCount: 20 }
       ]
     }
   ];
@@ -3371,10 +3539,13 @@ build:`<rect x="5" y="20" width="19" height="23" fill="${W}"/><rect x="9" y="25"
 fin:`<circle cx="24" cy="24" r="19" fill="${A}" stroke="${W}" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="${SH}" stroke-width="2"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="900" fill="${SH}" font-family="Tahoma,Arial,sans-serif">د</text>`,
 dna:`<path d="M14 5c0 9 20 10 20 19S14 33 14 43" ${ln(3.4)}/><path d="M34 5c0 9-20 10-20 19s20 10 20 19" ${ln(3.4,A)}/><path d="M17.500 12h13M15 24h18M17.500 36h13" ${ln(2.400,SH)}/>`,
 pin:`<path d="M24 3C15 3 8.500 9.500 8.500 18c0 11 15.500 27 15.500 27s15.500-16 15.500-27C39.500 9.500 33 3 24 3z" fill="${W}"/><circle cx="24" cy="18" r="6.500" fill="${A}"/><path d="M14 44h20" ${ln(3,A)}/>`,
-flag:`<rect x="8" y="5" width="3.8" height="39" rx="1.9" fill="${W}"/><path d="M12 8h30l-6 8 6 8H12z" fill="${A}"/><path d="M12 14h24M12 19h26" ${ln(1.8,SH)}/>`
+flag:`<rect x="8" y="5" width="3.8" height="39" rx="1.9" fill="${W}"/><path d="M12 8h30l-6 8 6 8H12z" fill="${A}"/><path d="M12 14h24M12 19h26" ${ln(1.8,SH)}/>`,
+bolt:`<path d="M27 4L11 27h11l-3 17 18-25H26z" fill="${A}"/><path d="M27 4L11 27h6" ${ln(1.8,SH)}/>`,
+oil:`<path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5z" fill="${A}"/><path d="M18 30a6 6 0 0 0 6 6" ${ln(2.5,W)}/>`,
+ball:`<circle cx="24" cy="24" r="17" fill="${W}"/><path d="M24 15l8 6-3 9H19l-3-9z" fill="${A}"/><path d="M24 7v8M32 21l9-3M29 30l5 8M19 30l-5 8M16 21l-9-3" ${ln(2,A)}/>`
 };
 const EM={'📍':'pin','🧬':'dna','🩺':'steth','🎓':'cap','🏫':'school','💼':'brief','👴':'elder','🛒':'basket','🚗':'car','📜':'doc','✈️':'plane','⭐':'star','💵':'money','📱':'phone','⚙️':'shield','🎫':'ticket','📦':'folder','📣':'mega','🏠':'home','🧩':'grid','🧰':'tools','📚':'book'};
-const MIN=[['التعليم العالي','cap'],['الداخلية','interior'],['العدل','justice'],['الصحة','health'],['التربية','edu'],['العمل','labor'],['النقل','bus'],['الزراعة','agri'],['التجارة','trade'],['الإعمار','build'],['المالية','fin'],['الاتحادية','flag']];
+const MIN=[['التعليم العالي','cap'],['الداخلية','interior'],['العدل','justice'],['الصحة','health'],['التربية','edu'],['العمل','labor'],['النقل','bus'],['الزراعة','agri'],['التجارة','trade'],['الإعمار','build'],['المالية','fin'],['الخارجية','flag'],['الدفاع','shield'],['الكهرباء','bolt'],['النفط','oil'],['الاتصالات','phone'],['الصناعة','tools'],['الشباب','ball'],['الثقافة','star'],['البيئة','agri'],['التخطيط','grid'],['الهجرة','home'],['العلوم والتكنولوجيا','book'],['الهيئات','flag'],['الاتحادية','flag']];
 const svg=n=>`<svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true">${I[n]}</svg>`;
 function run(){
   document.querySelectorAll('.dbx-tile i,#dbxTabs button span').forEach(e=>{if(e.querySelector('svg'))return;const k=EM[e.textContent.trim()];if(k)e.innerHTML=svg(k);});
