@@ -4432,5 +4432,179 @@ renderMin();
 }catch(e){console.error('addon18',e)}})();
 </script>
 
+<!--DUBSAR-ADDON19-DUES-->
+<style>
+.dbx-tile .dbx-bd{position:absolute;top:6px;left:8px;background:#dc2626;color:#fff;border-radius:999px;font-size:10px;font-weight:900;min-width:18px;height:18px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-style:normal;box-shadow:0 2px 6px rgba(220,38,38,.5)}
+.dbx-tile{position:relative}
+#dbxDueToast{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);z-index:400;max-width:400px;width:calc(100% - 24px);background:#071120;color:#fff;border:1px solid #d4af37;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.6;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .45s;cursor:pointer;display:flex;gap:9px;align-items:center}
+#dbxDueToast.on{transform:translate(-50%,0)}#dbxDueToast b{color:#f6e29c}
+.du-s{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.du-s div{border-radius:14px;padding:9px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:10.8px;color:#64748b}.du-s b{display:block;font-size:17px;color:#0f2442;margin-top:2px}
+.du-t{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e8edf4;border-radius:14px;padding:4px;margin-bottom:10px}.du-t button{border:0;background:transparent;border-radius:11px;padding:7px 2px;font:inherit;font-size:11.2px;font-weight:800;color:#475569;cursor:pointer}.du-t button.on{background:#fff;color:#0f2442;box-shadow:0 2px 8px rgba(15,36,66,.18)}
+.du-c{border:1px solid #e2e8f0;border-radius:16px;padding:11px;margin:9px 0;background:#fff}
+.du-c .h{display:flex;gap:10px;align-items:center}.du-c .ic{flex:0 0 40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#f1f5f9}
+.du-c .tt{flex:1;min-width:0}.du-c .tt b{display:block;font-size:12.5px;color:#071120;line-height:1.4}.du-c .tt small{display:block;font-size:10.4px;color:#64748b;line-height:1.5}
+.du-c .am{font-weight:900;font-size:14px;color:#0f2442;white-space:nowrap}
+.du-chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.2px;font-weight:800}
+.du-a{display:flex;gap:7px;margin-top:9px}.du-a button{flex:1;border:0;border-radius:11px;padding:8px 6px;font:inherit;font-size:11.4px;font-weight:800;cursor:pointer}
+.du-p{background:linear-gradient(135deg,#059669,#047857);color:#fff}.du-g{background:#f1f5f9;color:#0f2442}
+.du-tb{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}.du-tb td{padding:6px 4px;border-bottom:1px dashed #e2e8f0}.du-tb td:last-child{text-align:left;font-weight:800}.du-tb tr.t td{border:0;font-size:14px;color:#0f2442;font-weight:900}
+.du-m{display:flex;align-items:center;gap:9px;border:2px solid #e2e8f0;border-radius:13px;padding:9px 10px;margin:6px 0;font-size:12px;cursor:pointer}.du-m.on{border-color:#047857;background:#ecfdf5}.du-m small{display:block;color:#64748b;font-size:10.4px}
+.du-n{display:flex;gap:9px;align-items:flex-start;padding:9px;border-radius:13px;margin:6px 0;background:#f8fafc;font-size:11.8px;line-height:1.6;cursor:pointer;border:1px solid #e2e8f0}.du-n.u{background:#fffbeb;border-color:#fcd34d}.du-n i{font-style:normal;font-size:18px}.du-n small{display:block;color:#94a3b8;font-size:10px}
+.du-e{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:11px;padding:8px;font-size:11.5px;font-weight:800;margin:8px 0}
+.du-ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:11px;padding:8px;font-size:11.5px;font-weight:800;margin:8px 0}
+.cl-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cl-f .full{grid-column:1/-1}
+.cl-f label{display:block;font-size:10.8px;font-weight:800;color:#334155;margin-bottom:3px}.cl-f input,.cl-f select,.cl-f textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:11px;padding:8px 9px;font:inherit;font-size:12px;background:#fff}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),DAY=864e5,SUR=.05;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const M=n=>Math.round(n).toLocaleString('en-US'),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PR=ministerialProfiles,mn=k=>(PR.find(p=>p.name.includes(k))||{name:k}).name;
+const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short',year:'numeric'}),tm=t=>new Date(t).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+let CLMSG='';let SEEN0=0;let D=L('dbx_due',null),BAL=L('dbx_due_bal',250000),SEEN=L('dbx_due_seen',0);SEEN0=SEEN;
+const save=()=>S('dbx_due',D.slice(-400));
+if(!D){D=[];const n=sod(Date.now()),mk=(o)=>D.push(Object.assign({mine:true,t0:n},o));
+  mk({id:'D-1001',mi:mn('الكهرباء'),dept:'دائرة التوزيع والجباية',kind:'bill',title:'فاتورة كهرباء — الشهر الماضي',ref:'مشترك 4471-203',amount:38500,issued:n-10*DAY,due:n+5*DAY,desc:'استهلاك 310 ك.و.س بالتعرفة المنزلية.'});
+  mk({id:'D-1002',mi:mn('الإعمار'),dept:'مديرية الماء والمجاري',kind:'bill',title:'فاتورة ماء وصرف صحي',ref:'مشترك W-88213',amount:12000,issued:n-25*DAY,due:n-3*DAY,desc:'فاتورة ربع سنوية.'});
+  mk({id:'D-1003',mi:mn('الإعمار'),dept:'أمانة بغداد — البلدية',kind:'fine',title:'غرامة تجاوز على الرصيف',ref:'مخالفة 5521/ب',amount:75000,issued:n-3*DAY,due:n+27*DAY,desc:'تجاوز بإشغال الرصيف أمام العقار بالبضائع. يحق لك الاعتراض لدى البلدية خلال 15 يوماً.'});
+  mk({id:'D-1004',mi:mn('الداخلية'),dept:'مديرية المرور العامة',kind:'fine',title:'غرامة تجاوز السرعة',ref:'مركبة 55126 بغداد',amount:50000,issued:n-6*DAY,due:n+9*DAY,desc:'تجاوز السرعة المقررة بتاريخ مسجّل بكاميرا المراقبة.'});
+  mk({id:'D-1005',mi:mn('المالية'),dept:'الهيئة العامة للضرائب',kind:'tax',title:'الضريبة العقارية السنوية',ref:'عقار 14/778 م1',amount:120000,issued:n-5*DAY,due:n+45*DAY,desc:'ضريبة العقار للسنة الحالية.'});
+  mk({id:'D-1006',mi:mn('الكهرباء'),dept:'دائرة التوزيع والجباية',kind:'bill',title:'فاتورة كهرباء — قبل شهرين',ref:'مشترك 4471-203',amount:41200,issued:n-40*DAY,due:n-25*DAY,desc:'',paid:{at:n-27*DAY,method:'رصيد دوبسار',total:41200,rc:'RC-70418'}});
+  const ms=['الكهرباء','الإعمار','الداخلية','المالية','الاتصالات','النفط','التجارة','النقل'],base=[38000,16000,60000,140000,22000,30000,90000,45000],kd=['bill','bill','fine','tax','bill','bill','fee','fee'];
+  ms.forEach((k,j)=>{for(let i=0;i<7;i++){const s=i%5,am=Math.round(base[j]*(1+(i%4)*.55)/500)*500,is=n-(20+i*6)*DAY;
+    const o={mine:false,t0:n,id:'D-'+(3000+j*10+i),mi:mn(k),dept:'',kind:kd[j],title:['فاتورة كهرباء','فاتورة ماء وبلدية','غرامة مرورية','ضريبة عقارية','فاتورة اتصالات','فاتورة منتجات نفطية','رسم تجاري','رسم نقل'][j],ref:'',amount:am,issued:is,due:s===3?n+(4+i)*DAY:s===4?n-(2+i)*DAY:is+15*DAY};
+    if(s<3)o.paid={at:is+(2+i%6)*DAY,method:'رصيد دوبسار',total:am,rc:'RC-'+(80000+j*10+i)};D.push(o);}});
+  save();}
+const st=d=>d.paid?'paid':Date.now()>d.due+DAY-1?'over':d.due-Date.now()<=7*DAY?'soon':'open';
+const owed=d=>d.paid?d.paid.total:d.amount+(st(d)==='over'?Math.round(d.amount*SUR):0);
+const mine=()=>D.filter(d=>d.mine),unp=()=>mine().filter(d=>!d.paid);
+const ICON=d=>/الكهرباء/.test(d.mi)?'⚡':/الإعمار/.test(d.mi)?(d.kind==='fine'?'🏙️':'💧'):/الداخلية/.test(d.mi)?'🚦':/المالية/.test(d.mi)?'🏛️':/الاتصالات/.test(d.mi)?'📱':d.kind==='fine'?'⚠️':d.kind==='tax'?'🏛️':d.kind==='fee'?'🧾':'📄';
+const KN={bill:'فاتورة',fine:'غرامة',fee:'رسم',tax:'ضريبة'};
+const CH={paid:['مسددة','#047857','#ecfdf5'],over:['متأخرة','#b91c1c','#fef2f2'],soon:['تستحق قريباً','#b45309','#fffbeb'],open:['غير مسددة','#1d4ed8','#eff6ff']};
+const chip=d=>{const c=CH[st(d)];return `<span class="du-chip" style="color:${c[1]};background:${c[2]}">${c[0]}</span>`};
+/* notices (derived) */
+function notices(){const a=[];mine().forEach(d=>{const s=st(d),I=ICON(d);
+  a.push({t:d.issued,d:d.id,ic:'📨',txt:`صدرت مطالبة جديدة من <b>${esc(d.mi)}</b>: ${esc(d.title)} بمبلغ <b>${M(d.amount)} د.ع</b>. آخر موعد للسداد ${dt(d.due)}.`});
+  if(!d.paid&&d.due-7*DAY>d.issued&&Date.now()>=d.due-7*DAY)a.push({t:d.due-7*DAY,d:d.id,ic:'⏰',txt:`تذكير: <b>${esc(d.title)}</b> تستحق السداد في ${dt(d.due)}.`});
+  if(!d.paid&&s==='over')a.push({t:d.due+DAY,d:d.id,ic:'🚨',txt:`تأخّر سداد <b>${esc(d.title)}</b>. أُضيفت غرامة تأخير ${SUR*100}% ويصبح المبلغ المستحق <b>${M(owed(d))} د.ع</b>.`});
+  if(d.paid)a.push({t:d.paid.at,d:d.id,ic:'✅',txt:`تم سداد <b>${esc(d.title)}</b> — وصل رقم ${d.paid.rc}.`});});
+  return a.filter(x=>x.t<=Date.now()+1000).sort((x,y)=>y.t-x.t);}
+const unread=()=>notices().filter(n=>n.t>SEEN).length;
+/* sheet */
+let v='list',f='unpaid',cur=null,PM='wal',msg='',sel=null;
+function setSheet(t,d,h){$('sheetTitle').innerText=t;$('sheetDesc').innerText=d;$('sheetBody').innerHTML=h;}
+const open=(w,id)=>{v=w||'list';const tt=document.getElementById('dbxDueToast');if(tt)tt.classList.remove('on');cur=id||null;msg='';if(v==='not'){SEEN0=SEEN;SEEN=Date.now();S('dbx_due_seen',SEEN);}render();$('sheetBackdrop').style.display='flex';refresh();};
+function render(){({list:vList,det:vDet,rcpt:vRcpt,not:vNot,all:vAll}[v]||vList)();}
+function card(d){const s=st(d);return `<div class="du-c"><div class="h"><div class="ic">${ICON(d)}</div><div class="tt"><b>${esc(d.title)}</b><small>${esc(d.mi.replace('وزارة ',''))}${d.dept?' · '+esc(d.dept):''}</small><small>${d.paid?'سُدّدت '+dt(d.paid.at):'آخر موعد: '+dt(d.due)} · ${chip(d)}</small></div><div class="am">${M(owed(d))}<small style="font-size:9px;color:#64748b;display:block">د.ع</small></div></div>
+  <div class="du-a"><button class="du-g" onclick="dbxDue.go('det','${d.id}')">${d.paid?'🧾 الوصل والتفاصيل':'التفاصيل'}</button>${d.paid?'':`<button class="du-p" onclick="dbxDue.go('det','${d.id}')">💳 سدّد الآن</button>`}</div></div>`}
+function vList(){const u=unp(),tot=u.reduce((a,d)=>a+owed(d),0),ov=u.filter(d=>st(d)==='over').length,nx=u.slice().sort((a,b)=>a.due-b.due)[0];
+  const arr=mine().filter(d=>f==='all'||(f==='unpaid')===!d.paid).sort((a,b)=>(a.paid?1:0)-(b.paid?1:0)||a.due-b.due);
+  setSheet('💳 مستحقاتي','الفواتير والغرامات والرسوم التي أصدرتها الدوائر الحكومية بحقك، مع إمكانية السداد مباشرة.',`
+  <div class="du-s"><div>المبلغ المستحق الآن<b style="color:${tot?'#b91c1c':'#047857'}">${M(tot)} د.ع</b></div><div>${u.length} غير مسددة${ov?` · <span style="color:#b91c1c">${ov} متأخرة</span>`:''}<b style="font-size:13px">${nx?'أقربها: '+dt(nx.due):'لا مستحقات 🎉'}</b></div></div>
+  <div class="du-t">${[['unpaid','غير مسددة'],['paid','المسددة'],['all','الكل']].map(x=>`<button class="${f===x[0]?'on':''}" onclick="dbxDue.flt('${x[0]}')">${x[1]}</button>`).join('')}</div>
+  ${msg?`<div class="du-ok">${msg}</div>`:''}
+  ${arr.map(card).join('')||'<div style="text-align:center;color:#64748b;font-size:12px;padding:14px">لا توجد عناصر.</div>'}
+  ${u.length>1&&f!=='paid'?`<button class="du-a du-p" style="width:100%;display:block;border:0;border-radius:13px;padding:12px;font:inherit;font-weight:900;font-size:13px;margin-top:8px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#059669,#047857)" onclick="dbxDue.go('all')">💳 سدّد الكل (${M(tot)} د.ع)</button>`:''}
+  <button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('not')">🔔 الإشعارات ${unread()?'('+unread()+' جديد)':''}</button>
+  <div style="font-size:10px;color:#94a3b8;margin-top:8px;line-height:1.6;text-align:center">تُضاف غرامة تأخير ${SUR*100}% على المطالبة بعد انتهاء موعد السداد. نسخة تجريبية: لا يوجد دفع حقيقي.</div>`);}
+function methods(total){return [['wal','💼 رصيد دوبسار',`الرصيد: ${M(BAL)} د.ع`+(BAL<total?' — غير كافٍ':'')],['card','💳 بطاقة مصرفية','ماستر / فيزا / كي كارد'],['pay','📱 محفظة دفع إلكتروني','زين كاش وغيرها']].map(m=>`<div class="du-m ${PM===m[0]?'on':''}" onclick="dbxDue.pm('${m[0]}')"><span style="font-size:18px">${m[1].slice(0,2)}</span><span style="flex:1"><b>${m[1].slice(3)}</b><small>${m[2]}</small></span><span>${PM===m[0]?'●':'○'}</span></div>`).join('');}
+function vDet(){const d=D.find(x=>x.id===cur);if(!d)return vList();const s=st(d),late=s==='over'?Math.round(d.amount*SUR):0,tot=owed(d);
+  setSheet(ICON(d)+' '+d.title,(d.mi.replace('وزارة ','')+(d.dept?' — '+d.dept:'')),`
+  <div style="margin-bottom:6px">${chip(d)} ${d.ref?`<span style="font-size:11px;color:#64748b">· ${esc(d.ref)}</span>`:''}</div>
+  <table class="du-tb"><tr><td>تاريخ الإصدار</td><td>${dt(d.issued)}</td></tr><tr><td>آخر موعد للسداد</td><td>${dt(d.due)}</td></tr><tr><td>المبلغ الأصلي</td><td>${M(d.amount)} د.ع</td></tr>${late?`<tr><td style="color:#b91c1c">غرامة تأخير ${SUR*100}%</td><td style="color:#b91c1c">${M(late)} د.ع</td></tr>`:''}<tr class="t"><td>${d.paid?'المبلغ المسدّد':'الإجمالي المستحق'}</td><td>${M(tot)} د.ع</td></tr></table>
+  ${d.desc?`<div style="font-size:11.6px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px;line-height:1.7">${esc(d.desc)}</div>`:''}
+  ${msg?`<div class="du-e">${msg}</div>`:''}
+  ${d.paid?`<div class="du-ok">✔ سُدّدت بتاريخ ${dt(d.paid.at)} عبر ${esc(d.paid.method)} — وصل ${d.paid.rc}</div><button class="du-p" style="width:100%;border:0;border-radius:13px;padding:12px;font:inherit;font-weight:900;cursor:pointer" onclick="dbxDue.go('rcpt','${d.id}')">🧾 عرض الوصل</button>`:
+  `<div style="font-size:12px;font-weight:800;margin:12px 0 2px">طريقة الدفع</div>${methods(tot)}${PM==='wal'&&BAL<tot?`<button class="du-g" style="width:100%;border:0;border-radius:11px;padding:8px;font:inherit;font-weight:800;cursor:pointer" onclick="dbxDue.top()">＋ شحن 100,000 د.ع (تجريبي)</button>`:''}
+  <button class="du-p" style="width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px" onclick="dbxDue.pay(['${d.id}'])">🔐 تأكيد الدفع بالبصمة — ${M(tot)} د.ع</button>`}
+  <button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('list')">← رجوع</button>`);}
+function vAll(){const u=unp(),tot=u.reduce((a,d)=>a+owed(d),0);
+  setSheet('💳 سداد كل المستحقات',u.length+' مطالبة · الإجمالي '+M(tot)+' د.ع',`${msg?`<div class="du-e">${msg}</div>`:''}<table class="du-tb">${u.map(d=>`<tr><td>${ICON(d)} ${esc(d.title)}</td><td>${M(owed(d))}</td></tr>`).join('')}<tr class="t"><td>الإجمالي</td><td>${M(tot)} د.ع</td></tr></table>
+  <div style="font-size:12px;font-weight:800;margin:10px 0 2px">طريقة الدفع</div>${methods(tot)}${PM==='wal'&&BAL<tot?`<button class="du-g" style="width:100%;border:0;border-radius:11px;padding:8px;font:inherit;font-weight:800;cursor:pointer" onclick="dbxDue.top()">＋ شحن 100,000 د.ع (تجريبي)</button>`:''}
+  <button class="du-p" style="width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-size:14px;font-weight:900;cursor:pointer;margin-top:8px" onclick="dbxDue.pay(${JSON.stringify(u.map(d=>d.id)).replace(/"/g,"'")})">🔐 تأكيد الدفع بالبصمة — ${M(tot)} د.ع</button>
+  <button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('list')">← رجوع</button>`);}
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const N=21,u=4;let r='';const fin=(x,y)=>{r+=`<rect x="${x*u}" y="${y*u}" width="${7*u}" height="${7*u}" fill="#000"/><rect x="${(x+1)*u}" y="${(y+1)*u}" width="${5*u}" height="${5*u}" fill="#fff"/><rect x="${(x+2)*u}" y="${(y+2)*u}" width="${3*u}" height="${3*u}" fill="#000"/>`};
+  fin(0,0);fin(14,0);fin(0,14);for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;h=(h*1103515245+12345)>>>0;if((h>>>16)&1)r+=`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#000"/>`;}
+  return `<svg viewBox="0 0 ${N*u} ${N*u}" width="120" height="120" style="background:#fff;border:6px solid #fff">${r}</svg>`;}
+function rcptHtml(d){return `<div style="text-align:center"><div style="font-size:34px">✅</div><b style="font-size:15px">تم السداد بنجاح</b><div style="font-size:11px;color:#64748b;margin:2px 0 10px">وصل إلكتروني رقم <bdi dir="ltr">${d.paid.rc}</bdi></div>${qr(d.paid.rc+d.id)}</div>
+  <table class="du-tb"><tr><td>الخدمة</td><td>${esc(d.title)}</td></tr><tr><td>الجهة</td><td>${esc(d.mi)}</td></tr>${d.ref?`<tr><td>المرجع</td><td>${esc(d.ref)}</td></tr>`:''}<tr><td>طريقة الدفع</td><td>${esc(d.paid.method)}</td></tr><tr><td>تاريخ ووقت السداد</td><td>${dt(d.paid.at)} ${tm(d.paid.at)}</td></tr><tr class="t"><td>المبلغ المسدّد</td><td>${M(d.paid.total)} د.ع</td></tr></table>`;}
+function vRcpt(){const d=D.find(x=>x.id===cur);if(!d||!d.paid)return vList();
+  setSheet('🧾 وصل السداد',d.title,`${rcptHtml(d)}<div style="font-size:10px;color:#94a3b8;text-align:center;margin:6px 0">وصل تجريبي غير معتمد</div>
+  <button class="du-p" style="width:100%;border:0;border-radius:13px;padding:12px;font:inherit;font-weight:900;cursor:pointer" onclick="dbxDue.print('${d.id}')">🖨️ طباعة / حفظ PDF</button>
+  <button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('list')">← مستحقاتي</button>`);}
+function vNot(){const n=notices();setSheet('🔔 إشعارات الدوائر','ما يصلك من الدوائر: مطالبات جديدة وتذكير بالمواعيد وإشعارات التأخير والسداد.',
+  (n.map(x=>`<div class="du-n${x.t>SEEN0?' u':''}" onclick="dbxDue.go('det','${x.d}')"><i>${x.ic}</i><div>${x.txt}<small>${dt(x.t)} ${tm(x.t)}</small></div></div>`).join('')||'<div style="text-align:center;color:#64748b;font-size:12px;padding:14px">لا توجد إشعارات.</div>')+
+  `<button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('list')">← مستحقاتي</button>`);}
+window.dbxDue={open,go:(w,id)=>{v=w;if(id)cur=id;msg='';if(w==='not'){SEEN0=SEEN;SEEN=Date.now();S('dbx_due_seen',SEEN);refresh();}render();},flt:x=>{f=x;render();},pm:m=>{PM=m;render();},
+  top:()=>{BAL+=100000;S('dbx_due_bal',BAL);render();},
+  pay:ids=>{const ds=ids.map(i=>D.find(x=>x.id===i)).filter(d=>d&&!d.paid),tot=ds.reduce((a,d)=>a+owed(d),0);
+    if(PM==='wal'&&BAL<tot){msg='رصيد دوبسار غير كافٍ. اشحن الرصيد أو اختر طريقة دفع أخرى.';render();return;}
+    const mt={wal:'رصيد دوبسار',card:'بطاقة مصرفية',pay:'محفظة دفع إلكتروني'}[PM];
+    ds.forEach((d,i)=>{d.paid={at:Date.now(),method:mt,total:owed(d),rc:'RC-'+(100000+Math.floor(Math.random()*899999))};});
+    if(PM==='wal'){BAL-=tot;S('dbx_due_bal',BAL);}save();
+    if(ds.length===1){cur=ds[0].id;v='rcpt';}else{v='list';f='paid';msg=`✔ تم سداد ${ds.length} مطالبات بمبلغ ${M(tot)} د.ع. أُرسلت الوصولات إلى إشعاراتك.`;}
+    render();refresh();},
+  print:id=>{const d=D.find(x=>x.id===id);if(!d||!d.paid)return;let pa=$('dbxPrintArea');if(!pa){pa=document.createElement('div');pa.id='dbxPrintArea';document.body.appendChild(pa);}
+    pa.innerHTML=`<h1>منظومة دوبسار — وصل سداد</h1><div style="font-size:11px">نسخة تجريبية غير معتمدة</div>${rcptHtml(d).replace(/class="du-tb"/,'class="pt"')}`;window.print();},
+  issue:()=>{const g=i=>($(i)||{}).value||'',mi=+$('dbxMinSel0').value||0,name=PR[mi].name,amt=+g('clAmt'),due=g('clDue'),ti=g('clTitle').trim(),e=$('clMsg');
+    if(!ti||!(amt>0)||!due){e.className='du-e';e.textContent='أكمل العنوان والمبلغ وتاريخ الاستحقاق.';return;}
+    if(new Date(due).getTime()<sod(Date.now())){e.className='du-e';e.textContent='لا يمكن أن يكون الاستحقاق قبل اليوم.';return;}
+    D.push({id:'D-'+(2000+D.filter(x=>x.mine).length+1),mine:true,mi:name,dept:g('clDept'),kind:g('clKind'),title:ti,ref:g('clRef').trim(),amount:Math.round(amt),issued:Date.now(),due:sod(new Date(due).getTime()),desc:g('clNote').trim(),by:'موظف الجباية'});
+    save();CLMSG='✔ صدرت المطالبة، وأُرسل إشعار فوري إلى المواطن في التطبيق.';refresh();clRender(true);}};
+/* ---------- citizen entry points ---------- */
+function refresh(){const u=unp(),tot=u.reduce((a,d)=>a+owed(d),0),un=unread();
+  const t=document.querySelector('.dbx-tile[data-due]');if(t){t.querySelector('small').textContent=u.length?`${u.length} غير مسددة`:'لا مستحقات';let b=t.querySelector('.dbx-bd');if(un){if(!b){b=document.createElement('em');b.className='dbx-bd';t.appendChild(b);}b.textContent=un;}else if(b)b.remove();}
+  const h=$('dbxDueHome');if(h){const ov=u.filter(d=>st(d)==='over').length;h.style.borderColor=ov?'#fecaca':'#bbf7d0';
+    h.innerHTML=`<strong>💳 مستحقاتي — فواتير وغرامات الدوائر</strong><div style="font-size:12px;color:#526071;margin:6px 0 8px;line-height:1.8">${u.length?`عليك <b style="color:${ov?'#b91c1c':'#0f2442'}">${u.length}</b> مطالبة بمبلغ <b>${M(tot)} د.ع</b>${ov?` منها <b style="color:#b91c1c">${ov} متأخرة</b>`:''}.`:'لا توجد مستحقات عليك حالياً 🎉'} سدّد من التطبيق بدون مراجعة الدائرة.</div><div style="display:flex;gap:8px"><button type="button" class="btn btn-green" style="flex:2" onclick="dbxDue.open()">💳 عرض وسداد</button><button type="button" class="btn btn-soft" style="flex:1" onclick="dbxDue.open('not')">🔔 ${un||'لا'} جديد</button></div>`;}
+  try{clRender();pmCard()}catch(e){}}
+let toastT;function toast(){const un=unread();if(!un||document.body.classList.contains('dbx-staff')||!$('screen-citizen').classList.contains('active'))return;
+  let el=$('dbxDueToast');if(!el){el=document.createElement('div');el.id='dbxDueToast';el.onclick=()=>{el.classList.remove('on');dbxDue.open('not')};document.body.appendChild(el);}
+  const n=notices().filter(x=>x.t>SEEN)[0];el.innerHTML=`<span style="font-size:22px">🔔</span><div>وصلك <b>${un}</b> إشعار جديد من الدوائر<br><span style="color:#cbd5e1;font-size:11px">${n?n.txt.replace(/<[^>]+>/g,'').slice(0,70)+'…':''}</span></div>`;
+  requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),7000);}
+setTimeout(()=>{
+  const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];
+  if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.dataset.due='1';b.setAttribute('onclick','dbxDue.open()');
+    b.innerHTML='<i style="--a:#34d399;--b:#047857;--e:#064e3b"><svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#fff"/><path d="M18 15h12M18 21h12M18 27h7" stroke="#047857" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="31" r="7" fill="#fde68a" stroke="#d97706" stroke-width="2"/><path d="M34 27v8M31.5 29.5h5" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/></svg></i><b>مستحقاتي</b><small>فواتير وغرامات</small>';
+    const t=[...g.querySelectorAll('.dbx-tile')].find(x=>/الطوارئ/.test(x.textContent));if(t)g.insertBefore(b,t);else g.appendChild(b);}
+  const scr=$('screen-citizen'),first=scr.querySelector('#queueSpotlight'),c=document.createElement('section');c.className='clean-card';c.id='dbxDueHome';c.dataset.dbxg='home';c.style.border='1px solid #bbf7d0';
+  if(first)first.after(c);else scr.appendChild(c);refresh();setTimeout(toast,1800);},50);
+const sr0=window.switchRole;window.switchRole=function(role){const r=sr0.apply(this,arguments);if(role==='citizen'){refresh();setTimeout(toast,600);}if(role==='ministerial')setTimeout(clRender,80);if(role==='pm')setTimeout(pmCard,10);return r;};
+/* ---------- ministry collection panel ---------- */
+function tabInit(){const h=$('dbxMNhero');if(!h||!h.nextElementSibling)return false;const tb=h.nextElementSibling;if(tb.querySelector('[data-g=cl]'))return true;
+  tb.style.gridTemplateColumns='repeat(5,1fr)';const bt=document.createElement('button');bt.type='button';bt.dataset.g='cl';bt.textContent='الجباية';tb.appendChild(bt);
+  const bl=$('dbxBLmin'),host=bl?bl.parentNode:null;const p=document.createElement('div');p.id='dbxCLpanel';p.className='xoff';if(host)host.after(p);else tb.parentNode.appendChild(p);
+  tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.g==='cl';p.classList.toggle('xoff',!on);if(on){tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clRender(true);}});return true;}
+function clRender(force){const p=$('dbxCLpanel');if(!p||(p.classList.contains('xoff')&&!force))return;const ms=$('ministerialMinistrySelect');if(!ms)return;
+  const i=+ms.value||0,pr=PR[i],all=D.filter(d=>d.mi===pr.name),is=all.reduce((a,d)=>a+d.amount,0),col=all.filter(d=>d.paid).reduce((a,d)=>a+d.paid.total,0),ov=all.filter(d=>st(d)==='over'),ova=ov.reduce((a,d)=>a+owed(d),0);
+    const dd=new Date(Date.now()+15*DAY),dv=dd.toISOString().slice(0,10);
+  p.innerHTML=`<input type="hidden" id="dbxMinSel0" value="${i}">
+  <div class="xc"><h4>💳 التحصيل المالي — ${esc(pr.name)}</h4><div class="xk4"><div><span>مطالبات صادرة</span><b>${all.length}</b><small>${M(is)} د.ع</small></div><div><span>المحصَّل</span><b style="color:#047857">${M(col)}</b><small>د.ع</small></div><div><span>متأخرات</span><b style="color:#b91c1c">${ov.length}</b><small>${M(ova)} د.ع</small></div><div><span>نسبة التحصيل</span><b>${is?Math.round(col/is*100):0}%</b><small>من الإجمالي الصادر</small></div></div></div>
+  <div class="xc"><h4>📨 إصدار مطالبة جديدة (فاتورة / غرامة / رسم)</h4><div style="font-size:10.8px;color:#64748b;margin:-4px 0 8px;line-height:1.6">تصل المطالبة للمواطن فوراً كإشعار داخل التطبيق ويستطيع سدادها مباشرة. في النسخة التجريبية تصل للمواطن التجريبي.</div>
+  <div class="cl-f"><div><label>النوع</label><select id="clKind"><option value="bill">فاتورة خدمة</option><option value="fine">غرامة / مخالفة</option><option value="fee">رسم</option><option value="tax">ضريبة</option></select></div>
+  <div><label>الدائرة المُصدِرة</label><select id="clDept">${pr.depts.map(d=>`<option>${esc(d.name)}</option>`).join('')}</select></div>
+  <div class="full"><label>العنوان</label><input id="clTitle" placeholder="مثال: غرامة تجاوز على الرصيف / فاتورة كانون الأول"></div>
+  <div><label>رقم المرجع (مشترك / مركبة / عقار)</label><input id="clRef" placeholder="مثال: مشترك 4471-203"></div><div><label>المبلغ (د.ع)</label><input id="clAmt" type="number" inputmode="numeric" placeholder="50000"></div>
+  <div class="full"><label>آخر موعد للسداد</label><input id="clDue" type="date" value="${dv}"></div><div class="full"><label>ملاحظة للمواطن (اختياري)</label><textarea id="clNote" rows="2" placeholder="سبب المطالبة وحق الاعتراض"></textarea></div></div>
+  <button class="du-p" style="width:100%;border:0;border-radius:13px;padding:12px;font:inherit;font-weight:900;cursor:pointer;margin-top:10px" onclick="dbxDue.issue()">📨 إصدار المطالبة وإشعار المواطن</button><div id="clMsg" class="${CLMSG?'du-ok':''}" style="margin-top:8px">${CLMSG}</div></div>
+  <div class="xc"><h4>🧾 آخر المطالبات الصادرة</h4>${all.slice().sort((a,b)=>b.issued-a.issued).slice(0,6).map(d=>`<div class="du-c" style="margin:6px 0"><div class="h"><div class="ic">${ICON(d)}</div><div class="tt"><b>${esc(d.title)}</b><small>${KN[d.kind]||''} · ${dt(d.issued)}${d.mine?' · المواطن التجريبي':''}</small><small>${chip(d)}</small></div><div class="am">${M(owed(d))}</div></div></div>`).join('')||'<div style="font-size:12px;color:#64748b">لا توجد مطالبات.</div>'}</div>`;
+  }
+/* ---------- PM aggregate ---------- */
+function pmCard(){const ov=$('dbxPMov');if(!ov)return;let el=$('dbxDuePm');if(el)el.remove();
+  const is=D.reduce((a,d)=>a+d.amount,0),col=D.filter(d=>d.paid).reduce((a,d)=>a+d.paid.total,0),od=D.filter(d=>st(d)==='over'),oa=od.reduce((a,d)=>a+owed(d),0);
+  const by={};D.forEach(d=>{const k=d.mi;(by[k]=by[k]||{is:0,col:0,od:0}).is+=d.amount;if(d.paid)by[k].col+=d.paid.total;if(st(d)==='over')by[k].od+=1;});
+  const rows=Object.keys(by).map(k=>({k,r:by[k].col/by[k].is,is:by[k].is,od:by[k].od})).sort((a,b)=>b.is-a.is).slice(0,6),cl=r=>r>=.7?'#10b981':r>=.5?'#f59e0b':'#ef4444';
+  el=document.createElement('div');el.id='dbxDuePm';el.className='pmc';
+  el.innerHTML=`<h4>💳 الجباية والتحصيل من المواطنين</h4><div class="sos-k" style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 4px;text-align:center;font-size:10px;color:#64748b">الصادر<b style="display:block;font-size:13px;color:#0f2442;margin-top:2px">${M(is/1000)} ألف</b></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 4px;text-align:center;font-size:10px;color:#64748b">المحصَّل<b style="display:block;font-size:13px;color:#047857;margin-top:2px">${M(col/1000)} ألف</b></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 4px;text-align:center;font-size:10px;color:#64748b">متأخرات<b style="display:block;font-size:13px;color:#b91c1c;margin-top:2px">${M(oa/1000)} ألف</b></div></div>
+  <div style="font-size:11px;margin-bottom:4px">نسبة التحصيل العامة: <b>${is?Math.round(col/is*100):0}%</b> · ${od.length} مطالبة متأخرة</div>
+  ${rows.map(r=>`<div class="pmb"><em>${r.k.replace('وزارة ','')}</em><i><u style="width:${Math.round(r.r*100)}%;background:${cl(r.r)}"></u></i><b>${Math.round(r.r*100)}%</b></div>`).join('')}
+  <div style="font-size:9.8px;color:#94a3b8;margin-top:4px">نسبة التحصيل لكل وزارة (الأعلى إصداراً). أرقام مجمّعة وتجريبية.</div>`;ov.appendChild(el);}
+const o1=window.dbxPM;if(o1)window.dbxPM=function(g){const r=o1.apply(this,arguments);if(g==='ov')pmCard();return r;};
+const ms=$('ministerialMinistrySelect');if(ms)ms.addEventListener('change',()=>{CLMSG='';setTimeout(()=>clRender(),60)});
+setTimeout(()=>{tabInit();},120);
+}catch(e){console.error('addon19',e)}})();
+</script>
+
 </body>
 </html>
