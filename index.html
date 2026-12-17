@@ -4232,5 +4232,205 @@ deco();renderHero();
 }catch(e){console.error('addon17',e)}})();
 </script>
 
+<!--DUBSAR-ADDON18-SOS-->
+<style>
+#dbxSOSfab{position:fixed;bottom:76px;left:max(14px,calc(50% - 208px));z-index:140;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#f87171,#b91c1c 70%);color:#fff;font:inherit;font-weight:900;font-size:10.5px;box-shadow:0 8px 18px rgba(185,28,28,.5),inset 0 2px 3px rgba(255,255,255,.5);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}
+#dbxSOSfab span{font-size:20px;line-height:1}
+#dbxSOSfab:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(239,68,68,.6);animation:dbxsp 1.8s ease-out infinite}
+@keyframes dbxsp{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+body.dbx-staff #dbxSOSfab{display:none!important}
+.sos-b{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:8px 10px;font-size:11px;font-weight:800;line-height:1.6;margin-bottom:10px}
+.sos-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sos-t{border:2px solid #e2e8f0;background:#fff;border-radius:16px;padding:10px 6px;text-align:center;font:inherit;cursor:pointer;color:#0f172a}
+.sos-t .e{font-size:26px;display:block}.sos-t b{display:block;font-size:12px;margin-top:2px}.sos-t small{display:block;font-size:9.8px;color:#64748b;margin-top:1px;line-height:1.4}
+.sos-t.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.sos-f{display:block;font-size:11px;font-weight:800;color:#334155;margin:9px 0 4px}
+.sos-i{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:9px 10px;font:inherit;font-size:12.5px;background:#fff}
+.sos-r{display:flex;gap:8px;align-items:center}.sos-r>*{flex:1}
+.sos-s{border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:9px 8px;font:inherit;font-size:11.5px;font-weight:800;color:#0f2442;cursor:pointer;text-align:center}
+.sos-s.on{background:#ecfdf5;border-color:#34d399;color:#047857}
+.sos-ck{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:#334155;margin:8px 0;line-height:1.6}.sos-ck input{margin-top:3px}
+#dbxSOShold{position:relative;overflow:hidden;width:100%;border:0;border-radius:18px;padding:17px 8px;margin-top:10px;font:inherit;font-size:15px;font-weight:900;color:#fff;background:#7f1d1d;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 16px rgba(185,28,28,.35)}
+#dbxSOShold .fill{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,#ef4444,#f97316)}
+#dbxSOShold.go .fill{width:100%;transition:width 3s linear}
+#dbxSOShold b{position:relative}
+.sos-tel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sos-tel a{text-align:center;text-decoration:none;border:1px solid #cbd5e1;border-radius:12px;padding:7px 4px;font-size:10.8px;font-weight:800;color:#0f2442;background:#f8fafc;line-height:1.5}.sos-tel a b{display:block;font-size:15px;color:#b91c1c}
+.sos-l{display:flex;gap:8px;margin-top:10px}.sos-l button{flex:1}
+.sos-tl{margin:10px 0}.sos-tl div{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:12px;color:#94a3b8;position:relative}
+.sos-tl div i{flex:0 0 24px;height:24px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:#fff}
+.sos-tl div.d{color:#0f172a;font-weight:800}.sos-tl div.d i{background:#10b981}.sos-tl div small{margin-right:auto;font-weight:700;color:#64748b}
+.sos-case{border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0;background:#fff;font-size:11.8px;line-height:1.7}
+.sos-chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.4px;font-weight:800}
+.sos-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sos-act button{border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:10.8px;font-weight:800;color:#fff;cursor:pointer}
+.sos-k{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}.sos-k div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:7px 4px;text-align:center;font-size:10px;color:#64748b}.sos-k b{display:block;font-size:15px;color:#0f2442;margin-top:2px}
+.sos-bar{display:grid;grid-template-columns:92px 1fr 54px;gap:7px;align-items:center;margin:7px 0;font-size:11px}.sos-bar i{display:block;height:9px;border-radius:6px;background:#eef2f7;overflow:hidden}.sos-bar u{display:block;height:100%;border-radius:6px}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id);
+const AG={amb:{n:'الإسعاف',ic:'🚑',min:'وزارة الصحة',tel:'122',col:'#dc2626',d:'إصابة أو حالة صحية طارئة'},
+fire:{n:'الدفاع المدني',ic:'🚒',min:'وزارة الداخلية',tel:'115',col:'#ea580c',d:'حريق أو إنقاذ أو انهيار'},
+pol:{n:'الشرطة',ic:'🚓',min:'وزارة الداخلية',tel:'104',col:'#1d4ed8',d:'اعتداء أو سرقة أو خطر أمني'},
+trf:{n:'حادث مروري',ic:'🚦',min:'وزارة الداخلية',tel:'104',col:'#b45309',d:'تصادم أو طريق مغلق'}};
+const GOV=['بغداد','البصرة','نينوى','النجف','أربيل','ذي قار','كربلاء','الأنبار','ديالى','كركوك','بابل','واسط','ميسان','المثنى','القادسية','صلاح الدين','دهوك','السليمانية'];
+const STG=[['recv','استُلم البلاغ','📥'],['way','الفريق في الطريق','🚨'],['arrived','وصل الفريق','📍'],['closed','أُغلقت الحالة','✔']];
+const TARGET=15,esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let C=L('dbx_sos',[]),P=L('dbx_sos_p',{blood:'',cond:'',share:false,contacts:[]});
+const save=()=>S('dbx_sos',C.slice(-200)),saveP=()=>S('dbx_sos_p',P);
+const tm=t=>new Date(t).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short'});
+/* seed history (demo) */
+if(!L('dbx_sos_seed',0)){const types=['amb','fire','pol','trf'],gv=['بغداد','البصرة','نينوى','النجف','أربيل','ذي قار'],off={'بغداد':-1,'البصرة':2,'نينوى':3,'النجف':0,'أربيل':-2,'ذي قار':4},base={amb:9,fire:8,pol:7,trf:10};
+  for(let i=0;i<28;i++){const ty=types[i%4],g=gv[(i+Math.floor(i/6))%6],cr=Date.now()-(i*11+3)*36e5,r=Math.max(4,base[ty]+off[g]+(i%5)*1.3);
+    C.push({id:'SOS-'+(900+i),type:ty,gov:g,created:cr,name:'مواطن',seeded:true,t:{recv:cr+6e4,way:cr+(r-4)*6e4,arrived:cr+r*6e4,closed:cr+(r+22)*6e4}});}
+  save();S('dbx_sos_seed',1);}
+const st=c=>c.cancelled?'x':c.t.closed?'closed':c.t.arrived?'arrived':c.t.way?'way':c.t.recv?'recv':'pend';
+const vis=c=>!c.cancelled&&(c.seeded||Date.now()-c.created>=5000);
+const resp=c=>{const a=c.t.arrived||c.t.way;return a?(a-c.created)/6e4:null};
+/* auto simulation for own cases */
+function auto(){let ch=false,n=Date.now();C.forEach(c=>{if(!c.auto||c.cancelled)return;const a=n-c.created;
+  if(a>=5e3&&!c.t.recv){c.t.recv=c.created+6e4;ch=true}if(a>=15e3&&!c.t.way){c.t.way=c.created+c.v*6e4;ch=true}
+  if(a>=4e4&&!c.t.arrived){c.t.arrived=c.created+(c.v+5)*6e4;ch=true}if(a>=12e4&&!c.t.closed){c.t.closed=c.created+(c.v+25)*6e4;ch=true}});
+  if(ch)save();return ch;}
+/* ---------- citizen sheet ---------- */
+const F={type:'amb',gov:'بغداد',loc:null,locTxt:'',note:'',photo:'',voice:false,share:true,fam:true};
+let view='new',curId=null;
+const open=v=>{view=v||'new';curId=null;render();$('sheetBackdrop').style.display='flex';};
+function setSheet(t,d,h){$('sheetTitle').innerText=t;$('sheetDesc').innerText=d;$('sheetBody').innerHTML=h;}
+function render(){
+  if(view==='new')vNew();else if(view==='sent')vSent();else if(view==='mine')vMine();else vSet();
+}
+function vNew(){
+  const sh=P.blood||P.cond;
+  setSheet('🚨 زر الطوارئ','أرسل بلاغاً عاجلاً بموقعك إلى الجهة المختصة، وسيصلك تتبّع لحالة البلاغ.',`
+  <div class="sos-b">⚠️ نسخة تجريبية: لا يُرسل هذا الزر بلاغاً حقيقياً. في الطوارئ الفعلية اتصل مباشرة بأرقام الطوارئ الرسمية.</div>
+  <div class="sos-g">${Object.keys(AG).map(k=>`<button type="button" class="sos-t${F.type===k?' on':''}" style="--c:${AG[k].col}" onclick="dbxSOS.pick('${k}')"><span class="e">${AG[k].ic}</span><b>${AG[k].n}</b><small>${AG[k].d}</small></button>`).join('')}</div>
+  <label class="sos-f">المحافظة</label><select class="sos-i" id="sosGov" onchange="dbxSOS.f('gov',this.value)">${GOV.map(g=>`<option${g===F.gov?' selected':''}>${g}</option>`).join('')}</select>
+  <label class="sos-f">الموقع</label><div class="sos-r"><button type="button" class="sos-s${F.loc?' on':''}" id="sosLocB" onclick="dbxSOS.loc()">${F.loc?'✔ تم تحديد موقعك':'📍 تحديد موقعي'}</button><input class="sos-i" id="sosLoc" placeholder="أقرب نقطة دالة" value="${esc(F.locTxt)}" oninput="dbxSOS.f('locTxt',this.value)"></div>
+  <div id="sosLocS" style="font-size:10.6px;color:#64748b;margin-top:4px">${F.loc?`الإحداثيات: ${F.loc.lat.toFixed(4)}, ${F.loc.lng.toFixed(4)} (دقة ±${Math.round(F.loc.acc)} م)`:'يحتاج إذنك لاستخدام الموقع. يمكنك كتابة أقرب نقطة دالة بدلاً منه.'}</div>
+  <label class="sos-f">وصف سريع (اختياري)</label><textarea class="sos-i" rows="2" placeholder="مثال: حادث تصادم أمام المستشفى، يوجد مصابون" oninput="dbxSOS.f('note',this.value)">${esc(F.note)}</textarea>
+  <div class="sos-r" style="margin-top:8px"><label class="sos-s${F.photo?' on':''}" style="cursor:pointer">${F.photo?'✔ '+esc(F.photo.slice(0,14)):'📷 إرفاق صورة'}<input type="file" accept="image/*" hidden onchange="dbxSOS.f('photo',(this.files[0]||{}).name||'');dbxSOS.r()"></label><button type="button" class="sos-s${F.voice?' on':''}" onclick="dbxSOS.f('voice',!dbxSOS.F.voice);dbxSOS.r()">${F.voice?'✔ ملاحظة صوتية (5 ث)':'🎙️ ملاحظة صوتية'}</button></div>
+  <label class="sos-ck"><input type="checkbox" ${sh&&F.share?'checked':''} ${sh?'':'disabled'} onchange="dbxSOS.f('share',this.checked)"><span>إرسال فصيلة دمي وحالتي الصحية للفريق ${sh?`<b>(${esc(P.blood||'—')}${P.cond?' · '+esc(P.cond.slice(0,24)):''})</b>`:'<small style="color:#94a3b8">— لم تسجّل بياناتك الصحية بعد (من الإعدادات)</small>'}</span></label>
+  <label class="sos-ck"><input type="checkbox" ${P.contacts.length&&F.fam?'checked':''} ${P.contacts.length?'':'disabled'} onchange="dbxSOS.f('fam',this.checked)"><span>إبلاغ أفراد عائلتي ومشاركة موقعي الحي معهم ${P.contacts.length?`<b>(${P.contacts.map(c=>esc(c.n)).join('، ')})</b>`:'<small style="color:#94a3b8">— لم تضف جهات اتصال بعد</small>'}</span></label>
+  <button type="button" id="dbxSOShold"><span class="fill"></span><b>🚨 اضغط مطوّلاً 3 ثوانٍ للإرسال</b></button>
+  <div class="sos-tel">${['amb','fire','pol'].map(k=>`<a href="tel:${AG[k].tel}">${AG[k].ic} ${AG[k].n}<b>${AG[k].tel}</b></a>`).join('')}</div>
+  <div style="font-size:9.8px;color:#94a3b8;margin-top:5px;text-align:center">أرقام الاتصال المباشر: يُرجى التأكد منها مع الجهات الرسمية قبل الإطلاق.</div>
+  <div class="sos-l"><button type="button" class="sos-s" onclick="dbxSOS.go('set')">⚙️ إعداداتي الطبية والأسرة</button><button type="button" class="sos-s" onclick="dbxSOS.go('mine')">📜 بلاغاتي</button></div>`);
+  bindHold();
+}
+function bindHold(){const b=$('dbxSOShold');if(!b)return;let h=null;
+  const go=e=>{if(e&&e.preventDefault)e.preventDefault();if(h)return;b.classList.add('go');h=setTimeout(()=>{h=null;b.classList.remove('go');send();},3000);},
+  stop=()=>{clearTimeout(h);h=null;b.classList.remove('go');};
+  b.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')go(e)});b.addEventListener('keyup',stop);}
+function send(){
+  const a=AG[F.type],sh=(P.blood||P.cond)&&F.share;
+  const c={id:'SOS-'+(1001+C.filter(x=>!x.seeded).length),type:F.type,gov:F.gov,created:Date.now(),name:'مستخدم تجريبي',loc:F.loc,locTxt:F.locTxt,note:F.note,photo:F.photo,voice:F.voice,
+    health:sh?{blood:P.blood,cond:P.cond}:null,fam:(P.contacts.length&&F.fam)?P.contacts.map(x=>x.n):[],auto:true,mine:true,v:3+Math.floor(Math.random()*4),t:{}};
+  C.push(c);save();curId=c.id;view='sent';render();emit();}
+function cur(){return C.find(c=>c.id===curId)}
+function tl(c){const s=st(c);const idx=['pend','recv','way','arrived','closed'].indexOf(s);
+  return `<div class="sos-tl">${STG.map((g,i)=>{const d=c.t[g[0]];return `<div class="${d?'d':''}"><i>${d?'✓':i+1}</i>${g[1]}<small>${d?tm(d):'—'}</small></div>`}).join('')}</div>`;}
+function vSent(){const c=cur();if(!c){view='new';return render();}
+  const a=AG[c.type],s=st(c),age=(Date.now()-c.created)/1000;
+  const cancelable=!c.cancelled&&age<5;
+  setSheet(c.cancelled?'تم إلغاء البلاغ':'✅ تم إرسال البلاغ',c.id+' · '+a.n+' · '+c.gov,`
+  <div class="sos-b">${c.cancelled?'أُلغي البلاغ قبل وصوله للجهة المختصة.':'⚠️ محاكاة: يتقدّم البلاغ تلقائياً بسرعة لغرض العرض.'}</div>
+  ${cancelable?`<button type="button" class="sos-s" style="width:100%;border-color:#fca5a5;color:#b91c1c" onclick="dbxSOS.cancel()">↩️ تراجع — إلغاء البلاغ (${Math.max(0,Math.ceil(5-age))} ث)</button>`:''}
+  ${c.cancelled?'':`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin:10px 0;font-size:12px;line-height:1.8">
+   <b>${a.ic} الجهة المختصة:</b> ${a.n} — ${a.min}<br><b>📍 الموقع:</b> ${c.loc?`<bdi dir="ltr">${c.loc.lat.toFixed(4)}, ${c.loc.lng.toFixed(4)}</bdi>`:esc(c.locTxt||'لم يُحدَّد')}${c.loc&&c.locTxt?' · '+esc(c.locTxt):''}<br>
+   ${c.note?`<b>📝 الوصف:</b> ${esc(c.note)}<br>`:''}${c.photo?'<b>📷</b> صورة مرفقة · ':''}${c.voice?'<b>🎙️</b> ملاحظة صوتية':''}
+   ${c.health?`<br><b>🩸 أُرسلت للفريق:</b> فصيلة الدم ${esc(c.health.blood||'—')}${c.health.cond?' · '+esc(c.health.cond):''}`:''}
+   ${c.fam&&c.fam.length?`<br><b>👨‍👩‍👧 أُبلغت العائلة:</b> ${c.fam.map(esc).join('، ')} (مع رابط الموقع الحي)`:''}</div>${tl(c)}
+   ${s==='closed'?'<div style="text-align:center;font-weight:800;color:#047857;font-size:12px">انتهت الحالة. نتمنى لك السلامة 🤍</div>':''}`}
+  <div class="sos-tel">${['amb','fire','pol'].map(k=>`<a href="tel:${AG[k].tel}">${AG[k].ic} ${AG[k].n}<b>${AG[k].tel}</b></a>`).join('')}</div>
+  <div class="sos-l"><button type="button" class="sos-s" onclick="dbxSOS.go('mine')">📜 بلاغاتي</button></div>`);}
+function vMine(){const m=C.filter(c=>c.mine).slice().reverse();
+  setSheet('📜 بلاغاتي','سجل بلاغات الطوارئ التي أرسلتها من هذا الجهاز.',(m.length?m.map(c=>{const a=AG[c.type],s=st(c),lab=s==='x'?['ملغى','#64748b','#f1f5f9']:s==='closed'?['مغلق','#047857','#ecfdf5']:s==='pend'?['قيد الإرسال','#b45309','#fffbeb']:['نشط','#b91c1c','#fef2f2'];
+    return `<div class="sos-case" onclick="dbxSOS.show('${c.id}')" style="cursor:pointer"><b>${a.ic} ${a.n}</b> <span class="sos-chip" style="color:${lab[1]};background:${lab[2]}">${lab[0]}</span><br>${c.id} · ${c.gov} · ${dt(c.created)} ${tm(c.created)}</div>`}).join(''):'<div style="font-size:12px;color:#64748b;padding:8px">لا توجد بلاغات بعد.</div>')+`<div class="sos-l"><button type="button" class="sos-s" onclick="dbxSOS.go('new')">🚨 زر الطوارئ</button></div>`);}
+function vSet(){setSheet('⚙️ إعداداتي الطبية والأسرة','تُحفظ على جهازك، ولا تُرسل إلا باختيارك وعند بلاغ طوارئ فقط.',`
+  <label class="sos-f">فصيلة الدم</label><select class="sos-i" id="sosBl">${['','A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b=>`<option value="${b}"${b===P.blood?' selected':''}>${b||'غير محددة'}</option>`).join('')}</select>
+  <label class="sos-f">أمراض مزمنة أو حساسية (اختياري)</label><textarea class="sos-i" id="sosCond" rows="2" placeholder="مثال: سكري، حساسية بنسلين">${esc(P.cond)}</textarea>
+  <label class="sos-ck"><input type="checkbox" id="sosSh" ${P.share?'checked':''}><span>أسمح بإرسال هذه البيانات مع بلاغ الطوارئ (يمكنني تعطيل ذلك عند كل بلاغ)</span></label>
+  <label class="sos-f">جهات اتصال العائلة</label>
+  ${P.contacts.map((c,i)=>`<div class="sos-case" style="display:flex;align-items:center;gap:8px"><span style="flex:1"><b>${esc(c.n)}</b> · ${esc(c.r)}${c.p?' · <bdi dir="ltr">'+esc(c.p)+'</bdi>':''}</span><button type="button" class="sos-s" style="flex:0 0 auto;padding:5px 9px" onclick="dbxSOS.delC(${i})">حذف</button></div>`).join('')||'<div style="font-size:11px;color:#94a3b8">لا توجد جهات بعد.</div>'}
+  <div class="sos-r" style="margin-top:6px"><input class="sos-i" id="sosCn" placeholder="الاسم"><input class="sos-i" id="sosCr" placeholder="الصلة (أخ، أم...)"></div>
+  <div class="sos-r" style="margin-top:6px"><input class="sos-i" id="sosCp" placeholder="رقم الهاتف (اختياري)" inputmode="tel"><button type="button" class="sos-s" onclick="dbxSOS.addC()">+ إضافة</button></div>
+  <button type="button" class="btn btn-green" style="width:100%;margin-top:12px" onclick="dbxSOS.saveP()">💾 حفظ الإعدادات</button>
+  <div class="sos-l"><button type="button" class="sos-s" onclick="dbxSOS.go('new')">رجوع</button></div>`);}
+const emit=()=>{try{renderMin();pmCard()}catch(e){}};
+window.dbxSOS={F,open,r:render,go:v=>{view=v;render()},show:id=>{curId=id;view='sent';render()},
+ pick:k=>{F.type=k;document.querySelectorAll('.sos-t').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').indexOf("'"+k+"'")>-1));},
+ f:(k,v)=>{F[k]=v},
+ loc:()=>{const s=$('sosLocS');if(!navigator.geolocation){if(s)s.textContent='الجهاز لا يدعم تحديد الموقع، اكتب أقرب نقطة دالة.';return;}
+   if(s)s.textContent='جارٍ تحديد موقعك...';
+   navigator.geolocation.getCurrentPosition(p=>{F.loc={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||50};const loc=F.locTxt;render();const i=$('sosLoc');if(i)i.value=loc;},
+     ()=>{const s2=$('sosLocS');if(s2)s2.textContent='تعذّر تحديد الموقع (لم تُمنح الإذن). اكتب أقرب نقطة دالة.';},{enableHighAccuracy:true,timeout:8000});},
+ cancel:()=>{const c=cur();if(c&&Date.now()-c.created<5000){c.cancelled=true;save();render();emit();}},
+ saveP:()=>{P.blood=$('sosBl').value;P.cond=$('sosCond').value.trim();P.share=$('sosSh').checked;saveP();view='new';render();},
+ addC:()=>{const n=$('sosCn').value.trim(),r=$('sosCr').value.trim(),p=$('sosCp').value.trim();if(!n)return;P.blood=$('sosBl').value;P.cond=$('sosCond').value;P.share=$('sosSh').checked;P.contacts.push({n,r:r||'قريب',p});saveP();render();},
+ delC:i=>{P.contacts.splice(i,1);saveP();render();},
+ act:(id,stg)=>{const c=C.find(x=>x.id===id);if(!c)return;const o=['recv','way','arrived','closed'];const v=c.v||(c.v=3+Math.floor(Math.random()*4));
+   const off={recv:1,way:v,arrived:v+5,closed:v+25};o.slice(0,o.indexOf(stg)+1).forEach(k=>{if(!c.t[k])c.t[k]=c.seeded?Date.now():c.created+off[k]*6e4;});save();emit();if($('sheetBackdrop').style.display==='flex'&&view==='sent')render();}};
+/* ---------- responder card (ministerial) ---------- */
+function minCases(name){return C.filter(c=>AG[c.type].min===name&&vis(c))}
+function avg(a){const r=a.map(resp).filter(x=>x!=null);return r.length?r.reduce((x,y)=>x+y,0)/r.length:null}
+const f1=n=>n==null?'—':n.toFixed(1)+' د';
+function renderMin(){
+  const bl=$('dbxBLmin'),sel=$('ministerialMinistrySelect');if(!sel||!bl)return;
+  let el=$('dbxSOSmin');if(!el){el=document.createElement('section');el.id='dbxSOSmin';el.className='xc';bl.parentNode.insertBefore(el,bl);}
+  const name=ministerialProfiles[+sel.value||0].name,ag=Object.keys(AG).filter(k=>AG[k].min===name);
+  if(!ag.length){el.innerHTML=`<h4>🚨 بلاغات الطوارئ</h4><div style="font-size:12px;color:#64748b;line-height:1.8">لا تتبع جهات الاستجابة للطوارئ (الإسعاف، الدفاع المدني، الشرطة، المرور) هذه الوزارة. يمكنك مراجعتها من <b>وزارة الصحة</b> أو <b>وزارة الداخلية</b>.</div>`;return;}
+  const cs=minCases(name),act=cs.filter(c=>st(c)!=='closed'),ok=cs.filter(c=>resp(c)!=null&&resp(c)<=TARGET).length,rc=cs.filter(c=>resp(c)!=null).length;
+  const list=cs.slice().sort((a,b)=>(st(a)==='closed')-(st(b)==='closed')||b.created-a.created).slice(0,8);
+  el.innerHTML=`<h4>🚨 بلاغات الطوارئ — ${name}</h4><div style="font-size:10.8px;color:#64748b;margin:-4px 0 8px">الجهات: ${ag.map(k=>AG[k].ic+' '+AG[k].n).join('، ')}</div>
+  <div class="sos-k"><div>نشطة الآن<b style="color:${act.length?'#b91c1c':'#047857'}">${act.length}</b></div><div>متوسط الوصول<b>${f1(avg(cs))}</b></div><div>ضمن ${TARGET} د<b>${rc?Math.round(ok/rc*100)+'%':'—'}</b></div></div>`+
+  list.map(c=>{const a=AG[c.type],s=st(c),lab={pend:'',recv:['مستلم','#b45309','#fffbeb'],way:['بالطريق','#1d4ed8','#eff6ff'],arrived:['وصل','#047857','#ecfdf5'],closed:['مغلق','#64748b','#f1f5f9']}[s];
+    const nx={recv:['way','🚨 الفريق بالطريق','#1d4ed8'],way:['arrived','📍 تم الوصول','#047857'],arrived:['closed','✔ إغلاق','#475569']}[s];
+    return `<div class="sos-case"><b>${a.ic} ${a.n}</b> <span class="sos-chip" style="color:${lab[1]};background:${lab[2]}">${lab[0]}</span> <span style="float:left;color:#94a3b8;font-size:10.4px">${c.id} · ${tm(c.created)}</span><br>
+    📍 ${c.gov}${c.loc?` · ${c.loc.lat.toFixed(3)}, ${c.loc.lng.toFixed(3)}`:''}${c.locTxt?' · '+esc(c.locTxt):''}${c.note?`<br>📝 ${esc(c.note)}`:''}${c.mine?`<br>👤 ${esc(c.name)}${c.health?` · 🩸 ${esc(c.health.blood||'—')}${c.health.cond?' · '+esc(c.health.cond):''}`:''}`:''}
+    ${nx?`<div class="sos-act"><button style="background:${nx[2]}" onclick="dbxSOS.act('${c.id}','${nx[0]}')">${nx[1]}</button></div>`:''}</div>`}).join('')+(list.length?'':'<div style="font-size:12px;color:#64748b">لا توجد بلاغات.</div>')+
+  `<div style="font-size:9.8px;color:#94a3b8;margin-top:6px">البيانات الصحية للمواطن تظهر لفريق الاستجابة فقط إن سمح بإرسالها.</div>`;
+}
+/* ---------- PM card (aggregate only) ---------- */
+function pmCard(){const ov=$('dbxPMov');if(!ov)return;let el=$('dbxSOSpm');if(el)el.remove();
+  const cs=C.filter(vis),t0=new Date();t0.setHours(0,0,0,0),today=cs.filter(c=>c.created>=t0.getTime()).length,act=cs.filter(c=>st(c)!=='closed').length,
+  ok=cs.filter(c=>resp(c)!=null),inT=ok.filter(c=>resp(c)<=TARGET).length;
+  const byA=Object.keys(AG).map(k=>({k,n:cs.filter(c=>c.type===k).length,a:avg(cs.filter(c=>c.type===k))})),
+  byG={};cs.forEach(c=>{const r=resp(c);if(r!=null){(byG[c.gov]=byG[c.gov]||[]).push(r)}});
+  const gv=Object.keys(byG).map(g=>({g,a:byG[g].reduce((x,y)=>x+y,0)/byG[g].length,n:byG[g].length})).sort((a,b)=>b.a-a.a);
+  const col=a=>a==null?'#94a3b8':a<=TARGET*.6?'#10b981':a<=TARGET?'#f59e0b':'#ef4444',mx=Math.max(TARGET,...byA.map(x=>x.a||0));
+  el=document.createElement('div');el.id='dbxSOSpm';el.className='pmc';
+  el.innerHTML=`<h4>🚨 الاستجابة للطوارئ</h4><div class="sos-k"><div>بلاغات اليوم<b>${today}</b></div><div>نشطة الآن<b style="color:${act?'#b91c1c':'#047857'}">${act}</b></div><div>وصول ضمن ${TARGET} د<b>${ok.length?Math.round(inT/ok.length*100)+'%':'—'}</b></div></div>
+  ${byA.map(x=>`<div class="sos-bar"><span style="font-weight:800">${AG[x.k].ic} ${AG[x.k].n}</span><i><u style="width:${x.a?Math.round(x.a/mx*100):0}%;background:${col(x.a)}"></u></i><b style="font-size:10.6px;color:${col(x.a)}">${f1(x.a)}</b></div>`).join('')}
+  <div style="font-size:11px;margin-top:8px;color:#475569"><b>الأبطأ استجابة:</b> ${gv.slice(0,3).map(x=>`${x.g} (${x.a.toFixed(1)} د)`).join('، ')||'—'}</div>
+  <div style="font-size:9.8px;color:#94a3b8;margin-top:4px">أرقام مجمّعة فقط، ولا تظهر بيانات المواطنين. بيانات تجريبية.</div>`;
+  ov.appendChild(el);}
+const o1=window.dbxPM;if(o1)window.dbxPM=function(g){const r=o1.apply(this,arguments);if(g==='ov')pmCard();return r;};
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='pm')setTimeout(pmCard,0);if(role==='ministerial')setTimeout(renderMin,60);return r;};
+const ms=$('ministerialMinistrySelect');if(ms)ms.addEventListener('change',()=>setTimeout(renderMin,40));
+/* ---------- entry points ---------- */
+const fab=document.createElement('button');fab.type='button';fab.id='dbxSOSfab';fab.setAttribute('aria-label','زر الطوارئ');fab.innerHTML='<span>🚨</span>طوارئ';fab.onclick=()=>open('new');document.body.appendChild(fab);
+setTimeout(()=>{
+  const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];
+  if(g){const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.setAttribute('onclick','dbxSOS.open()');
+    const bl=[...g.querySelectorAll('.dbx-tile')].find(x=>/بلاغي/.test(x.textContent));
+    b.innerHTML='<i style="--a:#f87171;--b:#b91c1c;--e:#7f1d1d"><svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 36V24a11 11 0 0 1 22 0v12z" fill="#fff"/><rect x="9" y="36" width="30" height="5" rx="2.5" fill="#fde68a"/><path d="M24 8v4M10 14l3 3M38 14l-3 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M19 30v-5a5 5 0 0 1 5-5" stroke="#ef4444" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></i><b>الطوارئ</b><small>إسعاف · إطفاء · شرطة</small>';
+    if(bl)g.insertBefore(b,bl);else g.appendChild(b);}
+  const scr=$('screen-citizen'),first=scr.querySelector('#queueSpotlight'),c=document.createElement('section');c.className='clean-card';c.id='dbxSOShome';c.dataset.dbxg='home';
+  c.style.cssText='border:1px solid #fecaca;background:linear-gradient(180deg,#fff,#fef2f2)';
+  c.innerHTML='<strong>🚨 الطوارئ — بلاغ بضغطة واحدة</strong><div style="font-size:12px;color:#526071;margin:4px 0 8px;line-height:1.8">أرسل موقعك للإسعاف أو الدفاع المدني أو الشرطة أو المرور، وتابع وصول الفريق، وأبلغ عائلتك. الزر الأحمر يرافقك في كل الشاشات.</div><div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:2;background:#b91c1c;color:#fff" onclick="dbxSOS.open()">🚨 افتح زر الطوارئ</button><button type="button" class="btn btn-soft" style="flex:1" onclick="dbxSOS.open(\'set\')">⚙️ إعداداتي</button></div>';
+  if(first)first.after(c);else scr.appendChild(c);
+},0);
+setInterval(()=>{const ch=auto();const sb=$('sheetBackdrop');
+  if(view==='sent'&&sb&&sb.style.display==='flex'){const c=cur();if(c&&(ch||Date.now()-c.created<6000))vSent();}
+  if(ch||document.getElementById('screen-ministerial').classList.contains('active')&&Math.random()<.01){try{renderMin();pmCard()}catch(e){}}},1000);
+renderMin();
+}catch(e){console.error('addon18',e)}})();
+</script>
+
 </body>
 </html>
