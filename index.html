@@ -2980,12 +2980,7 @@
      A('تسجيل إياب',['إشعار الجهات المعنية','إعادة الحصة التموينية تلقائياً'],0)]],
    ['⭐','الحجز الذهبي',[A('موعد طارئ أو لكبار السن',['20 مقعداً يومياً','للظروف المستعجلة'],5000,{gold:true})]],
    ['💵','الدفع النقدي',[A('رمز دفع في منفذ معتمد',['لمن لا يملك بطاقة','يربط بالهوية وبصمة الوجه','يسدد في منفذ صيرفة أو كشك معتمد'],0,{cash:true})]],
-   ['📱','نقل الجهاز',[A('نقل الحساب إلى هاتف جديد',['مسح وجه حي','رمز OTP على الهاتف المسجل','إيقاف الجهاز القديم تلقائياً'],0)]],
-   ['⚙️','آليات النظام',[
-     A('الأمان ومنع المعقبين',['حساب واحد على جهاز واحد','ربط رقم الحاسوب وحظره عند استخدامه لعوائل متعددة','الدفع ببطاقة صاحب الحساب أو أسرته فقط','قفل تسلسلي وسجل تدقيق','بصمة الإبهام الأيسر للموظف يومياً وللمدير عند التأسيس','مطابقة الاسم الرباعي واللقب واسم الأم'],0),
-     A('التسجيل الإلزامي (مقترح)',['إيقاف الراتب أو الحصة مؤقتاً لغير المسجلين','التظلم وفك الحظر خلال 24 ساعة'],0),
-     A('الأزمات والاستمرارية',['وجبات زمنية بسقف لكل فترة','إغلاق طارئ وإعادة حجز مجانية','مزامنة محلية عند انقطاع الإنترنت','استضافة حكومية داخل العراق وتشفير'],0),
-     A('استقلال فرد من الأسرة',['يحذف أولاً من السجل السابق','يضيف أقارب الدرجة الأولى غير المسجلين'],0)]]
+   ['📱','نقل الجهاز',[A('نقل الحساب إلى هاتف جديد',['مسح وجه حي','رمز OTP على الهاتف المسجل','إيقاف الجهاز القديم تلقائياً'],0)]]
   ];
   const money=n=>n.toLocaleString('en-US')+' د.ع';
   const box='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:8px;line-height:1.9;';
@@ -3081,10 +3076,8 @@ const R=[ // [service,act,keywords]
  [8,0,['سفر','مسافر','اسافر','جواز','رحله','طياره','تذكره طيران','سافر']],[8,1,['عوده','رجعت','اياب','رجوع من سفر']],
  [9,0,['طارئ','مستعجل','كبار السن','ذهبي','استعجال','عاجل']],
  [10,0,['دفع نقدي','ما عندي بطاقه','كاش','صيرفه','نقدا','ما عندي بطاقة']],
- [11,0,['هاتف جديد','تلفون جديد','غيرت التلفون','غيرت الهاتف','نقل حساب','موبايل جديد']],
- [12,0,['امان','معقب','رشوه','واسطه','بصمه']]
-];
-const SVC=['صحتي','جامعتي','المدارس','وظيفتي','تقاعدي','تمويني','مروري','توثيقي','رحلتي','الحجز الذهبي','الدفع النقدي','نقل الجهاز','آليات النظام'];
+ [11,0,['هاتف جديد','تلفون جديد','غيرت التلفون','غيرت الهاتف','نقل حساب','موبايل جديد']] ];
+const SVC=['صحتي','جامعتي','المدارس','وظيفتي','تقاعدي','تمويني','مروري','توثيقي','رحلتي','الحجز الذهبي','الدفع النقدي','نقل الجهاز'];
 function ask(q){q=norm(q);const out=document.getElementById('dbxAnsw');if(!out)return;
   const sc=R.map(([i,j,ks])=>[ks.reduce((a,k)=>a+(q.includes(norm(k))?(k.length>3?2:1):0),0),i,j]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3);
   if(!q.trim())return;
@@ -3136,8 +3129,7 @@ const D={'المواطن':['هاوڵاتی','Citizen'],'الموظف':['فەرم
 'الوزارات والهيئات (أيقونات موحّدة)':['وەزارەت و دامەزراوەکان','Ministries and agencies'],'اضغط على أي وزارة لعرض دوائرها':['کرتە لە هەر وەزارەتێک بکە بۆ بینینی بەشەکانی','Tap a ministry to see its departments'],
 'رقم تذكرتك':['ژمارەی بلیتەکەت','Your ticket number'],'الرقم الجاري':['ژمارەی ئێستا','Current number'],'بانتظار الدور':['چاوەڕێی نۆرە','Waiting for your turn'],'🎫 تذكرة QR':['بلیتی QR','QR ticket'],'تذكرة QR':['بلیتی QR','QR ticket'],
 'خدمات المواطن':['خزمەتگوزارییەکانی هاوڵاتی','Citizen services'],'تذاكري التجريبية':['بلیتە تاقیکارییەکان','My demo tickets'],'إغلاق':['داخستن','Close'],'رجوع':['گەڕانەوە','Back'],
-'صحتي':['تەندروستیم','My Health'],'جامعتي':['زانکۆکەم','My University'],'المدارس':['قوتابخانەکان','Schools'],'وظيفتي':['کارەکەم','My Job'],'تقاعدي':['خانەنشینیم','My Pension'],'تمويني':['کارتی خۆراک','Food ration'],'مروري':['هاتوچۆ','Traffic'],'توثيقي':['بەڵگەنامەکانم','Notary & Justice'],'رحلتي':['گەشتەکەم','My Trip'],'الحجز الذهبي':['حجزی زێڕین','Gold booking'],'الدفع النقدي':['پارەدانی نەقد','Cash payment'],'نقل الجهاز':['گواستنەوەی ئامێر','Device transfer'],'آليات النظام':['میکانیزمی سیستەم','System mechanics'],
-'المحاكم والعدل — بوابة المحاكم الموحّدة':['دادگا و دادوەری — دەروازەی یەکگرتووی دادگاکان','Courts & Justice — unified courts portal'],'الأحوال المدنية والجوازات':['باری شارستانی و پاسپۆرت','Civil status & passports']};
+'صحتي':['تەندروستیم','My Health'],'جامعتي':['زانکۆکەم','My University'],'المدارس':['قوتابخانەکان','Schools'],'وظيفتي':['کارەکەم','My Job'],'تقاعدي':['خانەنشینیم','My Pension'],'تمويني':['کارتی خۆراک','Food ration'],'مروري':['هاتوچۆ','Traffic'],'توثيقي':['بەڵگەنامەکانم','Notary & Justice'],'رحلتي':['گەشتەکەم','My Trip'],'الحجز الذهبي':['حجزی زێڕین','Gold booking'],'الدفع النقدي':['پارەدانی نەقد','Cash payment'],'نقل الجهاز':['گواستنەوەی ئامێر','Device transfer'],'المحاكم والعدل — بوابة المحاكم الموحّدة':['دادگا و دادوەری — دەروازەی یەکگرتووی دادگاکان','Courts & Justice — unified courts portal'],'الأحوال المدنية والجوازات':['باری شارستانی و پاسپۆرت','Civil status & passports']};
 const PH={'#quickSearchInput':['لە وەزارەت، دادگا، نەخۆشخانە یان خزمەتگوزارییەک بگەڕێ...','Search a ministry, court, hospital or service...']};
 const orig=new WeakMap(),oph={};
 const LEAD=/^[\s\p{Extended_Pictographic}️‍⬅✔✕]*/u,TRAIL=/[\s\p{Extended_Pictographic}️‍⬅✔✕]*$/u;
@@ -3260,8 +3252,8 @@ const scr=document.getElementById('screen-citizen'),$=id=>document.getElementByI
 const css=document.createElement('style');
 css.textContent='.dbx-hide{display:none!important}#dbxTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}#dbxTabs button{font-family:inherit;font-weight:800;font-size:12px;border:1px solid #e2e8f0;background:#fff;color:#071120;border-radius:14px;padding:10px 2px;cursor:pointer;line-height:1.5}#dbxTabs button span{display:block;font-size:20px}#dbxTabs button.on{background:#071120;color:#f5d36b;border-color:#071120}.dbx-tile{font-family:inherit;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 4px;min-height:96px;cursor:pointer;color:#071120;text-align:center}.dbx-tile b{display:block;font-size:13px}.dbx-tile small{display:block;font-size:10px;color:#526071;line-height:1.5;margin-top:2px}.dbx-tile i{font-style:normal;font-size:28px;display:block}.dbx-gh{margin:12px 0 6px;font-size:12.5px;font-weight:800;color:#8a6d1d}';
 document.head.appendChild(css);
-const SV=[['🩺','صحتي','حجز طبيب وفحوصات وعمليات'],['🎓','جامعتي','التقديم والقبول'],['🏫','المدارس','تسجيل ونقل الطلبة'],['💼','وظيفتي','التقديم على الدرجات'],['👴','تقاعدي','التقاعد وإثبات الحياة'],['🛒','تمويني','الحصة والمواليد'],['🚗','مروري','إجازة وسنوية وغرامات'],['📜','توثيقي','عقار ومركبة ووكالة ومحاكم'],['✈️','رحلتي','تسجيل السفر والعودة'],['⭐','الحجز الذهبي','مواعيد طارئة'],['💵','الدفع النقدي','بدون بطاقة'],['📱','نقل الجهاز','هاتف جديد'],['⚙️','آليات النظام','الأمان والاستمرارية']];
-const GR=[['الصحة والتعليم',[0,1,2]],['العمل والمعيشة',[3,4,5]],['المركبات والعدل والسفر',[6,7,8]],['خدمات إضافية',[9,10,11,12]]];
+const SV=[['🩺','صحتي','حجز طبيب وفحوصات وعمليات'],['🎓','جامعتي','التقديم والقبول'],['🏫','المدارس','تسجيل ونقل الطلبة'],['💼','وظيفتي','التقديم على الدرجات'],['👴','تقاعدي','التقاعد وإثبات الحياة'],['🛒','تمويني','الحصة والمواليد'],['🚗','مروري','إجازة وسنوية وغرامات'],['📜','توثيقي','عقار ومركبة ووكالة ومحاكم'],['✈️','رحلتي','تسجيل السفر والعودة'],['⭐','الحجز الذهبي','مواعيد طارئة'],['💵','الدفع النقدي','بدون بطاقة'],['📱','نقل الجهاز','هاتف جديد']];
+const GR=[['الصحة والتعليم',[0,1,2]],['العمل والمعيشة',[3,4,5]],['المركبات والعدل والسفر',[6,7,8]],['خدمات إضافية',[9,10,11]]];
 const sc=$('servicesCard');
 sc.innerHTML='<h3 style="margin:0 0 4px">خدمات المواطن</h3><div style="font-size:11px;color:#526071">اختر الخدمة، وسنرشدك خطوة بخطوة (محاكاة)</div>'+
  GR.map(([h,ix])=>`<div class="dbx-gh">${h}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${ix.map(i=>`<button type="button" class="dbx-tile" onclick="dbx.open(${i})"><i>${SV[i][0]}</i><b>${SV[i][1]}</b><small>${SV[i][2]}</small></button>`).join('')}</div>`).join('')+
@@ -4604,6 +4596,282 @@ const o1=window.dbxPM;if(o1)window.dbxPM=function(g){const r=o1.apply(this,argum
 const ms=$('ministerialMinistrySelect');if(ms)ms.addEventListener('change',()=>{CLMSG='';setTimeout(()=>clRender(),60)});
 setTimeout(()=>{tabInit();},120);
 }catch(e){console.error('addon19',e)}})();
+</script>
+
+<!--DUBSAR-ADDON20-FAMILY-->
+<style>
+.fm-st{display:flex;align-items:flex-start;justify-content:space-between;margin:2px 0 12px;position:relative}
+.fm-st:before{content:"";position:absolute;top:13px;right:8%;left:8%;height:3px;background:#e2e8f0;z-index:0}
+.fm-st div{flex:1;text-align:center;font-size:9.8px;font-weight:800;color:#94a3b8;position:relative;z-index:1}
+.fm-st i{display:flex;width:27px;height:27px;border-radius:50%;background:#e2e8f0;color:#64748b;align-items:center;justify-content:center;margin:0 auto 3px;font-style:normal;font-size:12px;border:3px solid #fff;box-sizing:content-box}
+.fm-st .on{color:#0f2442}.fm-st .on i{background:#d4af37;color:#071120}.fm-st .dn{color:#047857}.fm-st .dn i{background:#10b981;color:#fff}
+.fm-sec{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:11px;margin-bottom:10px}.fm-sec h5{margin:0 0 8px;font-size:12.5px;color:#071120;font-weight:900}
+.fm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fm-g .f{grid-column:1/-1}
+.fm-l{display:block;font-size:10.8px;font-weight:800;color:#334155;margin-bottom:3px}.fm-l em{color:#dc2626;font-style:normal}
+.fm-i{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:11px;padding:9px 10px;font:inherit;font-size:12.5px;background:#fff}.fm-i:focus{outline:2px solid #d4af37;border-color:#d4af37}
+.fm-i.bad{border-color:#dc2626;background:#fef2f2}
+.fm-h{font-size:10px;color:#64748b;margin-top:2px;line-height:1.5}
+.fm-e{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:9px 11px;font-size:11.5px;line-height:1.8;margin-bottom:10px}.fm-e b{display:block;margin-bottom:2px}
+.fm-w{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:8px 11px;font-size:11.2px;line-height:1.7;margin:8px 0}
+.fm-ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;margin:8px 0}
+.fm-b{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0f2442,#173a6b);margin-top:6px}
+.fm-b.g{background:linear-gradient(135deg,#059669,#047857)}.fm-b.s{background:#f1f5f9;color:#0f2442;font-weight:800;font-size:12px;padding:10px}.fm-b.r{background:#fef2f2;color:#b91c1c;font-size:12px;padding:9px}
+.fm-r{display:flex;gap:8px}.fm-r>*{flex:1}
+.fm-vf{display:flex;align-items:center;gap:9px;border:1px solid #e2e8f0;border-radius:13px;padding:9px 10px;background:#fff;margin:6px 0;font-size:11.8px}.fm-vf .ic{flex:0 0 32px;height:32px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:16px}.fm-vf b{display:block;font-size:12px}.fm-vf small{color:#64748b;font-size:10.2px}
+.fm-vf button{margin-right:auto;border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:11px;font-weight:800;color:#fff;background:#0f2442;cursor:pointer;white-space:nowrap}.fm-vf.ok{background:#ecfdf5;border-color:#a7f3d0}.fm-vf.ok button{display:none}
+.fm-bar{height:6px;border-radius:4px;background:#e2e8f0;overflow:hidden;margin:5px 0}.fm-bar u{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#10b981)}
+.fm-m{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:10px;margin:8px 0}
+.fm-m .t{display:flex;gap:10px;align-items:center}.fm-m .av{flex:0 0 38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#0f2442,#173a6b);color:#f6e29c;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.fm-m .n{flex:1;min-width:0}.fm-m .n b{display:block;font-size:12.3px;color:#071120;line-height:1.4}.fm-m .n small{display:block;color:#64748b;font-size:10.4px;line-height:1.5}
+.fm-ch{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+.fm-ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fm-ac button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:5px 10px;font:inherit;font-size:10.8px;font-weight:800;color:#0f2442;cursor:pointer}.fm-ac button.d{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.fm-tl{margin:8px 0}.fm-tl div{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:11.8px;color:#94a3b8;position:relative}
+.fm-tl div:not(:last-child):before{content:"";position:absolute;right:11px;top:28px;bottom:-6px;width:2px;background:#e2e8f0}
+.fm-tl i{flex:0 0 24px;height:24px;border-radius:50%;background:#e2e8f0;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.fm-tl .d{color:#0f172a;font-weight:800}.fm-tl .d i{background:#10b981}.fm-tl .p i{background:#f59e0b}.fm-tl .p{color:#92400e;font-weight:800}.fm-tl small{display:block;font-weight:600;color:#64748b;font-size:10.4px}
+.fm-card{background:linear-gradient(145deg,#071120,#0f2442 60%,#173a6b);color:#fff;border-radius:20px;padding:14px;position:relative;overflow:hidden;margin:8px 0;box-shadow:0 10px 24px rgba(7,17,32,.3)}
+.fm-card:before{content:"";position:absolute;left:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(246,226,156,.25),transparent 70%)}
+.fm-card h4{margin:0;color:#f6e29c;font-size:15px}.fm-card small{color:#cbd5e1;font-size:10.6px;display:block;margin-top:2px}.fm-card .r{display:flex;gap:12px;align-items:center;margin-top:10px}.fm-card .q{background:#fff;border-radius:10px;padding:4px;flex:0 0 auto}
+.fm-card ul{margin:0;padding:0;list-style:none;font-size:11px;line-height:1.9;flex:1}
+.fm-k{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}.fm-k div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 4px;text-align:center;font-size:10px;color:#64748b}.fm-k b{display:block;font-size:15px;color:#0f2442;margin-top:2px}
+.fm-doc{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0;font-size:11.5px}.fm-doc:last-child{border:0}.fm-doc span{flex:1}.fm-doc button,.fm-doc label{border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:5px 10px;font:inherit;font-size:10.8px;font-weight:800;color:#0f2442;cursor:pointer}.fm-doc.ok span{color:#047857;font-weight:800}
+#dbxFamBadge{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+.fm-rq{border:1px solid #e2e8f0;border-radius:16px;background:#fff;margin:9px 0;overflow:hidden}.fm-rq summary{padding:11px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;font-size:12px}.fm-rq summary::-webkit-details-marker{display:none}.fm-rq summary b{flex:1}.fm-rq .bd{padding:0 11px 11px}
+.fm-ar{border-top:1px dashed #e2e8f0;padding:8px 0;font-size:11.4px;line-height:1.7}
+#dbxFamToast{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);z-index:400;max-width:400px;width:calc(100% - 24px);background:#071120;color:#fff;border:1px solid #d4af37;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.6;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .45s;cursor:pointer;display:flex;gap:9px;align-items:center}#dbxFamToast.on{transform:translate(-50%,0)}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),DAY=864e5;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short',year:'numeric'});
+const age=d=>{const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a;};
+const mask=id=>id?String(id).slice(0,3)+'••••••'+String(id).slice(-3):'—';
+const words=s=>String(s||'').trim().split(/\s+/).filter(Boolean).length;
+const REG=['198512345678','199012349999','200101010001'];
+const REL=['زوجة','زوج','ابن','ابنة','أب','أم','أخ','أخت','جد','جدة','آخر'];
+const GEN={زوجة:'أنثى',زوج:'ذكر',ابن:'ذكر',ابنة:'أنثى',أب:'ذكر',أم:'أنثى',أخ:'ذكر',أخت:'أنثى',جد:'ذكر',جدة:'أنثى'};
+const GOV=['بغداد','البصرة','نينوى','النجف','كربلاء','أربيل','ذي قار','الأنبار','ديالى','كركوك','بابل','واسط','ميسان','المثنى','القادسية','صلاح الدين','دهوك','السليمانية'];
+const CH={draft:['مسودة','#475569','#f1f5f9'],pending:['قيد المراجعة','#b45309','#fffbeb'],verified:['موثّق','#047857','#ecfdf5'],rejected:['مرفوض','#b91c1c','#fef2f2'],needdocs:['يحتاج استكمالاً','#c2410c','#fff7ed'],conflict:['تعارض في السجل','#b91c1c','#fef2f2']};
+const chip=s=>{const c=CH[s]||CH.draft;return `<span class="fm-ch" style="color:${c[1]};background:${c[2]}">${c[0]}</span>`};
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const N=21,u=4;let r='';const fin=(x,y)=>{r+=`<rect x="${x*u}" y="${y*u}" width="${7*u}" height="${7*u}" fill="#000"/><rect x="${(x+1)*u}" y="${(y+1)*u}" width="${5*u}" height="${5*u}" fill="#fff"/><rect x="${(x+2)*u}" y="${(y+2)*u}" width="${3*u}" height="${3*u}" fill="#000"/>`};
+  fin(0,0);fin(14,0);fin(0,14);for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;h=(h*1103515245+12345)>>>0;if((h>>>16)&1)r+=`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#000"/>`;}
+  return `<svg viewBox="0 0 ${N*u} ${N*u}" width="84" height="84">${r}</svg>`;}
+/* ---------- data ---------- */
+let Q=L('dbx_famq',null);
+if(!Q){const n=Date.now(),mm=(rel,name,id,dob,st,x)=>Object.assign({mid:'m'+Math.random().toString(36).slice(2,7),rel,name,nick:'',mother:'',idType:'national',id,dob,gender:GEN[rel]||'',docs:{},st:st||'pending'},x||{});
+  Q=[{rid:'FAM-5001',mine:false,status:'review',submittedAt:n-1*DAY,head:{name:'كريم حسن علي الجبوري',nick:'الجبوري',id:'198512345679',dob:'1985-03-14',gov:'بغداد',area:'الكرادة',st:'pending'},members:[mm('زوجة','سعاد ناصر جاسم العبيدي','198812340011','1988-07-02'),mm('ابن','حسن كريم حسن الجبوري','200901020033','2009-01-02'),mm('ابنة','نور كريم حسن الجبوري','201309150044','2013-09-15'),mm('أخ','ياسر حسن علي الجبوري','198512345678','1990-05-20','conflict',{reason:'الرقم الوطني مسجل ضمن أسرة أخرى (FAM-2210)'})],log:[]},
+   {rid:'FAM-5002',mine:false,status:'verified',submittedAt:n-9*DAY,verifiedAt:n-6*DAY,head:{name:'محمد جاسم عبد الله الساعدي',nick:'الساعدي',id:'197911220055',dob:'1979-11-22',gov:'النجف',area:'حي الغدير',st:'verified'},members:[mm('زوجة','هدى علي كاظم التميمي','198204030066','1982-04-03','verified'),mm('ابن','مصطفى محمد جاسم الساعدي','200806010077','2008-06-01','verified')],log:[]},
+   {rid:'FAM-5003',mine:false,status:'review',submittedAt:n-5*DAY,head:{name:'علي رحيم حميد التميمي',nick:'التميمي',id:'199201150088',dob:'1992-01-15',gov:'البصرة',area:'الجزائر',st:'pending'},members:[mm('زوجة','زهراء حسين ماجد الموسوي','199507200099','1995-07-20'),mm('ابنة','ريم علي رحيم التميمي','202005050011','2020-05-05','pending',{idType:'birth',id:'4412208'})],log:[]}];
+  S('dbx_famq',Q);}
+let FAM=Q.find(r=>r.mine)||null;
+const save=()=>{S('dbx_famq',Q)};
+const newFam=()=>{FAM={rid:null,mine:true,step:1,status:'draft',head:{otp:false,face:false,docs:{}},members:[],log:[],seen:0};Q.push(FAM);save();return FAM;};
+const people=f=>[{who:'h',rel:'رب الأسرة',...f.head,mid:'h'}].concat(f.members.map(m=>({who:m.mid,...m})));
+function req(p){if(p.who==='h')return[['id','الهوية الوطنية / هوية الأحوال المدنية (وجه وظهر)'],['res','بطاقة السكن']];
+  const a=p.dob?age(p.dob):0,o=[];
+  if(p.rel==='زوجة'||p.rel==='زوج'){o.push(['id','الهوية الوطنية / هوية الأحوال المدنية'],['mar','عقد الزواج المصدّق']);}
+  else if((p.rel==='ابن'||p.rel==='ابنة')){o.push(['birth','شهادة الميلاد']);if(p.idType==='national')o.push(['id','الهوية الوطنية / هوية الأحوال المدنية']);}
+  else{o.push(['id','الهوية الوطنية / هوية الأحوال المدنية']);}
+  return o;}
+const missing=f=>{let n=0,t=0;people(f).forEach(p=>req(p).forEach(r=>{t++;if(!(p.docs||{})[r[0]])n++;}));return{n,t};};
+/* ---------- sheet plumbing ---------- */
+let view='home',edit=-1,errs=[],otpCode=null,reasonFor=null;
+function setSheet(t,d,h){$('sheetTitle').innerText=t;$('sheetDesc').innerText=d;$('sheetBody').innerHTML=h;const c=document.querySelector('.sheet-card');if(c)c.scrollTop=0;}
+const show=()=>{$('sheetBackdrop').style.display='flex'};
+function open(){if(!FAM||FAM.status==='draft'){if(!FAM)newFam();view='w'+(FAM.step||1);}else view='dash';errs=[];render();show();}
+function render(){({w1:w1,w2:w2,w3:w3,w4:w4,mem:vMem,dash:vDash,rm:vRm}[view]||vDash)();refreshBtn();}
+function stepper(n){const T=['رب الأسرة','الأفراد','المستمسكات','المراجعة'];return `<div class="fm-st">${T.map((t,i)=>`<div class="${i+1<n?'dn':i+1===n?'on':''}"><i>${i+1<n?'✓':i+1}</i>${t}</div>`).join('')}</div>`;}
+const errBox=()=>errs.length?`<div class="fm-e"><b>يرجى تصحيح ما يلي:</b>${errs.map(e=>'• '+e).join('<br>')}</div>`:'';
+const fld=(l,id,v,o)=>{o=o||{};return `<div class="${o.f?'f':''}"><label class="fm-l">${l}${o.opt?'':' <em>*</em>'}</label><input class="fm-i${o.bad?' bad':''}" id="${id}" value="${esc(v||'')}" ${o.ph?`placeholder="${o.ph}"`:''} ${o.type?`type="${o.type}"`:''} ${o.im?`inputmode="${o.im}"`:''} ${o.max?`maxlength="${o.max}"`:''} ${o.dir?`dir="${o.dir}"`:''}>${o.h?`<div class="fm-h">${o.h}</div>`:''}</div>`};
+const sel=(l,id,opts,v,o)=>{o=o||{};return `<div class="${o.f?'f':''}"><label class="fm-l">${l}${o.opt?'':' <em>*</em>'}</label><select class="fm-i" id="${id}" ${o.on?`onchange="${o.on}"`:''}>${opts.map(x=>`<option value="${x[0]!==undefined&&Array.isArray(x)?x[0]:x}"${(Array.isArray(x)?x[0]:x)===v?' selected':''}>${Array.isArray(x)?x[1]:x}</option>`).join('')}</select></div>`};
+const gv=id=>{const e=$(id);return e?e.value.trim():''};
+/* ---------- step 1 ---------- */
+function collect1(){const h=FAM.head;[['name','fmH_name'],['nick','fmH_nick'],['mother','fmH_mother'],['id','fmH_id'],['dob','fmH_dob'],['phone','fmH_phone'],['gov','fmH_gov'],['dist','fmH_dist'],['area','fmH_area'],['landmark','fmH_land']].forEach(a=>{if($(a[1]))h[a[0]]=gv(a[1]);});if($('fmH_gen'))h.gender=gv('fmH_gen');if($('fmH_mar'))h.marital=gv('fmH_mar');save();}
+function val1(){const h=FAM.head,e=[];
+  if(words(h.name)<4)e.push('الاسم الرباعي يجب أن يتكوّن من أربع كلمات على الأقل');
+  if(words(h.nick)<1||String(h.nick||'').length<2)e.push('اللقب مطلوب');
+  if(words(h.mother)<2)e.push('اسم الأم مطلوب (الاسم واسم الأب على الأقل)');
+  if(!/^\d{12}$/.test(h.id||''))e.push('الرقم الوطني يجب أن يتكوّن من 12 رقماً');
+  if(!h.dob||isNaN(new Date(h.dob))||age(h.dob)<18||age(h.dob)>110)e.push('تاريخ الميلاد غير صالح (رب الأسرة 18 سنة فأكثر)');
+  if(!/^07\d{9}$/.test(h.phone||''))e.push('رقم الهاتف يجب أن يبدأ بـ 07 ويتكوّن من 11 رقماً');
+  if(!h.gov)e.push('اختر المحافظة');if(String(h.area||'').length<3)e.push('اكتب الحي أو المنطقة');
+  if(!h.otp)e.push('لم يتم التحقق من رقم الهاتف برمز التحقق');if(!h.face)e.push('لم يتم التحقق بمسح الوجه الحي');return e;}
+function w1(){const h=FAM.head;
+  setSheet('👨‍👩‍👧‍👦 تسجيل الأسرة','سجّل أسرتك لتوثيقها ويستفيد أفرادها من الخدمات والحجز بالنيابة ومنع الازدواج.',`${stepper(1)}${errBox()}
+  <div class="fm-sec"><h5>🪪 بيانات رب الأسرة</h5><div class="fm-g">
+  ${fld('الاسم الرباعي','fmH_name',h.name,{f:1,ph:'الاسم واسم الأب والجد وجد الأب',h:'كما هو مدوّن في هوية الأحوال المدنية'})}
+  ${fld('اللقب','fmH_nick',h.nick)}${fld('اسم الأم (ثنائي)','fmH_mother',h.mother,{ph:'مثال: فاطمة علي'})}
+  ${fld('الرقم الوطني (12 رقماً)','fmH_id',h.id,{im:'numeric',max:12,dir:'ltr'})}${fld('تاريخ الميلاد','fmH_dob',h.dob,{type:'date'})}
+  ${sel('الجنس','fmH_gen',['ذكر','أنثى'],h.gender||'ذكر')}${sel('الحالة الاجتماعية','fmH_mar',['متزوج','أعزب','أرمل','مطلّق'],h.marital||'متزوج')}</div></div>
+  <div class="fm-sec"><h5>🏠 عنوان السكن</h5><div class="fm-g">${sel('المحافظة','fmH_gov',[''].concat(GOV).map(x=>x||['','— اختر —']),h.gov||'')}${fld('القضاء / الناحية','fmH_dist',h.dist,{opt:1})}${fld('الحي / المنطقة','fmH_area',h.area)}${fld('أقرب نقطة دالة','fmH_land',h.landmark,{opt:1})}</div></div>
+  <div class="fm-sec"><h5>🔐 التحقق من الهوية</h5>
+  ${fld('رقم الهاتف المسجّل','fmH_phone',h.phone,{im:'tel',max:11,dir:'ltr',ph:'07XXXXXXXXX',f:1})}
+  <div class="fm-vf ${h.otp?'ok':''}" style="margin-top:8px"><div class="ic">📩</div><div><b>${h.otp?'تم التحقق من الهاتف':'رمز التحقق (OTP)'}</b><small>${h.otp?'✔ تم بنجاح':otpCode?'أدخل الرمز المرسل إلى هاتفك':'نرسل رمزاً من 4 أرقام إلى هاتفك'}</small></div>${otpCode&&!h.otp?`<input class="fm-i" id="fmOtp" style="width:78px;margin-right:auto;text-align:center" maxlength="4" inputmode="numeric" placeholder="----"><button onclick="dbxFam.otpOk()">تأكيد</button>`:`<button onclick="dbxFam.otpSend()">إرسال</button>`}</div>
+  ${otpCode&&!h.otp?`<div class="fm-w">⚠️ نسخة تجريبية: الرمز المرسل هو <b>${otpCode}</b></div>`:''}
+  <div class="fm-vf ${h.face?'ok':''}"><div class="ic">🧑‍💻</div><div><b>${h.face?'تم التحقق بالوجه الحي':'مسح الوجه الحي'}</b><small>${h.face?'✔ مطابقة ناجحة مع السجل المدني':'للتأكد أنك صاحب الهوية (محاكاة)'}</small></div><button id="fmFaceB" onclick="dbxFam.face()">مسح</button></div></div>
+  <div class="fm-h" style="margin-bottom:6px">🔒 بياناتك تُستخدم لتوثيق الأسرة فقط، ولا تُعرض إلا للموظف المختص.</div>
+  <button class="fm-b" onclick="dbxFam.n1()">التالي: أفراد الأسرة ←</button>
+  <div class="fm-r"><button class="fm-b s" onclick="dbxFam.demo()">⚡ تعبئة تجريبية للعرض</button></div>`);}
+/* ---------- step 2 ---------- */
+function w2(){const f=FAM;
+  setSheet('👥 أفراد الأسرة','أضف الزوجة/الزوج والأبناء ومن تعيلهم ويسكنون معك.',`${stepper(2)}${errBox()}
+  <div class="fm-m"><div class="t"><div class="av">${esc((f.head.name||'؟')[0])}</div><div class="n"><b>${esc(f.head.name||'—')}</b><small>رب الأسرة · ${f.head.dob?age(f.head.dob)+' سنة':''} · ${mask(f.head.id)}</small></div>${chip('verified').replace('موثّق','أنت')}</div></div>
+  ${f.members.map((m,i)=>memRow(m,i,false)).join('')||'<div class="fm-w">لم تُضف أي فرد بعد. إذا كنت تسكن بمفردك اضغط «التالي».</div>'}
+  <button class="fm-b s" onclick="dbxFam.add()">＋ إضافة فرد</button>
+  <div class="fm-r" style="margin-top:6px"><button class="fm-b s" onclick="dbxFam.go('w1')">→ السابق</button><button class="fm-b" style="margin-top:0" onclick="dbxFam.n2()">التالي: المستمسكات ←</button></div>`);}
+function memRow(m,i,act){const a=m.dob?age(m.dob):'';const w=(m.warn||[]).length?`<div class="fm-w" style="margin:6px 0 0">${m.warn.map(esc).join('<br>')}</div>`:'';
+  return `<div class="fm-m"><div class="t"><div class="av">${esc((m.name||'؟')[0])}</div><div class="n"><b>${esc(m.name)}</b><small>${m.rel} · ${a!==''?a+' سنة · ':''}${m.idType==='birth'?'شهادة ميلاد ':''}${mask(m.id)}</small></div>${act?chip(m.st):''}</div>${w}
+  ${m.reason&&(m.st==='rejected'||m.st==='needdocs'||m.st==='conflict')?`<div class="fm-e" style="margin:6px 0 0"><b>سبب القرار:</b>${esc(m.reason)}</div>`:''}
+  <div class="fm-ac"><button onclick="dbxFam.edit(${i})">✏️ تعديل</button>${act?(m.st==='verified'&&age(m.dob)>=18?`<button onclick="dbxFam.rmq(${i},'split')">🏠 استقلال</button>`:''):''}<button class="d" onclick="dbxFam.rmq(${i})">🗑️ ${act&&m.st==='verified'?'حذف (بسبب)':'حذف'}</button></div></div>`;}
+/* member form */
+function vMem(){const f=FAM,m=edit>=0?f.members[edit]:{rel:'ابن',idType:'national',marital:'أعزب'},sp=f.members.find(x=>x.rel==='زوجة'||x.rel==='زوج');
+  const mother=m.mother!==undefined&&m.mother!==''?m.mother:(sp&&(m.rel==='ابن'||m.rel==='ابنة'||!m.rel)?(sp.rel==='زوجة'?sp.name.split(' ').slice(0,2).join(' '):''):'');
+  setSheet(edit>=0?'✏️ تعديل بيانات فرد':'＋ إضافة فرد',(edit<0&&f.rid?'إضافة مولود أو زوج/زوجة أو قريب. يمر الطلب بمراجعة الدائرة.':'أدخل بيانات الفرد كما في وثائقه الرسمية.'),`${errBox()}
+  <div class="fm-sec"><div class="fm-g">${sel('صلة القرابة برب الأسرة','fmM_rel',REL,m.rel,{on:"dbxFam.relCh()",f:1})}
+  ${fld('الاسم الرباعي','fmM_name',m.name,{f:1})}${fld('اللقب','fmM_nick',m.nick||f.head.nick)}${fld('اسم الأم','fmM_mother',mother,{ph:'ثنائي'})}
+  ${sel('نوع الوثيقة','fmM_idt',[['national','هوية وطنية (12 رقماً)'],['birth','شهادة ميلاد (لمن لا يملك هوية)']],m.idType||'national',{on:"dbxFam.idtCh()"})}${fld('رقم الوثيقة','fmM_id',m.id,{im:'numeric',max:12,dir:'ltr'})}
+  ${fld('تاريخ الميلاد','fmM_dob',m.dob,{type:'date'})}${sel('الجنس','fmM_gen',['ذكر','أنثى'],m.gender||GEN[m.rel]||'ذكر')}
+  ${sel('الحالة الاجتماعية','fmM_mar',['أعزب','متزوج','أرمل','مطلّق'],m.marital||'أعزب')}${fld('العمل / الدراسة','fmM_work',m.work,{opt:1,ph:'طالب، موظف، ...'})}
+  <div class="f"><label class="fm-l" style="display:flex;gap:7px;align-items:center;font-weight:700"><input type="checkbox" id="fmM_sp" ${m.special?'checked':''}> من ذوي الاحتياجات الخاصة (اختياري)</label></div></div></div>
+  <div class="fm-h">تُحسب المستمسكات المطلوبة تلقائياً حسب صلة القرابة والعمر.</div>
+  <button class="fm-b g" onclick="dbxFam.saveM()">💾 حفظ الفرد</button><button class="fm-b s" onclick="dbxFam.go(FAM_BACK())">إلغاء</button>`);}
+const BACK=()=>FAM&&FAM.rid?'dash':'w2';window.FAM_BACK=()=>"'"+BACK()+"'";
+/* ---------- step 3 docs ---------- */
+function w3(){const f=FAM,ms=missing(f),pct=Math.round((ms.t-ms.n)/ms.t*100);
+  setSheet('📎 المستمسكات المطلوبة','ارفع صورة واضحة لكل مستمسك. تُحفظ بشكل مشفّر وتُراجَع من الموظف المختص.',`${stepper(3)}${errBox()}
+  <div style="font-size:11.5px;font-weight:800">اكتمال المستمسكات: ${ms.t-ms.n} من ${ms.t}</div><div class="fm-bar"><u style="width:${pct}%"></u></div>
+  ${people(f).map(p=>`<div class="fm-m"><div class="t"><div class="av">${esc((p.name||'؟')[0])}</div><div class="n"><b>${esc(p.name)}</b><small>${p.rel}</small></div></div>
+  <div style="margin-top:6px">${req(p).map(r=>{const fn=(p.docs||{})[r[0]];return `<div class="fm-doc ${fn?'ok':''}"><span>${fn?'✔ ':''}${r[1]}${fn?`<small style="display:block;font-weight:600;color:#64748b;font-size:10px">${esc(fn)}</small>`:''}</span><label>${fn?'استبدال':'📷 رفع'}<input type="file" accept="image/*,application/pdf" hidden onchange="dbxFam.up('${p.who}','${r[0]}',this)"></label></div>`}).join('')}</div></div>`).join('')}
+  <div class="fm-r"><button class="fm-b s" onclick="dbxFam.go('w2')">→ السابق</button><button class="fm-b" style="margin-top:0" onclick="dbxFam.n3()">التالي: المراجعة ←</button></div>
+  <button class="fm-b s" onclick="dbxFam.allDocs()">⚡ رفع تجريبي لكل المستمسكات (للعرض)</button>`);}
+/* ---------- step 4 review ---------- */
+function checks(f){const all=people(f),ids={},dup=[],conf=[],warn=[];all.forEach(p=>{if(p.id){if(ids[p.id])dup.push(p.name);ids[p.id]=1;if(REG.includes(p.id)&&p.who!=='h')conf.push(p);}});
+  f.members.forEach(m=>(m.warn||[]).forEach(w=>warn.push(m.name+': '+w)));return{dup,conf,warn};}
+function w4(){const f=FAM,c=checks(f),ms=missing(f);
+  setSheet('✅ مراجعة وإرسال الطلب','راجع بياناتك جيداً قبل الإرسال.',`${stepper(4)}${errBox()}
+  <div class="fm-sec"><h5>نتيجة التدقيق الآلي</h5>
+  <div class="fm-vf ok"><div class="ic">✓</div><div><b>صيغة الأرقام والتواريخ سليمة</b></div></div>
+  <div class="fm-vf ${ms.n?'':'ok'}"><div class="ic">${ms.n?'⚠':'✓'}</div><div><b>${ms.n?ms.n+' مستمسك ناقص':'كل المستمسكات مرفقة'}</b></div></div>
+  <div class="fm-vf ${c.dup.length?'':'ok'}"><div class="ic">${c.dup.length?'✖':'✓'}</div><div><b>${c.dup.length?'رقم مكرر داخل الأسرة':'لا تكرار داخل الأسرة'}</b></div></div>
+  ${c.conf.length?`<div class="fm-w">⚠️ الرقم الوطني لـ <b>${c.conf.map(p=>esc(p.name)).join('، ')}</b> مسجل ضمن أسرة أخرى. سيُحال الطلب لتدقيق خاص، ولا يمنعك من الإرسال.</div>`:''}
+  ${c.warn.length?`<div class="fm-w">${c.warn.map(esc).join('<br>')}</div>`:''}</div>
+  <div class="fm-sec"><h5>ملخص الأسرة</h5><div style="font-size:12px;line-height:1.9"><b>رب الأسرة:</b> ${esc(f.head.name)}<br><b>السكن:</b> ${esc(f.head.gov)} — ${esc(f.head.area)}<br><b>عدد الأفراد:</b> ${f.members.length+1}<br>${f.members.map(m=>`• ${esc(m.name)} (${m.rel})`).join('<br>')}</div></div>
+  <label style="display:flex;gap:8px;font-size:11.5px;line-height:1.7;margin:8px 0"><input type="checkbox" id="fmDecl" style="margin-top:4px"><span>أُقرّ بأن جميع البيانات والمستمسكات صحيحة، وأتحمل المسؤولية القانونية عن أي معلومات مضللة.</span></label>
+  <button class="fm-b g" onclick="dbxFam.submit()">📨 إرسال طلب التسجيل</button>
+  <button class="fm-b s" onclick="dbxFam.go('w3')">→ السابق</button>`);}
+/* ---------- dashboard ---------- */
+function overall(f){const p=people(f);if(f.status==='draft')return 'draft';
+  if(p.every(x=>x.st==='verified'||x.st===undefined&&false))return 'verified';
+  if(p.some(x=>x.st==='pending'))return 'review';return 'action';}
+function recompute(f){const p=people(f).map(x=>x.who==='h'?f.head:x);f.members=f.members.filter(m=>!(m.cr==='remove'&&m.st==='removed'));const o=overall(f);if(o==='verified'&&f.status!=='verified'){f.verifiedAt=Date.now();f.log.push({t:Date.now(),txt:'✅ تم توثيق الأسرة وإصدار بطاقة الأسرة الرقمية.'});}f.status=o==='review'?'review':o;}
+function vDash(){const f=FAM;recompute(f);save();const o=f.status,P=people(f),ver=P.filter(p=>p.st==='verified').length,kids=P.filter(p=>p.dob&&age(p.dob)<18).length,need18=f.members.filter(m=>m.dob&&age(m.dob)>=18&&m.idType==='birth').length;
+  const tl=[['أُرسل الطلب','d',dt(f.submittedAt||Date.now())],['التدقيق الآلي','d','اكتمل: مطابقة الصيغ والتكرار'],['مراجعة دائرة الأحوال المدنية',o==='review'?'p':(o==='verified'||o==='action')?'d':'','يقوم الموظف المختص بمطابقة السجل'],['التوثيق وإصدار بطاقة الأسرة',o==='verified'?'d':'',o==='verified'?dt(f.verifiedAt):'بعد اعتماد كل الأفراد']];
+  setSheet('👨‍👩‍👧‍👦 أسرتي',`طلب رقم ${f.rid}`,`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:14px;flex:1">أسرة ${esc(f.head.nick||'')}</b>${o==='verified'?chip('verified'):o==='action'?chip('needdocs').replace('يحتاج استكمالاً','تحتاج إجراءً منك'):chip('pending')}</div>
+  ${o==='verified'?`<div class="fm-card"><h4>بطاقة الأسرة الرقمية</h4><small>الجمهورية العراقية — منظومة دوبسار (نسخة تجريبية)</small><div class="r"><ul><li><b>رقم الأسرة:</b> ${f.rid}</li><li><b>رب الأسرة:</b> ${esc(f.head.name)}</li><li><b>الأفراد:</b> ${f.members.length+1}</li><li><b>التوثيق:</b> ${dt(f.verifiedAt)}</li></ul><div class="q">${qr(f.rid+f.head.id)}</div></div></div>
+  <div class="fm-k"><div>أفراد الحصة التموينية<b>${P.length}</b></div><div>أطفال دون 18<b>${kids}</b></div><div>يحتاجون هوية وطنية<b>${need18}</b></div></div>`:`<div class="fm-tl">${tl.map((x,i)=>`<div class="${x[1]}"><i>${x[1]==='d'?'✓':x[1]==='p'?'⏳':i+1}</i><span>${x[0]}<small>${x[2]}</small></span></div>`).join('')}</div>`}
+  ${errBox()}<div style="font-size:12.5px;font-weight:900;margin:10px 0 2px">أفراد الأسرة (${ver} من ${P.length} موثّق)</div>
+  <div class="fm-m"><div class="t"><div class="av">${esc((f.head.name||'؟')[0])}</div><div class="n"><b>${esc(f.head.name)}</b><small>رب الأسرة · ${mask(f.head.id)}</small></div>${chip(f.head.st||'pending')}</div></div>
+  ${f.members.map((m,i)=>memRow(m,i,true)).join('')}
+  <button class="fm-b s" onclick="dbxFam.add()">＋ إضافة مولود / زوج / قريب</button>
+  ${o==='verified'?`<button class="fm-b" onclick="dbxFam.print()">🖨️ طباعة بطاقة الأسرة</button>`:''}
+  ${f.log.length?`<div style="font-size:12px;font-weight:900;margin:12px 0 4px">📜 سجل الطلب</div>${f.log.slice().reverse().slice(0,6).map(x=>`<div style="font-size:11px;color:#475569;padding:4px 0;border-bottom:1px dashed #e2e8f0">${x.txt}<small style="display:block;color:#94a3b8;font-size:10px">${dt(x.t)}</small></div>`).join('')}`:''}
+  <div class="fm-h" style="margin-top:10px">أي تعديل أو إضافة يمر بمراجعة الدائرة قبل اعتماده. أسرتك تبقى موثّقة أثناء المراجعة.</div>`);}
+const RSN={death:'وفاة',move:'انتقال أو زواج',divorce:'طلاق',err:'تصحيح خطأ في التسجيل'};
+function vRm(){const m=FAM.members[reasonFor.i],sp=reasonFor.kind==='split';
+  setSheet(sp?'🏠 طلب استقلال فرد':'🗑️ حذف فرد من الأسرة',m.name,`<div class="fm-w">${sp?'يُنشأ للفرد سجل أسرة مستقل بعد موافقة الدائرة ويُحذف من هذه الأسرة. يُشترط بلوغه 18 سنة.':'يتطلب حذف فرد موثّق موافقة الدائرة، ويُرفق ما يثبت السبب.'}</div>
+  ${sp?'':`<div class="fm-sec">${sel('سبب الحذف','fmRs',Object.keys(RSN).map(k=>[k,RSN[k]]),'move')}</div>`}
+  <button class="fm-b r" onclick="dbxFam.rmGo()">تأكيد ${sp?'طلب الاستقلال':'الحذف'}</button><button class="fm-b s" onclick="dbxFam.go('dash')">إلغاء</button>`);}
+/* ---------- actions ---------- */
+function mWarn(m){const w=[],f=FAM,hA=age(f.head.dob),a=age(m.dob);
+  if((m.rel==='ابن'||m.rel==='ابنة')&&hA-a<14)w.push('تنبيه: فارق العمر بين رب الأسرة والابن/الابنة أقل من 14 سنة، وسيُدقَّق.');
+  if((m.rel==='أب'||m.rel==='أم')&&a-hA<14)w.push('تنبيه: فارق العمر مع الأب/الأم غير منطقي، وسيُدقَّق.');
+  if((m.rel==='زوجة'||m.rel==='زوج')&&a<18)w.push('تنبيه: عمر الزوج/الزوجة أقل من 18 سنة، ويتطلب إذن المحكمة.');
+  if(REG.includes(m.id))w.push('تنبيه: الرقم مسجل ضمن أسرة أخرى.');return w;}
+function otherPeople(skip){return people(FAM).filter(p=>p.who!==skip);}
+window.dbxFam={open,go:v=>{if(v==='w1'||v==='w2'||v==='w3'||v==='w4'){if(FAM&&!FAM.rid){if(view==='w1')collect1();FAM.step=+v[1];save();}}view=v;errs=[];render();},
+ otpSend:()=>{collect1();if(!/^07\d{9}$/.test(FAM.head.phone||'')){errs=['أدخل رقم هاتف صحيح أولاً (07XXXXXXXXX)'];w1();return;}errs=[];otpCode=String(1000+Math.floor(Math.random()*9000));w1();},
+ otpOk:()=>{collect1();if($('fmOtp').value.trim()===otpCode){FAM.head.otp=true;errs=[];otpCode=null;save();w1();}else{errs=['رمز التحقق غير صحيح'];w1();}},
+ face:()=>{collect1();const b=$('fmFaceB');if(b){b.textContent='جارٍ المسح...';b.disabled=true;}setTimeout(()=>{FAM.head.face=true;save();w1();},1800);},
+ n1:()=>{collect1();errs=val1();if(errs.length){w1();document.querySelector('.sheet-card').scrollTop=0;return;}FAM.step=2;save();view='w2';render();},
+ add:()=>{edit=-1;errs=[];view='mem';render();},edit:i=>{edit=i;errs=[];view='mem';render();},
+ relCh:()=>{const r=$('fmM_rel').value;if(GEN[r])$('fmM_gen').value=GEN[r];},idtCh:()=>{},
+ saveM:()=>{const f=FAM,m={rel:gv('fmM_rel'),name:gv('fmM_name'),nick:gv('fmM_nick'),mother:gv('fmM_mother'),idType:gv('fmM_idt'),id:gv('fmM_id'),dob:gv('fmM_dob'),gender:gv('fmM_gen'),marital:gv('fmM_mar'),work:gv('fmM_work'),special:$('fmM_sp').checked};const e=[];
+   if(words(m.name)<4)e.push('الاسم الرباعي يجب أن يتكوّن من أربع كلمات على الأقل');if(!m.nick)e.push('اللقب مطلوب');if(words(m.mother)<2)e.push('اسم الأم مطلوب (ثنائي)');
+   if(m.idType==='national'&&!/^\d{12}$/.test(m.id))e.push('الرقم الوطني يجب أن يتكوّن من 12 رقماً');if(m.idType==='birth'&&!/^\d{6,12}$/.test(m.id))e.push('رقم شهادة الميلاد يجب أن يتكوّن من 6 إلى 12 رقماً');
+   if(!m.dob||isNaN(new Date(m.dob))||new Date(m.dob)>new Date())e.push('تاريخ الميلاد غير صالح');
+   if(m.id&&otherPeople(edit>=0?f.members[edit].mid:null).some(p=>p.id===m.id))e.push('هذا الرقم مسجل مسبقاً ضمن أفراد هذه الأسرة');
+   if(e.length){errs=e;Object.assign(m,{});edit>=0?(f.members[edit]=Object.assign(f.members[edit],{})):0;vMemKeep(m);return;}
+   m.warn=mWarn(m);
+   if(edit>=0){const o=f.members[edit];Object.assign(o,m);if(f.rid){o.st='pending';o.cr='edit';o.reason='';f.log.push({t:Date.now(),txt:'✏️ طلب تعديل بيانات '+m.name});}}
+   else{m.mid='m'+Date.now().toString(36);m.docs={};m.st=f.rid?'pending':'draft';if(f.rid){m.cr='add';f.log.push({t:Date.now(),txt:'➕ طلب إضافة '+m.name+' ('+m.rel+')'});}f.members.push(m);}
+   if(f.rid&&f.status==='verified')f.status='review';
+   save();errs=[];if(f.rid){view='w3x';}else{view='w2';}edit=-1;if(f.rid){docsFor(f.members[f.members.length-1===undefined?0:(edit<0?f.members.length-1:0)]);}else render();},
+ up:(who,key,inp)=>{const fl=inp.files&&inp.files[0];if(!fl)return;const t=who==='h'?FAM.head:FAM.members.find(m=>m.mid===who);t.docs=t.docs||{};t.docs[key]=fl.name;save();if(view==='w3')w3();else docsFor(t);},
+ allDocs:()=>{people(FAM).forEach(p=>{const t=p.who==='h'?FAM.head:FAM.members.find(m=>m.mid===p.who);t.docs=t.docs||{};req(p).forEach(r=>{if(!t.docs[r[0]])t.docs[r[0]]=r[1].slice(0,10)+'.jpg';});});save();w3();},
+ n2:()=>{errs=[];view='w3';FAM.step=3;save();render();},
+ n3:()=>{const m=missing(FAM);if(m.n){errs=['ينقص '+m.n+' مستمسك مطلوب. ارفعها جميعاً للمتابعة.'];w3();document.querySelector('.sheet-card').scrollTop=0;return;}errs=[];FAM.step=4;save();errs=[];view='w4';render();},
+ submit:()=>{if(!$('fmDecl').checked){errs=['يجب الموافقة على الإقرار القانوني قبل الإرسال'];w4();return;}
+   const f=FAM;f.rid='FAM-'+(6000+Q.filter(r=>r.mine||r.rid).length+Math.floor(Math.random()*90));f.submittedAt=Date.now();f.status='review';f.head.st='pending';
+   f.members.forEach(m=>{m.warn=mWarn(m);if(REG.includes(m.id)){m.st='conflict';m.reason='الرقم الوطني مسجل ضمن أسرة أخرى. أرفق ما يثبت صحة تسجيلك أو راجع الدائرة.';}else m.st='pending';});
+   f.log=[{t:Date.now(),txt:'📨 أُرسل طلب تسجيل الأسرة '+f.rid},{t:Date.now(),txt:'🤖 اكتمل التدقيق الآلي'}];f.seen=Date.now();save();view='dash';errs=[];render();emit();},
+ rmq:(i,kind)=>{reasonFor={i,kind:kind||'remove'};const m=FAM.members[i];if(!FAM.rid||m.st==='draft'||m.st==='pending'&&m.cr==='add'||m.st==='rejected'){FAM.members.splice(i,1);save();view=FAM.rid?'dash':'w2';render();emit();return;}if(kind==='split'&&age(m.dob)<18){errs=['الاستقلال يُشترط له بلوغ 18 سنة'];vDash();return;}view='rm';render();},
+ rmGo:()=>{const m=FAM.members[reasonFor.i];const r=reasonFor.kind==='split'?'طلب استقلال':(RSN[gv('fmRs')]||'');m.cr=reasonFor.kind==='split'?'split':'remove';m.prev=m.st;m.st='pending';m.reason='';m.crReason=r;FAM.status='review';FAM.log.push({t:Date.now(),txt:(m.cr==='split'?'🏠 طلب استقلال ':'🗑️ طلب حذف ')+m.name+(r&&m.cr==='remove'?' — '+r:'')});save();view='dash';render();emit();},
+ print:()=>{const f=FAM;let pa=$('dbxPrintArea');if(!pa){pa=document.createElement('div');pa.id='dbxPrintArea';document.body.appendChild(pa);}
+   pa.innerHTML=`<h1>بطاقة الأسرة — منظومة دوبسار</h1><div style="font-size:11px">نسخة تجريبية غير معتمدة</div><table class="pt"><tr><th>رقم الأسرة</th><td>${f.rid}</td><th>تاريخ التوثيق</th><td>${dt(f.verifiedAt)}</td></tr><tr><th>رب الأسرة</th><td colspan="3">${esc(f.head.name)}</td></tr><tr><th>السكن</th><td colspan="3">${esc(f.head.gov)} — ${esc(f.head.area)}</td></tr></table><table class="pt"><tr><th>#</th><th>الاسم</th><th>الصلة</th><th>تاريخ الميلاد</th></tr>${f.members.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.name)}</td><td>${m.rel}</td><td>${m.dob}</td></tr>`).join('')}</table><div style="margin-top:8px">${qr(f.rid+f.head.id)}</div>`;window.print();},
+ demo:()=>{const h=FAM.head;Object.assign(h,{name:'أحمد كريم حسن الجبوري',nick:'الجبوري',mother:'فاطمة علي',id:'199012340001',dob:'1990-04-12',phone:'07701234567',gov:'بغداد',dist:'الكرخ',area:'حي العامل',landmark:'قرب مدرسة الرافدين',gender:'ذكر',marital:'متزوج',otp:true,face:true});
+   FAM.members=[{mid:'d1',rel:'زوجة',name:'زينب محمد جاسم الساعدي',nick:'الساعدي',mother:'هدى كاظم',idType:'national',id:'199303150002',dob:'1993-03-15',gender:'أنثى',marital:'متزوج',docs:{},st:'draft'},{mid:'d2',rel:'ابن',name:'علي أحمد كريم الجبوري',nick:'الجبوري',mother:'زينب محمد',idType:'birth',id:'5521044',dob:'2016-08-09',gender:'ذكر',marital:'أعزب',docs:{},st:'draft'},{mid:'d3',rel:'ابنة',name:'مريم أحمد كريم الجبوري',nick:'الجبوري',mother:'زينب محمد',idType:'birth',id:'6630218',dob:'2019-02-21',gender:'أنثى',marital:'أعزب',docs:{},st:'draft'}];
+   FAM.members.forEach(m=>m.warn=mWarn(m));window.dbxFam.allDocs();FAM.step=4;save();errs=[];view='w4';render();},
+ reset:()=>{Q=Q.filter(r=>!r.mine);FAM=null;save();hideSheet();refreshBtn();}};
+function vMemKeep(m){/* re-render form keeping typed values */const f=FAM;const tmp=edit>=0?f.members[edit]:null;const keep=Object.assign({},m);setTimeout(()=>{},0);
+  const old=edit>=0?JSON.parse(JSON.stringify(f.members[edit])):null;if(edit>=0)f.members[edit]=Object.assign(f.members[edit],keep);else{f.members.push(Object.assign({mid:'tmp'},keep));}
+  const idx=edit>=0?edit:f.members.length-1;const sv=edit;edit=idx;vMem();edit=sv;if(old)f.members[sv]=old;else f.members.pop();}
+function docsFor(m){const f=FAM;if(!m){view='dash';render();return;}const R=req(Object.assign({who:m.mid},m));
+  setSheet('📎 مستمسكات '+m.name,'ارفع المستمسكات المطلوبة لهذا الفرد ليراجعها الموظف.',`${errBox()}<div class="fm-m"><div class="t"><div class="av">${esc((m.name||'؟')[0])}</div><div class="n"><b>${esc(m.name)}</b><small>${m.rel}</small></div></div><div style="margin-top:6px">${R.map(r=>{const fn=(m.docs||{})[r[0]];return `<div class="fm-doc ${fn?'ok':''}"><span>${fn?'✔ ':''}${r[1]}${fn?`<small style="display:block;color:#64748b;font-size:10px;font-weight:600">${esc(fn)}</small>`:''}</span><label>${fn?'استبدال':'📷 رفع'}<input type="file" accept="image/*,application/pdf" hidden onchange="dbxFam.up('${m.mid}','${r[0]}',this)"></label></div>`}).join('')}</div></div>
+  <button class="fm-b g" onclick="dbxFam.sendM('${m.mid}')">📨 إرسال للمراجعة</button><button class="fm-b s" onclick="dbxFam.go('dash')">لاحقاً</button>`);}
+window.dbxFam.sendM=mid=>{const m=FAM.members.find(x=>x.mid===mid);const R=req(Object.assign({who:m.mid},m));if(R.some(r=>!(m.docs||{})[r[0]])){errs=['ارفع كل المستمسكات المطلوبة قبل الإرسال'];docsFor(m);return;}errs=[];save();view='dash';render();emit();};
+/* ---------- button badge + toast ---------- */
+function refreshBtn(){const b=document.querySelector('.family-btn');if(!b)return;let d=$('dbxFamBadge');if(!d){d=document.createElement('span');d.id='dbxFamBadge';b.appendChild(d);}
+  const s=!FAM?'none':FAM.status==='verified'?'#10b981':FAM.status==='draft'?'#94a3b8':FAM.status==='action'?'#ef4444':'#f59e0b';d.style.background=s;d.style.display=FAM?'inline-block':'none';}
+let tt;function toast(){if(!FAM||!FAM.rid||document.body.classList.contains('dbx-staff')||!$('screen-citizen').classList.contains('active'))return;
+  const n=FAM.log.filter(x=>x.t>(FAM.seen||0)&&x.admin);if(!n.length)return;let el=$('dbxFamToast');if(!el){el=document.createElement('div');el.id='dbxFamToast';el.onclick=()=>{el.classList.remove('on');open()};document.body.appendChild(el);}
+  el.innerHTML=`<span style="font-size:22px">👨‍👩‍👧‍👦</span><div><b style="color:#f6e29c">تحديث على طلب أسرتك</b><br><span style="font-size:11px;color:#cbd5e1">${n[n.length-1].txt.replace(/<[^>]+>/g,'').slice(0,80)}</span></div>`;requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),7000);}
+window.openFamily=open;
+/* ---------- admin review tab ---------- */
+const RS=['بيانات غير مطابقة للسجل المدني','مستمسك غير واضح أو منتهٍ','تعذّر إثبات الصلة','تعارض: مسجل في أسرة أخرى'];
+function decide(rid,who,act,reason){const f=Q.find(r=>r.rid===rid);if(!f)return;const t=who==='h'?f.head:f.members.find(m=>m.mid===who);if(!t)return;const nm=who==='h'?f.head.name:t.name;
+  if(act==='ok'){if(t.cr==='remove'||t.cr==='split'){f.members=f.members.filter(m=>m.mid!==who);f.log.push({t:Date.now(),admin:1,txt:(t.cr==='split'?'🏠 اعتمدت الدائرة استقلال ':'🗑️ اعتمدت الدائرة حذف ')+nm});}else{t.st='verified';t.cr=null;t.reason='';f.log.push({t:Date.now(),admin:1,txt:'✔ اعتمدت الدائرة '+nm});}}
+  else{t.st=act==='docs'?'needdocs':'rejected';t.reason=reason;if(t.cr==='remove'||t.cr==='split'){t.st=t.prev||'verified';t.cr=null;}f.log.push({t:Date.now(),admin:1,txt:(act==='docs'?'📎 طلبت الدائرة استكمال مستمسكات ':'✖ رفضت الدائرة ')+nm+' — '+reason});}
+  const pp=[f.head].concat(f.members);f.status=pp.every(x=>x.st==='verified')?'verified':pp.some(x=>x.st==='pending')?'review':'action';if(f.status==='verified'&&!f.verifiedAt){f.verifiedAt=Date.now();f.log.push({t:Date.now(),admin:1,txt:'✅ تم توثيق الأسرة وإصدار بطاقة الأسرة الرقمية'});}
+  save();fmRender();pmCard();refreshBtn();}
+let OPN=null;function fmRender(){const p=$('dbxFMpanel');if(!p)return;if(p.querySelector('details'))OPN=[...p.querySelectorAll('details[open]')].map(d=>d.dataset.r);const rv=Q.filter(r=>r.status==='review'),vr=Q.filter(r=>r.status==='verified'),ac=Q.filter(r=>r.status==='action'),cf=Q.reduce((a,r)=>a+r.members.filter(m=>m.st==='conflict'||REG.includes(m.id)).length,0);
+  const list=Q.filter(r=>r.rid).sort((a,b)=>(b.status==='review')-(a.status==='review')||b.submittedAt-a.submittedAt);
+  p.innerHTML=`<div class="xc"><h4>👨‍👩‍👧‍👦 طلبات تسجيل الأسر</h4><div class="xk4"><div><span>قيد المراجعة</span><b style="color:#b45309">${rv.length}</b></div><div><span>موثّقة</span><b style="color:#047857">${vr.length}</b></div><div><span>تحتاج إجراءً من المواطن</span><b>${ac.length}</b></div><div><span>حالات تعارض سجل</span><b style="color:#b91c1c">${cf}</b></div></div></div>
+  ${list.map(r=>{const P=[Object.assign({who:'h',rel:'رب الأسرة'},r.head)].concat(r.members.map(m=>Object.assign({who:m.mid},m)));const pend=P.filter(x=>x.st==='pending'||x.st==='conflict').length;
+   return `<details class="fm-rq" data-r="${r.rid}" ${(OPN?OPN.includes(r.rid):(r.status==='review'&&r.mine))?'open':''}><summary><b>${r.rid} · أسرة ${esc(r.head.nick||r.head.name.split(' ').slice(-1)[0])}${r.mine?' <span class="fm-ch" style="background:#eff6ff;color:#1d4ed8">المواطن التجريبي</span>':''}</b><span class="fm-ch" style="${r.status==='verified'?'background:#ecfdf5;color:#047857':r.status==='review'?'background:#fffbeb;color:#b45309':'background:#fff7ed;color:#c2410c'}">${r.status==='verified'?'موثّقة':r.status==='review'?pend+' بانتظار القرار':'بانتظار المواطن'}</span></summary><div class="bd">
+   ${P.map(x=>{const a=x.dob?age(x.dob):'';const flags=[];if(x.st==='conflict'||REG.includes(x.id))flags.push('🔴 الرقم مسجل في أسرة أخرى');(x.warn||[]).forEach(w=>flags.push('🟠 '+w.replace('تنبيه: ','')));const dc=x.docs?Object.keys(x.docs).length:'—';
+    const act=(x.st==='pending'||x.st==='conflict')&&r.status!=='verified'||(x.st==='pending');
+    return `<div class="fm-ar"><b>${esc(x.name)}</b> · ${x.rel}${a!==''?' · '+a+' سنة':''} ${chip(x.st||'pending')}<br><span style="color:#64748b">هوية: ${mask(x.id)} · مستمسكات: ${dc}${x.cr?' · طلب '+({add:'إضافة',remove:'حذف',split:'استقلال',edit:'تعديل'}[x.cr])+(x.crReason?' ('+esc(x.crReason)+')':''):''}</span>${flags.length?`<br>${flags.join('<br>')}`:''}
+    ${act?`<div class="fm-ac"><button onclick="dbxFamA('${r.rid}','${x.who}','ok')">✔ اعتماد</button><select class="fm-i" style="width:auto;padding:4px 6px;font-size:10.5px" id="rs_${r.rid}_${x.who}">${RS.map(s=>`<option>${s}</option>`).join('')}</select><button class="d" onclick="dbxFamA('${r.rid}','${x.who}','no')">✖ رفض</button><button onclick="dbxFamA('${r.rid}','${x.who}','docs')">📎 استكمال</button></div>`:''}</div>`}).join('')}
+   </div></details>`}).join('')||'<div class="xc" style="font-size:12px;color:#64748b">لا توجد طلبات.</div>'}`;}
+window.dbxFamA=(rid,who,act)=>{const s=$('rs_'+rid+'_'+who);decide(rid,who,act,s?s.value:'');};
+function tabInit(){const a=$('screen-admin');const h=a&&a.querySelector('.xh');if(!h||!h.nextElementSibling)return;const tb=h.nextElementSibling;if(tb.querySelector('[data-g=fm]'))return;
+  tb.style.gridTemplateColumns='repeat(4,1fr)';const bt=document.createElement('button');bt.type='button';bt.dataset.g='fm';bt.textContent='الأسر';tb.appendChild(bt);
+  const p=document.createElement('div');p.id='dbxFMpanel';p.className='xoff';a.appendChild(p);
+  tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.g==='fm';p.classList.toggle('xoff',!on);if(on){tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fmRender();}});}
+/* ---------- PM aggregate ---------- */
+function pmCard(){const ov=$('dbxPMov');if(!ov)return;let el=$('dbxFamPm');if(el)el.remove();const rs=Q.filter(r=>r.rid),vr=rs.filter(r=>r.status==='verified'),
+  late=rs.filter(r=>r.status==='review'&&Date.now()-r.submittedAt>3*DAY).length,pp=rs.reduce((a,r)=>a+1+r.members.length,0),cf=rs.reduce((a,r)=>a+r.members.filter(m=>m.st==='conflict'||(REG.includes(m.id))).length,0),
+  rt=vr.filter(r=>r.verifiedAt).map(r=>(r.verifiedAt-r.submittedAt)/DAY),av=rt.length?rt.reduce((a,b)=>a+b,0)/rt.length:null;
+  el=document.createElement('div');el.id='dbxFamPm';el.className='pmc';
+  el.innerHTML=`<h4>👨‍👩‍👧‍👦 تسجيل الأسر والسجل الوطني</h4><div class="fm-k"><div>أسر مسجّلة<b>${rs.length}</b></div><div>نسبة التوثيق<b>${rs.length?Math.round(vr.length/rs.length*100):0}%</b></div><div>متوسط المراجعة<b>${av==null?'—':av.toFixed(1)+' يوم'}</b></div></div>
+  <div style="font-size:11.4px;line-height:1.9;color:#334155">👥 أفراد مسجّلون: <b>${pp}</b><br>🔴 حالات تسجيل مزدوج رُصدت ومُنعت: <b>${cf}</b> (تحمي التموين والإعانات من الازدواج)<br>${late?`⏱️ طلبات تجاوزت 3 أيام دون مراجعة: <b style="color:#b91c1c">${late}</b>`:'✅ لا طلبات متأخرة عن 3 أيام'}</div><div style="font-size:9.8px;color:#94a3b8;margin-top:4px">أرقام مجمّعة وتجريبية، بلا بيانات شخصية.</div>`;ov.appendChild(el);}
+function emit(){try{fmRender();pmCard();refreshBtn()}catch(e){}}
+const o1=window.dbxPM;if(o1)window.dbxPM=function(g){const r=o1.apply(this,arguments);if(g==='ov')pmCard();return r;};
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='pm')setTimeout(pmCard,20);if(role==='admin')setTimeout(()=>{tabInit();fmRender()},60);if(role==='citizen'){refreshBtn();setTimeout(toast,700);}return r;};
+setTimeout(()=>{tabInit();refreshBtn();toast();},150);
+}catch(e){console.error('addon20',e)}})();
 </script>
 
 </body>
