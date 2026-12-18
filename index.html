@@ -4875,5 +4875,136 @@ setTimeout(()=>{tabInit();refreshBtn();toast();},150);
 </script>
 
 <style>/*HIDE-HOME-CARDS*/#dbxDueHome,#dbxSOShome,#dbxBLhome{display:none!important}</style>
+<!--DUBSAR-ADDON21-REAL-ESTATE-->
+<style>
+.re-hero{background:linear-gradient(145deg,#071120,#0f2442 60%,#1d4e89);color:#fff;border-radius:18px;padding:13px;margin-bottom:10px;position:relative;overflow:hidden}
+.re-hero h4{margin:0;color:#f6e29c;font-size:14.5px}.re-hero small{display:block;color:#cbd5e1;font-size:10.8px;margin-top:3px;line-height:1.6}
+.re-p{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:11px;margin:8px 0;cursor:pointer}
+.re-p .t{display:flex;gap:10px;align-items:center}.re-p .ic{flex:0 0 40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#0f2442,#1d4e89);display:flex;align-items:center;justify-content:center;font-size:20px}
+.re-p b{display:block;font-size:12.5px;color:#071120}.re-p small{display:block;color:#64748b;font-size:10.5px;line-height:1.6}
+.re-ch{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+.re-ok{background:#ecfdf5;color:#047857}.re-fz{background:#eff6ff;color:#1d4ed8}.re-al{background:#fef2f2;color:#b91c1c}.re-gy{background:#f1f5f9;color:#475569}.re-am{background:#fffbeb;color:#b45309}
+.re-b{width:100%;border:0;border-radius:14px;padding:12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0f2442,#173a6b);margin-top:6px}
+.re-b.s{background:#f1f5f9;color:#0f2442;font-weight:800;font-size:12px;padding:10px}.re-b.g{background:linear-gradient(135deg,#059669,#047857)}.re-b.r{background:#fef2f2;color:#b91c1c;font-size:12px;padding:9px}.re-b.b{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.re-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.re-g2 .re-b{margin-top:0}
+.re-sec{background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:10px;margin:9px 0}.re-sec h5{margin:0 0 6px;font-size:12.3px;color:#071120}
+.re-i{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:11px;padding:9px 10px;font:inherit;font-size:12.5px;background:#fff;margin-bottom:6px}
+.re-l{display:block;font-size:10.8px;font-weight:800;color:#334155;margin-bottom:3px}
+.re-a{display:flex;gap:8px;align-items:center;border-top:1px dashed #e2e8f0;padding:8px 0;font-size:11.5px;line-height:1.6}.re-a:first-of-type{border:0}.re-a div{flex:1}
+.re-a button{border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:9px;padding:5px 9px;font:inherit;font-size:10.8px;font-weight:800;cursor:pointer}
+.re-alert{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:14px;padding:10px;margin:8px 0;font-size:11.8px;line-height:1.7;color:#7f1d1d}
+.re-alert .bt{display:flex;gap:7px;margin-top:7px}.re-alert .bt button{flex:1;border:0;border-radius:10px;padding:8px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.re-w{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:8px 11px;font-size:11.2px;line-height:1.7;margin:8px 0}
+.re-e{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:8px 11px;font-size:11.5px;margin:8px 0;line-height:1.7}
+.re-lg{font-size:11px;color:#475569;padding:5px 0;border-bottom:1px dashed #e2e8f0}.re-lg small{display:block;color:#94a3b8;font-size:10px}
+.re-res{border-radius:16px;padding:13px;margin:10px 0;line-height:1.8;font-size:12px}.re-res b{display:block;font-size:14px;margin-bottom:3px}
+.re-g{background:#ecfdf5;border:1.5px solid #6ee7b7;color:#065f46}.re-y{background:#fffbeb;border:1.5px solid #fcd34d;color:#92400e}.re-rd{background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b}
+#dbxREToast{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);z-index:400;max-width:400px;width:calc(100% - 24px);background:#450a0a;color:#fff;border:1px solid #f87171;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.6;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .45s;cursor:pointer;display:flex;gap:9px;align-items:center}#dbxREToast.on{transform:translate(-50%,0)}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),DAY=864e5;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short',year:'numeric'});
+const tm=t=>new Date(t).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+const n=Date.now();
+let DB=L('dbx_re',null);
+if(!DB){DB={props:[
+ {id:'P1',ic:'🏠',title:'دار سكنية',loc:'بغداد — الكرخ — حي العامل',no:'14/778 م1',area:'250 م²',frozen:false,
+  agents:[{id:'A1',name:'خالد حسين الجبوري',type:'وكالة بيع',no:'2024/5521',at:n-120*DAY,st:'active'}],
+  log:[{t:n-120*DAY,txt:'سُجّلت وكالة بيع باسم خالد حسين الجبوري (2024/5521)',ok:1},{t:n-400*DAY,txt:'تدقيق سنوي لسجل العقار',ok:1}],alerts:[]},
+ {id:'P2',ic:'🌾',title:'أرض زراعية',loc:'ديالى — بعقوبة — الخالص',no:'33/9 مقاطعة 12',area:'5 دونم',frozen:false,agents:[],log:[{t:n-300*DAY,txt:'تحديث بيانات المالك',ok:1}],alerts:[]},
+ {id:'P3',ic:'🏪',title:'محل تجاري',loc:'البصرة — العشار — شارع الوطني',no:'7/2210 م3',area:'60 م²',frozen:false,
+  agents:[{id:'A2',name:'سالم ناصر العبيدي',type:'وكالة إيجار',no:'2023/1180',at:n-500*DAY,st:'revoked'}],log:[{t:n-60*DAY,txt:'أُلغيت وكالة الإيجار 2023/1180 بطلب المالك',ok:1}],alerts:[]}],
+ fraud:[{t:n-3*DAY,txt:'محاولة وكالة ثانية على عقار مشمول بوكالة سارية',blocked:1},{t:n-9*DAY,txt:'طلب بيع من غير المالك على عقار مجمّد',blocked:1},{t:n-14*DAY,txt:'استخدام وكالة ملغاة',blocked:1}],cnt:{frz:41,rev:27}};S('dbx_re',DB);}
+const save=()=>S('dbx_re',DB);
+const pr=id=>DB.props.find(p=>p.id===id);
+const act=p=>p.agents.filter(a=>a.st==='active');
+const REGD=[ /* سجل تجريبي للتحقق قبل الشراء */
+ {k:'22/410 م5',t:'دار سكنية — بغداد / الكاظمية',st:'g',m:'العقار سليم ولا توجد عليه قيود أو طلبات بيع متعددة.'},
+ {k:'8/1500 م2',t:'شقة — أربيل',st:'y',m:'العقار مرهون لدى مصرف. يجب تسديد الرهن أو موافقة المصرف قبل البيع.'},
+ {k:'5/66 م4',t:'أرض سكنية — كربلاء',st:'r',m:'تحذير: على العقار أكثر من طلب بيع ووكالتان ساريتان في وقت واحد. لا تُكمل الشراء. أُحيل الملف للجهات الرقابية.'},
+ {k:'19/330 م1',t:'دار — النجف',st:'y',m:'مجمّد بطلب المالك. لا يمكن إكمال أي معاملة إلا بعد موافقته الشخصية.'}];
+const AG=[{k:'2024/5521',st:'g',m:'الوكالة سارية. النوع: بيع. الموكِّل وكيله مطابقان لسجل الكاتب العدل.'},{k:'2023/1180',st:'r',m:'الوكالة ملغاة بطلب الموكِّل. لا تتعامل بها.'},{k:'2022/9042',st:'r',m:'تحذير: توجد وكالة أحدث على العقار نفسه. هذه الوكالة محتملة التزوير أو متجاوزة.'}];
+let view='home',cur=null,msg='',vres=null,scanning=false;
+const setSheet=(t,d,h)=>{$('sheetTitle').innerText=t;$('sheetDesc').innerText=d;$('sheetBody').innerHTML=h;const c=document.querySelector('.sheet-card');if(c)c.scrollTop=0;};
+const unseen=()=>DB.props.reduce((a,p)=>a+p.alerts.length,0);
+function open(w,id){view=w||'home';cur=id||null;msg='';vres=null;render();$('sheetBackdrop').style.display='flex';}
+function render(){({home:vHome,prop:vProp,ver:vVer,add:vAdd}[view]||vHome)();badge();}
+const chip=p=>p.frozen?'<span class="re-ch re-fz">🧊 مجمّد</span>':p.alerts.length?'<span class="re-ch re-al">⚠ '+p.alerts.length+' تنبيه</span>':'<span class="re-ch re-ok">آمن</span>';
+function vHome(){const ua=unseen();
+ setSheet('🏡 عقاري','احمِ عقاراتك من البيع المزدوج وتعدد الوكالات والمعاملات المزوّرة.',`
+ <div class="re-hero"><h4>عقاراتك تحت حمايتك</h4><small>أي معاملة أو وكالة أو طلب بيع على عقارك يصلك إشعار به فوراً، ويمكنك تجميد العقار أو إلغاء الوكالة من هنا.</small></div>
+ ${ua?`<div class="re-alert"><b>⚠️ لديك ${ua} تنبيه يحتاج قرارك</b><br>افتح العقار المعني لتأكيد أو رفض المعاملة.</div>`:''}
+ <div style="font-size:12.5px;font-weight:900;margin:4px 0">عقاراتي (${DB.props.length})</div>
+ ${DB.props.map(p=>`<div class="re-p" onclick="dbxRE.open('prop','${p.id}')"><div class="t"><div class="ic">${p.ic}</div><div style="flex:1;min-width:0"><b>${esc(p.title)}</b><small>${esc(p.loc)}<br>رقم العقار: ${esc(p.no)} · ${esc(p.area)}</small><small>وكالات سارية: ${act(p).length}</small></div>${chip(p)}</div></div>`).join('')}
+ <div class="re-g2" style="margin-top:10px"><button class="re-b" onclick="dbxRE.open('ver')">🔎 تحقق قبل الشراء</button><button class="re-b b" onclick="dbxRE.svc()">📄 معاملة عقار<br><span style="font-size:10px;font-weight:600">بيع · رهن · إيجار</span></button></div>
+ <div class="re-w" style="margin-top:10px">نسخة تجريبية: الربط الحقيقي يحتاج اتفاقاً مع دائرة التسجيل العقاري وكاتب العدل.</div>`);}
+function vProp(){const p=pr(cur);if(!p)return vHome();const ag=p.agents;
+ setSheet(p.ic+' '+p.title,p.loc+' · '+p.no,`${msg?`<div class="re-e" style="${msg[0]==='+'?'background:#ecfdf5;border-color:#a7f3d0;color:#047857':''}">${esc(msg.replace(/^[+-]/,''))}</div>`:''}
+ <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">${chip(p)}<small style="color:#64748b;font-size:10.5px">المساحة: ${esc(p.area)}</small></div>
+ ${p.alerts.map(a=>`<div class="re-alert"><b>⚠️ ${esc(a.title)}</b><br>${esc(a.txt)}<br><small style="color:#991b1b">${dt(a.t)} · ${tm(a.t)}</small><div class="bt"><button style="background:#dc2626;color:#fff" onclick="dbxRE.no('${p.id}','${a.id}')">🚫 ليست أنا — امنع وجمّد</button><button style="background:#fff;color:#0f2442;border:1px solid #cbd5e1" onclick="dbxRE.yes('${p.id}','${a.id}')">✔ هذه أنا</button></div></div>`).join('')}
+ <div class="re-sec"><h5>🧊 تجميد العقار</h5><div style="font-size:11.3px;line-height:1.7;color:#475569;margin-bottom:6px">${p.frozen?'العقار مجمّد: لا يُقبل أي بيع أو وكالة أو رهن عليه. لفتحه تحتاج مسح الوجه الحي.':'عند التجميد يتوقف أي بيع أو وكالة أو رهن على العقار حتى تفتحه أنت بنفسك.'}</div>
+ <button class="re-b ${p.frozen?'g':'b'}" onclick="dbxRE.frz('${p.id}')">${scanning?'جارٍ مسح الوجه...':p.frozen?'🔓 فتح التجميد (مسح الوجه)':'🧊 تجميد العقار الآن'}</button></div>
+ <div class="re-sec"><h5>📜 الوكالات على هذا العقار</h5>${ag.length?ag.map(a=>`<div class="re-a"><div><b>${esc(a.name)}</b><br><small style="color:#64748b">${a.type} · رقم ${a.no} · ${dt(a.at)}</small></div><span class="re-ch ${a.st==='active'?'re-ok':'re-gy'}">${a.st==='active'?'سارية':'ملغاة'}</span>${a.st==='active'?`<button onclick="dbxRE.rev('${p.id}','${a.id}')">إلغاء</button>`:''}</div>`).join(''):'<div style="font-size:11.5px;color:#64748b">لا توجد وكالات مسجلة.</div>'}
+ <button class="re-b s" onclick="dbxRE.open('add','${p.id}')">＋ تسجيل وكالة جديدة</button></div>
+ <div class="re-sec"><h5>🧾 سجل المعاملات والتنبيهات</h5>${p.log.slice().sort((a,b)=>b.t-a.t).slice(0,8).map(l=>`<div class="re-lg">${l.ok?'✅':'🚫'} ${esc(l.txt)}<small>${dt(l.t)} · ${tm(l.t)}</small></div>`).join('')}</div>
+ <button class="re-b r" onclick="dbxRE.sim('${p.id}')">🧪 محاكاة محاولة احتيال على هذا العقار (للعرض)</button>
+ <button class="re-b s" onclick="dbxRE.open('home')">→ عقاراتي</button>`);}
+function vAdd(){const p=pr(cur),a=act(p)[0];
+ setSheet('＋ تسجيل وكالة',p.title+' · '+p.no,`${msg?`<div class="re-e">${esc(msg)}</div>`:''}
+ ${a?`<div class="re-w">⛔ توجد وكالة سارية على هذا العقار باسم <b>${esc(a.name)}</b>. النظام لا يسمح بوكالة ثانية قبل إلغاء الأولى لمنع تعدد الوكالات.</div><button class="re-b r" onclick="dbxRE.rev('${p.id}','${a.id}',1)">إلغاء الوكالة الحالية ثم المتابعة</button>`:`
+ <div class="re-sec"><label class="re-l">اسم الوكيل الثلاثي</label><input class="re-i" id="reAn" placeholder="الاسم الثلاثي">
+ <label class="re-l">نوع الوكالة</label><select class="re-i" id="reAt"><option>وكالة بيع</option><option>وكالة إيجار</option><option>وكالة إدارة</option><option>وكالة رهن</option></select>
+ <div class="re-w" style="margin:4px 0">بعد التسجيل تُطبع الاستمارة ويُوقَّع عليها عند كاتب العدل. يصلك إشعار عند أي استعمال للوكالة.</div></div>
+ <button class="re-b g" onclick="dbxRE.addA('${p.id}')">تسجيل الوكالة</button>`}
+ <button class="re-b s" onclick="dbxRE.open('prop','${p.id}')">→ رجوع</button>`);}
+function vVer(){setSheet('🔎 تحقق قبل الشراء','اكتب رقم العقار أو رقم الوكالة أو امسح الرمز للتأكد قبل دفع أي مبلغ.',`
+ <div class="re-sec"><label class="re-l">رقم العقار أو رقم الوكالة</label><input class="re-i" id="reQ" dir="ltr" placeholder="مثال: 22/410 م5 أو 2024/5521"><button class="re-b" onclick="dbxRE.chk()">تحقق الآن</button>
+ <div style="font-size:10.5px;color:#64748b;margin-top:6px;line-height:1.8">جرّب: <a href="#" onclick="event.preventDefault();dbxRE.try('22/410 م5')">22/410 م5</a> · <a href="#" onclick="event.preventDefault();dbxRE.try('5/66 م4')">5/66 م4</a> · <a href="#" onclick="event.preventDefault();dbxRE.try('8/1500 م2')">8/1500 م2</a> · <a href="#" onclick="event.preventDefault();dbxRE.try('2023/1180')">2023/1180</a></div></div>
+ ${vres?`<div class="re-res ${{g:'re-g',y:'re-y',r:'re-rd'}[vres.st]}"><b>${{g:'✅ سليم',y:'⚠️ يحتاج انتباهاً',r:'🚫 خطر — لا تكمل'}[vres.st]}</b>${vres.t?esc(vres.t)+'<br>':''}${esc(vres.m)}</div>`:''}
+ <div class="re-w">نصيحة: لا تدفع أي مبلغ قبل التحقق من العقار والوكالة، ولا تتعامل مع وكالة دون رقمها المسجل.</div>
+ <button class="re-b s" onclick="dbxRE.open('home')">→ عقاري</button>`);}
+function log(p,txt,ok){p.log.push({t:Date.now(),txt,ok:ok?1:0});}
+function fraud(txt){DB.fraud.push({t:Date.now(),txt,blocked:1});}
+let tt;function toast(txt){let el=$('dbxREToast');if(!el){el=document.createElement('div');el.id='dbxREToast';el.onclick=()=>{el.classList.remove('on');open('home')};document.body.appendChild(el);}
+ el.innerHTML=`<span style="font-size:22px">🏡</span><div><b style="color:#fca5a5">تنبيه أمان على عقارك</b><br><span style="font-size:11px;color:#fecaca">${esc(txt).slice(0,90)}</span></div>`;requestAnimationFrame(()=>el.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),7000);}
+window.dbxRE={open,
+ svc:()=>{if(window.dbx&&dbx.act){dbx.act(7,1);}else hideSheet();},
+ frz:id=>{const p=pr(id);if(scanning)return;if(!p.frozen){p.frozen=true;DB.cnt.frz++;log(p,'جمّد المالك العقار',1);save();msg='+تم تجميد العقار. لا يُقبل عليه أي معاملة.';render();}
+  else{scanning=true;render();setTimeout(()=>{scanning=false;p.frozen=false;log(p,'فتح المالك التجميد بعد التحقق بالوجه',1);save();msg='+تم التحقق من وجهك وفتح التجميد.';render();},1700);}},
+ rev:(id,aid,back)=>{const p=pr(id),a=p.agents.find(x=>x.id===aid);a.st='revoked';DB.cnt.rev++;log(p,'ألغى المالك الوكالة '+a.no+' ('+a.name+')',1);save();msg='+أُلغيت الوكالة '+a.no+' وأُشعر الكاتب العدل والتسجيل العقاري.';if(back){view='add';cur=id;msg='';}else view='prop';cur=id;render();},
+ addA:id=>{const p=pr(id),nm=($('reAn').value||'').trim(),ty=$('reAt').value;if(nm.split(/\s+/).length<3){msg='اكتب اسم الوكيل ثلاثياً على الأقل';vAdd();return;}
+  if(act(p).length){msg='توجد وكالة سارية. ألغِها أولاً.';vAdd();return;}
+  const no=new Date().getFullYear()+'/'+(6000+Math.floor(Math.random()*3000));p.agents.push({id:'A'+Date.now(),name:nm,type:ty,no,at:Date.now(),st:'active'});log(p,'سُجّلت '+ty+' باسم '+nm+' ('+no+')',1);save();view='prop';cur=id;msg='+سُجّلت الوكالة '+no+'. وقّع عليها عند كاتب العدل خلال 7 أيام.';render();},
+ sim:id=>{const p=pr(id),k=Math.floor(Math.random()*3);
+  const S=[['طلب بيع مشبوه','قدّم شخص غير معروف طلب بيع لهذا العقار بوكالة غير مسجلة لديك.'],['وكالة ثانية على عقارك','حاول شخص تسجيل وكالة جديدة على عقارك دون علمك.'],['استعمال وكالة ملغاة','استُخدمت وكالة ألغيتها سابقاً في معاملة على عقارك.']][k];
+  if(p.frozen){log(p,'رُفضت محاولة ('+S[0]+') لأن العقار مجمّد',0);fraud(S[0]+' على عقار مجمّد');save();msg='+العقار مجمّد، فرُفضت المحاولة تلقائياً وسُجّلت.';render();return;}
+  p.alerts.push({id:'L'+Date.now(),title:S[0],txt:S[1],t:Date.now()});save();render();toast(S[0]+' — '+p.title);},
+ no:(id,aid)=>{const p=pr(id),a=p.alerts.find(x=>x.id===aid);p.alerts=p.alerts.filter(x=>x.id!==aid);p.frozen=true;DB.cnt.frz++;log(p,'مُنعت محاولة ('+a.title+') وجُمّد العقار تلقائياً',0);fraud(a.title+' — رفضها المالك');save();msg='+مُنعت المحاولة وجُمّد العقار وأُحيل البلاغ للجهات الرقابية.';render();},
+ yes:(id,aid)=>{const p=pr(id),a=p.alerts.find(x=>x.id===aid);p.alerts=p.alerts.filter(x=>x.id!==aid);log(p,'أكّد المالك: '+a.title,1);save();msg='+سُجّل تأكيدك.';render();},
+ chk:()=>{const q=($('reQ').value||'').trim();if(!q){vres={st:'y',m:'اكتب رقم العقار أو الوكالة أولاً'};vVer();return;}dbxRE.try(q);},
+ try:q=>{q=String(q).trim();let r=REGD.find(x=>x.k===q)||AG.find(x=>x.k===q);
+  if(!r){const mine=DB.props.find(p=>p.no===q);if(mine)r=mine.frozen?{st:'y',t:mine.title,m:'مجمّد بطلب المالك. لا يمكن إكمال أي معاملة إلا بموافقته الشخصية.'}:{st:act(mine).length>1?'r':'g',t:mine.title,m:'العقار سليم. وكالات سارية: '+act(mine).length+'.'};}
+  vres=r||{st:'y',m:'الرقم غير موجود في السجل التجريبي. في النظام الحقيقي يُعدّ هذا إنذاراً: لا تكمل الشراء قبل مراجعة دائرة التسجيل العقاري.'};
+  if(vres.st==='r')fraud('استعلام عن '+q+' أظهر خطراً');save();view='ver';render();setTimeout(()=>{const e=$('reQ');if(e)e.value=q},0);}};
+function badge(){const t=document.querySelector('.dbx-tile[data-re]');if(!t)return;let b=t.querySelector('.dbx-bd');const u=unseen();if(u){if(!b){b=document.createElement('em');b.className='dbx-bd';t.appendChild(b);}b.textContent=u;}else if(b)b.remove();}
+/* PM card */
+function pmCard(){const ov=$('dbxPMov');if(!ov)return;const o=$('dbxREpm');if(o)o.remove();const el=document.createElement('div');el.id='dbxREpm';el.className='pmc';
+ const w=DB.fraud.filter(f=>Date.now()-f.t<30*DAY).length;
+ el.innerHTML=`<h4>🏡 حماية العقارات من الاحتيال</h4><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0"><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 4px;text-align:center;font-size:10px;color:#64748b">محاولات احتيال مُنعت (30 يوماً)<b style="display:block;font-size:15px;color:#b91c1c;margin-top:2px">${w}</b></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 4px;text-align:center;font-size:10px;color:#64748b">عقارات جُمّدت<b style="display:block;font-size:15px;color:#1d4ed8;margin-top:2px">${DB.cnt.frz}</b></div><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 4px;text-align:center;font-size:10px;color:#64748b">وكالات أُلغيت<b style="display:block;font-size:15px;color:#0f2442;margin-top:2px">${DB.cnt.rev}</b></div></div>
+ ${DB.fraud.slice(-3).reverse().map(f=>`<div style="font-size:11px;color:#475569;padding:4px 0;border-top:1px dashed #e2e8f0">🚫 ${esc(f.txt)}<small style="display:block;color:#94a3b8;font-size:10px">${dt(f.t)}</small></div>`).join('')}<div style="font-size:9.8px;color:#94a3b8;margin-top:4px">أرقام تجريبية مجمّعة بلا بيانات شخصية.</div>`;ov.appendChild(el);}
+const o1=window.dbxPM;if(o1)window.dbxPM=function(g){const r=o1.apply(this,arguments);if(g==='ov')pmCard();return r;};
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='pm')setTimeout(pmCard,30);if(role==='citizen')badge();return r;};
+/* move property service out of توثيقي */
+const od=window.dbx&&dbx.open;if(od)dbx.open=function(i){const r=od.apply(this,arguments);if(i===7)document.querySelectorAll('#sheetBody button[onclick^="dbx.act(7,1)"]').forEach(b=>b.remove());return r;};
+setTimeout(()=>{const gs=document.querySelectorAll('#servicesCard div[style*="grid-template-columns"]'),g=gs[gs.length-1];if(!g)return;
+ const b=document.createElement('button');b.type='button';b.className='dbx-tile';b.dataset.re='1';b.setAttribute('onclick','dbxRE.open()');
+ b.innerHTML='<i style="--a:#60a5fa;--b:#1d4ed8;--e:#1e3a8a"><svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23 24 8l18 15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 22v18h26V22L24 12z" fill="#fff"/><rect x="20" y="28" width="8" height="12" rx="1.5" fill="#1d4ed8"/><circle cx="35" cy="14" r="6" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/><path d="M32.6 14.2l1.7 1.8 3.2-3.4" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>عقاري</b><small>عقاراتي ووكالاتي</small>';
+ const t=[...g.querySelectorAll('.dbx-tile')].find(x=>/مستحقاتي/.test(x.textContent));if(t)g.insertBefore(b,t);else g.appendChild(b);badge();},120);
+}catch(e){console.error('addon21',e)}})();
+</script>
+
 </body>
 </html>
