@@ -987,7 +987,7 @@
         </div>
       </div>
       <p>
-        جميع أنواع المحاكم مدمجة في بوابة واحدة: محكمة الجنح، محكمة التحقيق، محكمة الجنايات، محكمة البداءة، المحكمة المدنية، ومحكمة الأحوال الشخصية، إضافة إلى التبليغ القضائي الرقمي (قراءة / 72 ساعة) والكتاب العدول والعقارات والمركبات (5,000 د.ع).
+        جميع أنواع المحاكم مدمجة في بوابة واحدة: محكمة الجنح، محكمة التحقيق، محكمة الجنايات، محكمة البداءة، المحكمة المدنية، ومحكمة الأحوال الشخصية، إضافة إلى التبليغ القضائي الرقمي (قراءة / 72 ساعة) والكتاب العدول والمركبات (5,000 د.ع). أما بيع العقار فيتم من أيقونة «عقاري» برسوم 25,000 د.ع على البائع و25,000 د.ع على المشتري.
       </p>
       <div class="dept-chip-list">
         <span class="dept-chip">⚖️ محكمة الجنح</span>
@@ -1005,7 +1005,7 @@
         <option value="المحكمة المدنية — المنازعات والتبليغ القضائي الرقمي (قراءة / 72 ساعة)">المحكمة المدنية — المنازعات وتبليغ رقمي</option>
         <option value="محكمة الأحوال الشخصية — الزواج، الطلاق، الحضانة، والوصاية">محكمة الأحوال الشخصية — الأسرة والحضانة والوصاية</option>
         <option value="دوائر الكتاب العدول — الوكالات وتصديق العقود">دوائر الكتاب العدول — الوكالات وتصديق العقود</option>
-        <option value="التسجيل العقاري والبلدية — عقار (5,000 د.ع + تأييد مختار)">التسجيل العقاري والبلدية — عقار (5,000 د.ع)</option>
+        <option value="التسجيل العقاري والبلدية — عقار (تأييد مختار؛ رسوم البيع في أيقونة عقاري)">التسجيل العقاري والبلدية — عقار</option>
         <option value="بيع المركبات ومعارض السيارات — (5,000 د.ع + فيديو حي)">بيع المركبات ومعارض السيارات (5,000 د.ع)</option>
       </select>
       <div class="action-row">
@@ -2971,7 +2971,7 @@
      A('إجازة السوق أو سنوية المركبة',['التحقق من عدم وجود غرامات','حجز الموعد'],600,{gov:'الرسوم المرورية',docs:['تسديد كل الغرامات','نتيجة الفحص']})]],
    ['📜','توثيقي',[
      A('وكالة أو تصديق عقد',['تحديد نوع الوكالة أو العقد','طباعة الاستمارة والتوقيع عند كاتب العدل'],600,{gov:'رسم وزارة العدل'}),
-     A('عقار: بيع أو رهن أو إيجار',['المساحة والموقع ومعلومات المالك','نسخة للتدقيق الأمني والتسجيل العقاري والبلدية'],5000,{gov:'الرسوم الرسمية',docs:['هويات الساكنين','تأييد سكن من المختار']}),
+     A('عقار: بيع أو رهن أو إيجار',['المساحة والموقع ومعلومات المالك','نسخة للتدقيق الأمني والتسجيل العقاري والبلدية','رسوم البيع تُحتسب عند إقرار العملية في «عقاري»'],0,{docs:['هويات الساكنين','تأييد سكن من المختار']}),
      A('بيع مركبة (2,500 بائع + 2,500 مشتري)',['البائع يرفع المواصفات والصور والملكية','فيديو تحقق حي','بيانات المشتري في الاستمارة نفسها'],5000,{docs:['دليل الملكية','تأييد سكن البائع','تأييد سكن المشتري']}),
      A('طلب قضائي (محاكم)',['المحافظة ثم العدل ثم مجلس القضاء الأعلى ثم المحكمة','موافقة وتحديد موعد','الخطف والقتل والتسليب مستثناة وتراجع مباشرة'],600,{gov:'رسم المحكمة'}),
      A('التبليغ القضائي الرقمي',['يعد مبلغاً عند القراءة أو بعد 72 ساعة','توثيق أوقات الإرسال والقراءة في الدعوى'],0)]],
@@ -5007,15 +5007,15 @@ function vTr(){const m=DB.m;
  const body=msec==='props'?`${m.props.map(p=>`<div class="re-p" onclick="dbxRE.open('mProp','${p.id}')"><div class="t"><div class="ic">${p.ic||'🏢'}</div><div style="flex:1;min-width:0"><b>${esc(p.title)}</b><small>${esc(p.loc)}<br>رقم ${esc(p.no)} · ${esc(p.area)} · الشراء ${M(p.cost)}</small></div>${p.st==='review'?'<span class="re-ch re-am">قيد التدقيق</span>':p.st==='rejected'?'<span class="re-ch re-al">مرفوض</span>':p.sale==='sold'?'<span class="re-ch re-gy">بيع</span>':p.sale==='pending'?'<span class="re-ch re-al">⚠ طلب بيع</span>':'<span class="re-ch re-ok">موثّق</span>'}</div></div>`).join('')||'<div class="re-w">لم تضف عقارات بعد.</div>'}<button class="re-b" onclick="dbxRE.open('mAdd')">＋ إضافة عقار مع إثبات الشراء</button>`
  :msec==='reqs'?`${m.reqs.slice().sort((a,b)=>(b.st==='pending')-(a.st==='pending')||b.t-a.t).map(r=>reqCard(r)).join('')||'<div class="re-w">لا توجد طلبات بيع. عند عرض أحد مكاتبك أو غيرها عقاراً من محفظتك تصلك هنا.</div>'}<button class="re-b r" onclick="dbxRE.simReq()">🧪 محاكاة عرض بيع من مكتب (للعرض)</button>`
  :`${m.offices.map(o=>`<div class="re-of"><div class="ic">🏢</div><div><b>${esc(o.name)}</b><small>الدلال: ${esc(o.broker)} · إجازة ${esc(o.lic)}<br>📞 ${esc(o.phone||'—')}</small></div><button onclick="dbxRE.oDel('${o.id}')">حذف</button></div>`).join('')||'<div class="re-w">لم تضف مكاتب دلالة بعد. المكتب غير المسجل يظهر لك بتحذير أحمر عند أي بيع.</div>'}<button class="re-b" onclick="dbxRE.open('mOff')">＋ إضافة مكتب دلالة</button>`;
- setSheet('🏡 عقاري',m.name+' · إجازة '+m.lic,`${tabs()}${eb(msg)}${msec==='props'?feeBox('tr'):''}
+ setSheet('🏡 عقاري',m.name+' · إجازة '+m.lic,`${tabs()}${eb(msg)}${feeBox('tr')}
  <div class="re-k3"><div>عقارات موثّقة<b>${v.length}</b></div><div>قيمة المحفظة المتاحة<b style="font-size:11.5px">${M(val)}</b></div><div>مباعة<b>${sold.length}</b></div></div>
  <div class="re-sg" style="grid-template-columns:repeat(3,1fr)">${sg.map(x=>`<button class="${msec===x[0]?'on':''}" onclick="dbxRE.sec('${x[0]}')">${x[1]}${x[2]?`<em>${x[2]}</em>`:''}</button>`).join('')}</div>${body}`);}
 function reqCard(r){const p=mp(r.pid);if(!p)return '';const profit=r.price-(p.cost||0);const o=r.oid?DB.m.offices.find(x=>x.id===r.oid):null;
  const stl={pending:['بانتظار موافقتك','re-al'],approved:['وافقتَ','re-ok'],rejected:['رفضتَ','re-gy']}[r.st];
  return `<div class="re-sale ${r.st==='pending'?'pd':r.st==='approved'?'ok':''}"><div class="hd"><span style="font-size:20px">${p.ic||'🏢'}</span><b>طلب بيع: ${esc(p.title)}</b><span class="re-ch ${stl[1]}">${stl[0]}</span></div>
- <table class="re-tbl"><tr><td>العقار</td><td>${esc(p.loc)}<br>رقم ${esc(p.no)} · ${esc(p.area)}</td></tr><tr><td>من قام بالبيع</td><td><b>${esc(r.office)}</b><br>الدلال: ${esc(r.broker)}</td></tr><tr><td>المشتري</td><td><b>${esc(r.buyer)}</b></td></tr><tr><td>سعر البيع</td><td><b>${M(r.price)}</b></td></tr><tr><td>سعر شرائك</td><td>${M(p.cost)}</td></tr><tr><td>الربح قبل الرسوم</td><td><b style="color:${profit>=0?'#047857':'#b91c1c'}">${profit>=0?'+':''}${M(profit)}</b></td></tr><tr><td>رسوم التطبيق</td><td>${r.fee?`<b>خُصم منك ${M(r.fee.seller)}</b><br>وعلى المشتري ${M(r.fee.buyer)}`:`${M(FEE.tr.seller)} عليك + ${M(FEE.tr.buyer)} على المشتري`}</td></tr><tr><td>صافي ربحك</td><td><b style="color:${profit-(r.fee?r.fee.seller:FEE.tr.seller)>=0?'#047857':'#b91c1c'}">${M(profit-(r.fee?r.fee.seller:FEE.tr.seller))}</b></td></tr><tr><td>وقت الطلب</td><td>${dt(r.t)} · ${tm(r.t)}</td></tr></table>
- ${o?`<div class="re-flag g">✔ المكتب مسجل لديك ضمن مكاتب الدلالة.</div>`:`<div class="re-flag r">🚫 هذا المكتب غير مسجل لديك. لم تفوّضه بعرض عقاراتك، فاحتمال أن يكون بيعاً غير مصرّح به.</div>`}
- ${r.st==='pending'?`<div class="re-bt"><button class="n" onclick="dbxRE.rq('${r.id}',0)">✖ رفض</button><button class="y" onclick="dbxRE.rq('${r.id}',1)">✔ أوافق على البيع</button></div>`:''}</div>`;}
+ <table class="re-tbl"><tr><td>العقار</td><td>${esc(p.loc)}<br>رقم ${esc(p.no)} · ${esc(p.area)}</td></tr><tr><td>من قام بالبيع</td><td><b>${esc(r.office)}</b>${r.direct?'':'<br>الدلال: '+esc(r.broker)}</td></tr><tr><td>المشتري</td><td><b>${esc(r.buyer)}</b></td></tr><tr><td>سعر البيع</td><td><b>${M(r.price)}</b></td></tr><tr><td>سعر شرائك</td><td>${M(p.cost)}</td></tr><tr><td>الربح قبل الرسوم</td><td><b style="color:${profit>=0?'#047857':'#b91c1c'}">${profit>=0?'+':''}${M(profit)}</b></td></tr><tr><td>رسوم التطبيق</td><td>${r.fee?`<b>خُصم منك ${M(r.fee.seller)}</b><br>وعلى المشتري ${M(r.fee.buyer)}`:`${M(FEE.tr.seller)} عليك + ${M(FEE.tr.buyer)} على المشتري`}</td></tr><tr><td>صافي ربحك</td><td><b style="color:${profit-(r.fee?r.fee.seller:FEE.tr.seller)>=0?'#047857':'#b91c1c'}">${M(profit-(r.fee?r.fee.seller:FEE.tr.seller))}</b></td></tr><tr><td>وقت الطلب</td><td>${dt(r.t)} · ${tm(r.t)}</td></tr></table>
+ ${r.direct?'':o?`<div class="re-flag g">✔ المكتب مسجل لديك ضمن مكاتب الدلالة.</div>`:`<div class="re-flag r">🚫 هذا المكتب غير مسجل لديك. لم تفوّضه بعرض عقاراتك، فاحتمال أن يكون بيعاً غير مصرّح به.</div>`}
+ ${r.st==='pending'?`<div class="re-flag y">🏷️ عند موافقتك يُخصم منك <b>${M(FEE.tr.seller)}</b> رسوم التطبيق، ويدفع المشتري ${M(FEE.tr.buyer)}.</div><div class="re-bt"><button class="n" onclick="dbxRE.rq('${r.id}',0)">✖ رفض</button><button class="y" onclick="dbxRE.rq('${r.id}',1)">✔ أوافق وأدفع ${M(FEE.tr.seller)}</button></div>`:''}</div>`;}
 function vMAdd(){setSheet('＋ إضافة عقار تجاري','يُقبل العقار بعد إثبات شرائه وتدقيقه.',`${eb(err)}
  <div class="re-sec"><label class="re-l">نوع العقار</label><select class="re-i" id="reMt"><option>دار سكنية</option><option>شقة</option><option>أرض سكنية</option><option>أرض زراعية</option><option>محل تجاري</option><option>مجمع / بناية</option></select>
  <label class="re-l">الموقع (المحافظة — المنطقة)</label><input class="re-i" id="reMl" placeholder="مثال: بغداد — المنصور">
@@ -5031,6 +5031,7 @@ function vMProp(){const p=mp(cur);if(!p)return vHome();
  <div class="re-sec"><h5>تفاصيل العقار</h5><table class="re-tbl"><tr><td>المساحة</td><td>${esc(p.area)}</td></tr><tr><td>سعر الشراء</td><td>${M(p.cost)}</td></tr><tr><td>حالة البيع</td><td>${p.sale==='sold'?'مباع':p.sale==='pending'?'عليه طلب بيع بانتظارك':'متاح'}</td></tr></table></div>
  <div class="re-sec"><h5>🧾 إثبات الشراء</h5><table class="re-tbl"><tr><td>البائع</td><td>${esc(p.proof.seller)}</td></tr><tr><td>تاريخ الشراء</td><td>${esc(p.proof.date)}</td></tr><tr><td>رقم العقد</td><td>${esc(p.proof.contract)}</td></tr><tr><td>المرفق</td><td>${esc(p.proof.file)}</td></tr></table></div>
  ${DB.m.reqs.filter(r=>r.pid===p.id).map(r=>reqCard(r)).join('')}
+ ${p.st==='verified'&&p.sale==='avail'?`<div class="re-sec"><h5>💰 بيع هذا العقار مباشرة</h5><label class="re-l">اسم المشتري</label><input class="re-i" id="reDb"><label class="re-l">سعر البيع (د.ع)</label><input class="re-i" id="reDp" inputmode="numeric" dir="ltr"><div class="re-flag y">🏷️ رسوم التطبيق: <b>${M(FEE.tr.seller)}</b> تُخصم منك + ${M(FEE.tr.buyer)} على المشتري.</div><button class="re-b g" onclick="dbxRE.dSell('${p.id}')">إتمام البيع وخصم الرسوم</button></div>`:''}
  <button class="re-b s" onclick="dbxRE.open('home')">→ عقاري</button>`);}
 function vMOff(){setSheet('＋ إضافة مكتب دلالة','المكاتب المسجلة فقط تُعدّ مصرّحاً لها بعرض عقاراتك.',`${eb(err)}<div class="re-sec"><label class="re-l">اسم المكتب</label><input class="re-i" id="reOn"><label class="re-l">اسم الدلال المسؤول</label><input class="re-i" id="reOb"><label class="re-l">رقم إجازة المكتب</label><input class="re-i" id="reOl" dir="ltr"><label class="re-l">الهاتف</label><input class="re-i" id="reOp" dir="ltr" inputmode="tel" placeholder="07XXXXXXXXX"></div><button class="re-b g" onclick="dbxRE.oAdd()">إضافة المكتب</button><button class="re-b s" onclick="dbxRE.open('home')">إلغاء</button>`);}
 function vVer(){setSheet('🔎 تحقق قبل الشراء','اكتب رقم العقار أو رقم الوكالة للتأكد قبل دفع أي مبلغ.',`
@@ -5079,6 +5080,8 @@ window.dbxRE={open,tab:t=>{DB.tab=t;msg='';err='';save();view='home';render();},
  oDel:id=>{DB.m.offices=DB.m.offices.filter(o=>o.id!==id);save();render();},
  simReq:()=>{const av=DB.m.props.filter(p=>p.st==='verified'&&p.sale==='avail');if(!av.length){msg='لا يوجد عقار متاح موثّق لعرضه.';render();return;}const p=pick(av),known=DB.m.offices.length&&Math.random()<.7,o=known?pick(DB.m.offices):null;
   const r={id:'R'+Date.now(),pid:p.id,oid:o?o.id:null,office:o?o.name:pick(UNK),broker:o?o.broker:pick(BROK),buyer:pick(BUYERS),price:Math.round(p.cost*(1+Math.random()*.25)/1e6)*1e6,t:Date.now(),st:'pending'};DB.m.reqs.push(r);p.sale='pending';save();msg='';render();toast('💼','طلب بيع من '+r.office,p.title+' — '+M(r.price));},
+ dSell:id=>{const p=mp(id),b=($('reDb').value||'').trim(),pr0=+($('reDp').value||'').replace(/\D/g,'');if(b.split(/\s+/).length<3||!(pr0>0)){msg='اكتب اسم المشتري الثلاثي وسعراً صحيحاً';vMProp();return;}
+  const r={id:'R'+Date.now(),pid:id,oid:null,office:'بيع مباشر من التاجر',broker:'—',buyer:b,price:pr0,t:Date.now(),st:'approved',direct:1,fee:{seller:FEE.tr.seller,buyer:FEE.tr.buyer}};DB.m.reqs.push(r);p.sale='sold';DB.rev.push({t:Date.now(),k:'tr',amt:FEE.tr.seller+FEE.tr.buyer,ref:r.id});save();msg='+تم البيع وخُصمت رسوم التطبيق '+M(FEE.tr.seller)+' منك. تُحصَّل رسوم المشتري ('+M(FEE.tr.buyer)+') عند التحويل.';render();},
  rq:(id,ok)=>{const r=DB.m.reqs.find(x=>x.id===id),p=mp(r.pid);r.st=ok?'approved':'rejected';p.sale=ok?'sold':'avail';if(ok){r.fee={seller:FEE.tr.seller,buyer:FEE.tr.buyer};DB.rev.push({t:Date.now(),k:'tr',amt:FEE.tr.seller+FEE.tr.buyer,ref:r.id});}if(!ok&&!r.oid)fraud('رفض التاجر بيعاً من مكتب غير مسجل: '+r.office);save();msg=ok?'+وافقتَ على البيع وخُصمت رسوم التطبيق '+M(FEE.tr.seller)+' من حسابك. تُحصَّل رسوم المشتري ('+M(FEE.tr.buyer)+') عند التحويل.':'+رُفض الطلب وبقي العقار متاحاً.';render();}};
 function badge(){const t=document.querySelector('.dbx-tile[data-re]');if(!t)return;let b=t.querySelector('.dbx-bd');const u=pendMe()+pendTr();if(u){if(!b){b=document.createElement('em');b.className='dbx-bd';t.appendChild(b);}b.textContent=u;}else if(b)b.remove();}
 function pmCard(){const ov=$('dbxPMov');if(!ov)return;const o=$('dbxREpm');if(o)o.remove();const el=document.createElement('div');el.id='dbxREpm';el.className='pmc';const w=DB.fraud.filter(f=>Date.now()-f.t<30*DAY).length;
@@ -5097,6 +5100,53 @@ setTimeout(()=>{const gs=document.querySelectorAll('#servicesCard div[style*="gr
 </script>
 
 
+
+
+<!--DUBSAR-ADDON22-TOOLS-->
+<style>
+#familyProtocolCard{display:none!important}
+.tl-off{display:none!important}
+.tl-hero{background:linear-gradient(145deg,#071120,#0f2442 60%,#173a6b);color:#fff;border-radius:20px;padding:14px;margin-bottom:12px;position:relative;overflow:hidden}
+.tl-hero h3{margin:0;font-size:16px;color:#f6e29c}.tl-hero p{margin:4px 0 0;color:#cbd5e1;font-size:11.5px;line-height:1.7}
+.tl-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tl-t{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:13px 11px;text-align:right;font:inherit;cursor:pointer;position:relative;box-shadow:0 4px 12px rgba(15,36,66,.07);display:block}
+.tl-t i{display:flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;font-size:22px;font-style:normal;margin-bottom:8px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.15)}
+.tl-t b{display:block;font-size:12.8px;color:#071120;line-height:1.4}.tl-t small{display:block;color:#64748b;font-size:10.5px;line-height:1.55;margin-top:2px}
+.tl-t em{position:absolute;top:9px;left:10px;background:#0f2442;color:#f6e29c;border-radius:99px;font-size:10px;font-style:normal;min-width:20px;height:20px;padding:0 5px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.tl-bk{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:10px;font:inherit;font-size:12.5px;font-weight:900;color:#0f2442;width:100%;cursor:pointer}
+.tl-bk span{margin-right:auto;font-size:11px;color:#64748b;font-weight:700}
+.tl-w{grid-column:1/-1;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:14px;padding:9px 12px;font-size:11.2px;line-height:1.7}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id),scr=$('screen-citizen');
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const T=[
+ {id:'dbxCheckCard',k:'chk',ic:'✅',t:'قبل ما تروح',s:'اعرف المستندات والزحام واحجز',c:'linear-gradient(145deg,#34d399,#047857)'},
+ {id:'dbxAppsCard',k:'app',ic:'📦',t:'تتبّع معاملاتي',s:'أين وصلت معاملاتك',c:'linear-gradient(145deg,#60a5fa,#1d4ed8)',n:()=>{const a=L('dbx_apps',[]);return Array.isArray(a)?a.length:0}},
+ {id:'dbxWallet',k:'wal',ic:'🗂️',t:'محفظة المستندات',s:'تذكير بانتهاء وثائقك',c:'linear-gradient(145deg,#fbbf24,#d97706)',n:()=>{const a=L('dbx_wallet',[]);return Array.isArray(a)?a.length:0}},
+ {id:'jobAndRetirementCard',k:'job',ic:'💼',t:'ملفي الوظيفي',s:'ترفيع وعلاوة وإثبات الحياة',c:'linear-gradient(145deg,#a78bfa,#6d28d9)'},
+ {id:'complaintsAndFeesCard',k:'cmp',ic:'📣',t:'الشكاوى وفك الحظر',s:'شكوى للوزارة أو طلب فك حظر',c:'linear-gradient(145deg,#f472b6,#be185d)'}];
+let openK=null,grid=null,back=null;
+const cards=()=>T.map(x=>({x,e:$(x.id)})).filter(o=>o.e);
+function counts(){if(!grid)return;T.forEach(x=>{if(!x.n)return;const b=grid.querySelector('[data-k='+x.k+']');if(!b)return;let m=b.querySelector('em');const v=x.n();if(v){if(!m){m=document.createElement('em');b.appendChild(m);}m.textContent=v;}else if(m)m.remove();});}
+function apply(){const cs=cards();cs.forEach(o=>o.e.classList.toggle('tl-off',openK!==o.x.k));grid.classList.toggle('tl-off',!!openK);back.classList.toggle('tl-off',!openK);
+ if(openK){const x=T.find(y=>y.k===openK);back.querySelector('b').textContent=x.ic+' '+x.t;}counts();}
+function openTool(k,noScroll){openK=k;apply();if(window.dbxTab&&!noScroll)window.dbxTab('tools');else if(!noScroll)(grid.parentNode.querySelector('#dbxTabs')||grid).scrollIntoView({block:'start'});}
+window.dbxTools={open:openTool,close:()=>{openK=null;apply();}};
+function build(){const cs=cards();if(!cs.length||$('dbxToolsHome'))return;const first=cs[0].e;
+ const wrap=document.createElement('div');wrap.id='dbxToolsHome';wrap.dataset.dbxg='tools';
+ wrap.innerHTML='<div class="tl-hero"><h3>🧰 أدواتي</h3><p>كل أدوات المواطن المساعدة في مكان واحد. اختر الأداة لتفتحها.</p></div><div class="tl-g">'+T.map(x=>`<button type="button" class="tl-t" data-k="${x.k}" onclick="dbxTools.open('${x.k}',1)"><i style="background:${x.c}">${x.ic}</i><b>${x.t}</b><small>${x.s}</small></button>`).join('')+'</div>';
+ grid=wrap;first.parentNode.insertBefore(wrap,first);
+ back=document.createElement('div');back.dataset.dbxg='tools';back.className='tl-off';back.innerHTML='<button type="button" class="tl-bk" onclick="dbxTools.close()">→ <b></b><span>كل الأدوات</span></button>';first.parentNode.insertBefore(back,first);
+ apply();
+ const tb=$('dbxTabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t==='tools'){openK=null;apply();}});
+ /* الشريط السفلي: ملفي والشكاوى تفتح الأداة الفعلية بدل نافذة معلومات فقط */
+ const ds=window.dockSelect;window.dockSelect=function(tab,btn){if(tab==='jobfile'||tab==='complaints'){document.querySelectorAll('.dock-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));scr.classList.add('active');openTool(tab==='jobfile'?'job':'cmp');window.scrollTo({top:0,behavior:'smooth'});return;}return ds.apply(this,arguments);};
+ setInterval(counts,2500);}
+setTimeout(build,200);
+}catch(e){console.error('addon22',e)}})();
+</script>
 
 </body>
 </html>
