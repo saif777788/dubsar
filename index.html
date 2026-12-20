@@ -5140,12 +5140,40 @@ function build(){const cs=cards();if(!cs.length||$('dbxToolsHome'))return;const 
  grid=wrap;first.parentNode.insertBefore(wrap,first);
  back=document.createElement('div');back.dataset.dbxg='tools';back.className='tl-off';back.innerHTML='<button type="button" class="tl-bk" onclick="dbxTools.close()">→ <b></b><span>كل الأدوات</span></button>';first.parentNode.insertBefore(back,first);
  apply();
+ const tb0=$('dbxTabs'),on0=tb0&&tb0.querySelector('button.on');if(on0)scr.querySelectorAll('[data-dbxg]').forEach(e=>e.classList.toggle('dbx-hide',e.dataset.dbxg!==on0.dataset.t));
  const tb=$('dbxTabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t==='tools'){openK=null;apply();}});
  /* الشريط السفلي: ملفي والشكاوى تفتح الأداة الفعلية بدل نافذة معلومات فقط */
  const ds=window.dockSelect;window.dockSelect=function(tab,btn){if(tab==='jobfile'||tab==='complaints'){document.querySelectorAll('.dock-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));scr.classList.add('active');openTool(tab==='jobfile'?'job':'cmp');window.scrollTo({top:0,behavior:'smooth'});return;}return ds.apply(this,arguments);};
  setInterval(counts,2500);}
 setTimeout(build,200);
 }catch(e){console.error('addon22',e)}})();
+</script>
+
+<!--DUBSAR-ADDON23-TIDY-->
+<style>
+#screen-citizen .section-head{display:block!important;margin:6px 4px 10px}
+#screen-citizen .section-head h2{margin:0;font-size:16px}
+#screen-citizen .section-head span{display:block;margin-top:3px;font-size:11px;color:#64748b}
+#dbxAssist>div:first-of-type{display:flex;gap:8px;align-items:stretch}
+#dbxAssist input{min-width:0}
+#dbxAssist .btn{flex:0 0 auto!important;width:auto!important;min-width:74px;padding:0 16px}
+</style>
+<script>
+(function(){try{
+const $=id=>document.getElementById(id);
+const A='#fde047',W='#fff',SH='rgba(15,23,42,.32)';
+const ln=(w,c)=>`stroke="${c||W}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+const I={
+ leaf:`<path d="M10 36C8 18 20 8 40 8c1 20-9 32-26 30" fill="${W}"/><path d="M10 40C16 28 24 20 34 14" ${ln(2.6,'#047857')}/><path d="M22 27c3 0 6 1 9 3" ${ln(2,'#047857')}/><circle cx="37" cy="37" r="6" fill="${A}" stroke="${W}" stroke-width="2.2"/>`,
+ body:`<path d="M24 5 6 15h36z" fill="${W}"/><rect x="9" y="19" width="5" height="16" rx="1.2" fill="${W}"/><rect x="21.5" y="19" width="5" height="16" rx="1.2" fill="${W}"/><rect x="34" y="19" width="5" height="16" rx="1.2" fill="${W}"/><rect x="6" y="37" width="36" height="5" rx="1.5" fill="${A}"/><circle cx="24" cy="11.5" r="2" fill="${SH}"/>`};
+const svg=n=>`<svg class="dbxsvg" viewBox="0 0 48 48" aria-hidden="true">${I[n]}</svg>`;
+function run(){document.querySelectorAll('.tile-card,.ministry-hub-btn').forEach(c=>{const b=c.querySelector('.tile-icon-3d,.mini-3d-badge');if(!b||b.dataset.dbxs2)return;const t=(c.querySelector('.tile-title')||c).innerText||'';
+ if(t.includes('البيئة')){b.innerHTML=svg('leaf');b.dataset.dbxs2='1';b.dataset.dbxs='1';}
+ else if(t.includes('الهيئات')){b.innerHTML=svg('body');b.dataset.dbxs2='1';b.dataset.dbxs='1';}});}
+run();let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(run,80);}).observe(document.body,{childList:true,subtree:true});
+/* ترتيب الرئيسية: المساعد ثم الأكثر استخداماً ثم الدور */
+setTimeout(()=>{const a=$('dbxAssist'),q=$('dbxQuick');if(a&&q)a.after(q);},250);
+}catch(e){console.error('addon23',e)}})();
 </script>
 
 </body>
