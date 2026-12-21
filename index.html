@@ -5123,8 +5123,7 @@ const $=id=>document.getElementById(id),scr=$('screen-citizen');
 const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const T=[
  {id:'dbxCheckCard',k:'chk',ic:'✅',t:'قبل ما تروح',s:'اعرف المستندات والزحام واحجز',c:'linear-gradient(145deg,#34d399,#047857)'},
- {id:'dbxGwCard',k:'gw',ic:'🏛️',t:'حجوزاتي ورمز الحضور',s:'تابع معاملاتك في الدوائر',c:'linear-gradient(145deg,#38bdf8,#0369a1)',n:()=>{try{const a=JSON.parse(localStorage.getItem('dbx_wf')||'{}').tx||[];return a.filter(t=>t.mine&&!['done','rejected'].includes(t.st)).length}catch(e){return 0}}},
- {id:'dbxAppsCard',k:'app',ic:'📦',t:'تتبّع معاملاتي',s:'أين وصلت معاملاتك',c:'linear-gradient(145deg,#60a5fa,#1d4ed8)',n:()=>{const a=L('dbx_apps',[]);return Array.isArray(a)?a.length:0}},
+ {id:'dbxAppsCard',k:'app',ic:'📦',t:'تتبّع معاملاتي',s:'حجوزاتك ورمز الحضور وحالة معاملاتك',c:'linear-gradient(145deg,#60a5fa,#1d4ed8)',n:()=>{const a=L('dbx_apps',[]),w=L('dbx_wf',{tx:[]});return (Array.isArray(a)?a.length:0)+((w.tx||[]).filter(t=>t.mine&&!['done','rejected'].includes(t.st)).length)}},
  {id:'dbxWallet',k:'wal',ic:'🗂️',t:'محفظة المستندات',s:'تذكير بانتهاء وثائقك',c:'linear-gradient(145deg,#fbbf24,#d97706)',n:()=>{const a=L('dbx_wallet',[]);return Array.isArray(a)?a.length:0}},
  {id:'jobAndRetirementCard',k:'job',ic:'💼',t:'ملفي الوظيفي',s:'ترفيع وعلاوة وإثبات الحياة',c:'linear-gradient(145deg,#a78bfa,#6d28d9)'},
  {id:'complaintsAndFeesCard',k:'cmp',ic:'📣',t:'الشكاوى وفك الحظر',s:'شكوى للوزارة أو طلب فك حظر',c:'linear-gradient(145deg,#f472b6,#be185d)'}];
@@ -5249,15 +5248,15 @@ const mName=i=>(PR[i]||PR[0]).name,dName=(m,d)=>((PR[m]||PR[0]).depts[d]||PR[m].
 let phone=L('dbx_phone',{ok:true,num:'0780 123 4567'});
 function mine(){return DB.tx.filter(t=>t.mine)}
 function mkTx(svc,m,d,slotTxt,docsOk){DB.seq++;const tx={id:'TX-'+DB.seq,bk:String(Math.floor(100000+Math.random()*899999)),svc,m,d,who:'أنت',mine:1,st:'booked',at:Date.now(),via:'app',slaH:wfsla(m),slot:slotTxt||'',docs:[],hist:[{t:Date.now(),txt:'حجز عبر تطبيقك — الرمز '+'سيُولَّد عند الحضور'}],fee:600,sec:0,emg:false};DB.tx.push(tx);save();
- if(window.dbxNewTrack)try{window.dbxNewTrack(svc+' — '+dName(m,d),tx.id)}catch(e){}return tx}
+ return tx}
 function myHtml(){const l=mine().slice().reverse();
  return l.length?l.map(t=>`<div class="tx"><div class="row"><b>${esc(t.svc)}</b>${chip(t.st)}</div><small>${esc(mName(t.m))} — ${esc(dName(t.m,t.d))}<br>${t.id} · رمز الحجز <b>${t.bk}</b>${t.slot?' · '+esc(t.slot):''}</small>
   ${(t.st==='booked'||t.st==='needdocs'||t.st==='inprog')?`<div style="display:flex;gap:10px;align-items:center;margin-top:6px">${qr(t.id+t.bk)}<div style="flex:1;text-align:center"><small>رمز الحضور (يتجدد كل دقيقة) — أعطه للموظف وأنت أمامه فقط</small><div class="pc" data-pc="${t.id}">${code(t)}</div><small data-pt>يتجدد بعد <b>--</b> ث</small></div></div>
   <button class="b s" onclick="dbxGw.agent('${t.id}')">${t.agent?'🪪 الوكالة: '+esc(t.agent):'🪪 تفويض فرد من أسرتي (وكالة رقمية)'}</button>`:''}
   ${t.hist.slice(-3).map(h=>`<div style="font-size:10.8px;color:#475569;border-top:1px dashed #e2e8f0;padding-top:3px;margin-top:3px">${fmt(h.t)} — ${esc(h.txt)}</div>`).join('')}</div>`).join(''):'<div class="tx" style="text-align:center;color:#64748b">لا توجد حجوزات بعد. احجز أول موعد في أي دائرة.</div>'}
-function citizenCard(){let c=$('dbxGwCard');if(!c){c=document.createElement('div');c.id='dbxGwCard';c.className='gw clean-card';c.dataset.dbxg='tools';const a=$('dbxAppsCard');const par=a?a.parentNode:document.querySelector('#screen-citizen');if(a)par.insertBefore(c,a);else par.appendChild(c);}
+function citizenCard(){let c=$('dbxGwCard');if(!c){c=document.createElement('div');c.id='dbxGwCard';c.className='gw';c.style.cssText='box-shadow:none;border:0;padding:0;margin:0 0 12px';const a=$('dbxAppsCard');if(a)a.insertBefore(c,a.firstChild);else return;}
  const ms=PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
- c.innerHTML=`<div class="hd"><h3>📋 حجوزاتي ورمز الحضور</h3><p>تابع حالة معاملاتك في الدوائر، وأعطِ الموظف رمز الحضور وأنت أمامه فقط. للحجز الجديد: الخدمات ← «حجز في أي دائرة».</p></div>
+ c.innerHTML=`<div class="hd"><h3>📋 معاملاتي في الدوائر</h3><p>حالة كل حجز ورمز الحضور الذي تعطيه للموظف وأنت أمامه فقط. للحجز الجديد: الخدمات ← «حجز في أي دائرة».</p></div>
  <div id="gwMine">${myHtml()}</div>`;}
 function bookCard(){const sv=$('servicesCard');if(!sv)return;let c=$('dbxGwBook');if(!c){c=document.createElement('section');c.id='dbxGwBook';c.className='gw clean-card';c.dataset.dbxg='svc';sv.after(c);const tb=$('dbxTabs'),on=tb&&tb.querySelector('button.on');if(on&&on.dataset.t!=='svc')c.classList.add('dbx-hide')}
  const ms=PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
@@ -5311,7 +5310,7 @@ function finish(){const t=DB.tx.find(x=>x.id===ES.open);if(t){const s=Math.floor
 /* ---------- public API ---------- */
 window.dbxGw={
  book(){if(!phone.ok){$('gwMsg').innerHTML='<div class="nt">لا يمكن الحجز: لا يوجد هاتف موثّق.</div>';return}
-  const m=+$('gwM').value,d=+$('gwD').value,tx=mkTx($('gwT').value,m,d,$('gwS').value);citizenCard();$('gwMsg').innerHTML=`<div class="ok">✔ تم الحجز ${tx.id}. اذهب إلى الدائرة، وستجد رمز الحضور في «أدواتي ← حجوزاتي ورمز الحضور». أعطِ الموظف رمز الحضور من هاتفك.</div>`},
+  const m=+$('gwM').value,d=+$('gwD').value,tx=mkTx($('gwT').value,m,d,$('gwS').value);citizenCard();$('gwMsg').innerHTML=`<div class="ok">✔ تم الحجز ${tx.id}. اذهب إلى الدائرة، وستجد رمز الحضور في «أدواتي ← تتبّع معاملاتي». أعطِ الموظف رمز الحضور من هاتفك.</div>`},
  nophone(){$('gwMsg').innerHTML='<div class="nt"><b>مرفوض:</b> لا تُنشأ معاملة لمن لا يملك هاتفاً. لا يستطيع أي موظف أو مراجع فتح معاملة له، ولا يجوز التفويض عن شخص بلا هاتف. يجب أن يحصل على هاتف ويوثّق رقمه ثم يحجز بنفسه.</div>'},
  agent(id){const t=DB.tx.find(x=>x.id===id);let fam=[];try{const q=L('dbx_famq',[]);const f=q.find(r=>r.mine);if(f)fam=f.members.filter(m=>m.st==='verified').map(m=>m.name+' ('+m.rel+')')}catch(e){}
   if(!fam.length)fam=['لا يوجد أفراد موثّقون في سجل أسرتي'];
@@ -5360,7 +5359,7 @@ if(window.dbx){const a=window.dbx.act;window.dbx.act=function(i,j){lastI=i;retur
   const name=($('sheetTitle')||{}).innerText||'خدمة',sl=($('dbxSlot')||{}).value||'';const r=dn.apply(this,arguments);
   const t=($('sheetTitle')||{}).innerText||'';
   if(t.indexOf('تذكرة')>-1||t.indexOf('رمز دفع')>-1){const mp=MAPI[lastI]||[0,0],tx=mkTx(name,mp[0],mp[1],sl);citizenCard();
-   const b=$('sheetBody');if(b)b.insertAdjacentHTML('beforeend',`<div class="gw" style="box-shadow:none;border:0;margin-top:8px"><div class="ok">🏛️ سُجّلت معاملتك في ${esc(dName(mp[0],mp[1]))} برقم <b>${tx.id}</b>. رمز الحجز <b>${tx.bk}</b>. رمز الحضور يظهر في «أدواتي ← حجوزاتي ورمز الحضور» وتعطيه للموظف وأنت حاضر.</div></div>`)}
+   const b=$('sheetBody');if(b)b.insertAdjacentHTML('beforeend',`<div class="gw" style="box-shadow:none;border:0;margin-top:8px"><div class="ok">🏛️ سُجّلت معاملتك في ${esc(dName(mp[0],mp[1]))} برقم <b>${tx.id}</b>. رمز الحجز <b>${tx.bk}</b>. رمز الحضور يظهر في «أدواتي ← تتبّع معاملاتي» وتعطيه للموظف وأنت حاضر.</div></div>`)}
   return r}}
 const sw=window.switchRole;window.switchRole=function(role){const r=sw.apply(this,arguments);try{setTimeout(()=>{empCard();mgrCard();minCard();citizenCard();bookCard();tick()},60)}catch(e){}return r};
 const pm=window.dbxPM;if(pm)window.dbxPM=function(g){const r=pm.apply(this,arguments);if(g==='ov')pmCard();return r};
