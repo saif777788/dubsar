@@ -5253,7 +5253,7 @@ function myHtml(){const l=mine().slice().reverse();
  return l.length?l.map(t=>`<div class="tx"><div class="row"><b>${esc(t.svc)}</b>${chip(t.st)}</div><small>${esc(mName(t.m))} — ${esc(dName(t.m,t.d))}<br>${t.id} · رمز الحجز <b>${t.bk}</b>${t.slot?' · '+esc(t.slot):''}</small>
   ${(t.st==='booked'||t.st==='needdocs'||t.st==='inprog')?`<div style="display:flex;gap:10px;align-items:center;margin-top:6px">${qr(t.id+t.bk)}<div style="flex:1;text-align:center"><small>رمز الحضور (يتجدد كل دقيقة) — أعطه للموظف وأنت أمامه فقط</small><div class="pc" data-pc="${t.id}">${code(t)}</div><small data-pt>يتجدد بعد <b>--</b> ث</small></div></div>
   <button class="b s" onclick="dbxGw.agent('${t.id}')">${t.agent?'🪪 الوكالة: '+esc(t.agent):'🪪 تفويض فرد من أسرتي (وكالة رقمية)'}</button>`:''}
-  ${t.hist.slice(-3).map(h=>`<div style="font-size:10.8px;color:#475569;border-top:1px dashed #e2e8f0;padding-top:3px;margin-top:3px">${fmt(h.t)} — ${esc(h.txt)}</div>`).join('')}</div>`).join(''):'<div class="tx" style="text-align:center;color:#64748b">لا توجد حجوزات بعد. احجز أول موعد في أي دائرة.</div>'}
+  ${window.DBX_CITIZEN_ONLY&&!['done','rejected'].includes(t.st)?`<button class="b y" onclick="dbxGw.demo('${t.id}')">🧪 محاكاة تقدّم المعاملة في الدائرة (للعرض)</button>`:''}${t.hist.slice(-3).map(h=>`<div style="font-size:10.8px;color:#475569;border-top:1px dashed #e2e8f0;padding-top:3px;margin-top:3px">${fmt(h.t)} — ${esc(h.txt)}</div>`).join('')}</div>`).join(''):'<div class="tx" style="text-align:center;color:#64748b">لا توجد حجوزات بعد. احجز أول موعد في أي دائرة.</div>'}
 function citizenCard(){let c=$('dbxGwCard');if(!c){c=document.createElement('div');c.id='dbxGwCard';c.className='gw';c.style.cssText='box-shadow:none;border:0;padding:0;margin:0 0 12px';const a=$('dbxAppsCard');if(a)a.insertBefore(c,a.firstChild);else return;}
  const ms=PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
  c.innerHTML=`<div class="hd"><h3>📋 معاملاتي في الدوائر</h3><p>حالة كل حجز ورمز الحضور الذي تعطيه للموظف وأنت أمامه فقط. للحجز الجديد: الخدمات ← «حجز في أي دائرة».</p></div>
@@ -5309,6 +5309,7 @@ function openT(t,emg){ES.open=t.id;ES.t0=Date.now();ES.emg=!!emg;if(t.st==='book
 function finish(){const t=DB.tx.find(x=>x.id===ES.open);if(t){const s=Math.floor((Date.now()-ES.t0)/1000);t.sec=(t.sec||0)+s;save();lg('أُغلقت معاملة '+t.id,{sec:s})}ES.open=null;clearInterval(tmr)}
 /* ---------- public API ---------- */
 window.dbxGw={
+ demo(id){const t=DB.tx.find(x=>x.id===id);if(!t)return;if(t.st==='booked'){t.st='inprog';add(t,'فتح الموظف معاملتك داخل نظام الدائرة',1)}else if(t.st==='inprog'){t.st='review';add(t,'أُحيلت معاملتك إلى المدير للمراجعة.',1)}else{t.st='done';t.sec=t.sec||360;add(t,'اعتُمدت معاملتك وأُنجزت. المخرج جاهز في محفظتك.',1)}const e=$('gwMine');if(e)e.innerHTML=myHtml();toast('🔔 '+t.id+': '+t.hist[t.hist.length-1].txt)},
  book(){if(!phone.ok){$('gwMsg').innerHTML='<div class="nt">لا يمكن الحجز: لا يوجد هاتف موثّق.</div>';return}
   const m=+$('gwM').value,d=+$('gwD').value,tx=mkTx($('gwT').value,m,d,$('gwS').value);citizenCard();$('gwMsg').innerHTML=`<div class="ok">✔ تم الحجز ${tx.id}. اذهب إلى الدائرة، وستجد رمز الحضور في «أدواتي ← تتبّع معاملاتي». أعطِ الموظف رمز الحضور من هاتفك.</div>`},
  nophone(){$('gwMsg').innerHTML='<div class="nt"><b>مرفوض:</b> لا تُنشأ معاملة لمن لا يملك هاتفاً. لا يستطيع أي موظف أو مراجع فتح معاملة له، ولا يجوز التفويض عن شخص بلا هاتف. يجب أن يحصل على هاتف ويوثّق رقمه ثم يحجز بنفسه.</div>'},
@@ -5365,6 +5366,36 @@ const sw=window.switchRole;window.switchRole=function(role){const r=sw.apply(thi
 const pm=window.dbxPM;if(pm)window.dbxPM=function(g){const r=pm.apply(this,arguments);if(g==='ov')pmCard();return r};
 setTimeout(()=>{bookCard();citizenCard();empCard();mgrCard();minCard();pmCard();tick()},150);
 }catch(e){console.error('addon24',e)}})();
+</script>
+
+<!--DUBSAR-ADDON25-TURN-->
+<script>
+(function(){try{
+const KEY='dbx_turn',MY=235;
+const $=id=>document.getElementById(id);
+const rd=()=>{try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}};
+let seen=(rd()||{}).t||0;
+function toast(t){let e=$('dbxGwToast');if(!e){e=document.createElement('div');e.id='dbxGwToast';e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translate(-50%,200px);background:#0f2442;color:#fff;border-radius:14px;padding:10px 14px;z-index:99999;font-size:12px;max-width:86%;transition:transform .35s;box-shadow:0 8px 24px rgba(0,0,0,.3)';document.body.appendChild(e);const s=document.createElement('style');s.textContent='#dbxGwToast.on{transform:translate(-50%,0)!important}';document.head.appendChild(s)}
+ e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),5000)}
+function apply(d,fresh){const n=+d.n,live=$('liveCurrentNumber'),b=$('turnStatusBadge'),card=$('queueSpotlight');if(!live||!b)return;
+ live.innerText=n;const left=MY-n;
+ if(left>2){b.innerText='بانتظار الدور';if(card)card.classList.remove('turn-now');if(fresh)toast('الرقم الجاري الآن '+n+' — متبقٍ '+left+' قبل دورك')}
+ else if(left>0){b.innerText='⏳ قرب دورك — متبقٍ '+left;if(card)card.classList.remove('turn-now');if(fresh){toast('⏳ قرب دورك: متبقٍ '+left+' فقط. توجّه إلى صالة الانتظار');try{playCallChime(false)}catch(e){}}}
+ else if(left===0){if(fresh){try{triggerTurnAlert()}catch(e){}toast('🔔 حان دورك الآن — توجّه إلى الشباك خلال دقيقتين')}else{b.innerText='🔔 حان دورك الآن';if(card)card.classList.add('turn-now')}}
+ else{b.innerText='فات دورك — راجع الموظف';if(card)card.classList.remove('turn-now');if(fresh)toast('فات دورك. راجع الموظف أو احجز دوراً جديداً')}}
+function poll(){const d=rd();if(!d)return;if(d.t!==seen){seen=d.t;apply(d,true)}}
+/* employee side: every call/finish publishes the current turn */
+const sc=window.startEmployeeCallCountdown;
+if(typeof sc==='function'){window.startEmployeeCallCountdown=function(turnNum){const r=sc.apply(this,arguments);
+  try{const n=(turnNum==null)?+activeTurn:+turnNum;const d={n:n,t:Date.now()};localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}return r}}
+window.addEventListener('storage',e=>{if(e.key===KEY)poll()});
+setInterval(poll,1000);
+const d0=rd();if(d0)apply(d0,false);
+/* citizen-only demo button */
+if(window.DBX_CITIZEN_ONLY){const row=document.querySelector('#queueSpotlight .action-row');
+ if(row){const b=document.createElement('button');b.className='btn btn-soft';b.style.cssText='margin-top:8px;width:100%';b.textContent='🧪 محاكاة: الموظف ينهي معاملة ويستدعي التالي';
+  b.onclick=()=>{let n=+((rd()||{}).n||230)+1;if(n>238)n=231;const d={n:n,t:Date.now()};localStorage.setItem(KEY,JSON.stringify(d));poll()};row.after(b)}}
+}catch(e){console.error('addon25',e)}})();
 </script>
 
 </body>
