@@ -5398,5 +5398,34 @@ if(window.DBX_CITIZEN_ONLY){const row=document.querySelector('#queueSpotlight .a
 }catch(e){console.error('addon25',e)}})();
 </script>
 
+<!--DUBSAR-ADDON26-ASSIST-ALL-->
+<script>
+(function(){try{
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064Aa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const stem=w=>w.replace(/^(ال|وال|بال|لل)/,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PR=ministerialProfiles;
+const IDX=[];PR.forEach((p,m)=>{IDX.push({m,d:-1,txt:norm(p.name)});p.depts.forEach((d,k)=>IDX.push({m,d:k,txt:norm(p.name+' '+d.name)}))});
+const SYN={'محكمه':'العدل','قاضي':'العدل','دعوه':'العدل','كاتب':'العدل','جامعه':'العالي','كليه':'العالي','مدرسه':'التربيه','معلم':'التربيه','طبيب':'الصحه','دواء':'الصحه','شرطه':'الداخليه','جواز':'الداخليه','ضريبه':'الماليه','مصرف':'الماليه','مطار':'النقل','قطار':'النقل','ماء':'البلديات','مجاري':'البلديات','بلديه':'البلديات','نفط':'النفط','غاز':'النفط','زراعه':'الزراعه','فلاح':'الزراعه','عمل':'العمل','ضمان':'العمل','هاتف':'الاتصالات','انترنت':'الاتصالات','سكن':'الاعمار','رياضه':'الشباب','شباب':'الشباب','اثار':'الثقافه','سياحه':'الثقافه','مهاجر':'الهجره','نازح':'الهجره'};
+function search(q){let nq=norm(q);Object.keys(SYN).forEach(k=>{if(nq.includes(k))nq+=' '+SYN[k]});const ws=nq.split(' ').map(stem).filter(w=>w.length>1);if(!ws.length)return[];
+ return IDX.map(e=>{const toks=e.txt.split(' ').map(stem);let s=0;ws.forEach(w=>{if(toks.some(t=>t===w))s+=3;else if(toks.some(t=>t.startsWith(w)||(w.length>3&&t.includes(w))))s+=2;else if(e.txt.includes(w))s+=1});return{e,s}})
+  .filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.e.d-b.e.d).slice(0,8).map(x=>x.e)}
+function box(){let b=$('dbxAnswAll');if(!b){const a=$('dbxAnsw');if(!a)return null;b=document.createElement('div');b.id='dbxAnswAll';a.after(b)}return b}
+function render(q){const b=box();if(!b)return;if(!norm(q)){b.innerHTML='';return}
+ const r=search(q);
+ const card='background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px';
+ const bt='border:0;border-radius:10px;padding:7px 11px;font:inherit;font-weight:800;font-size:12px;background:#0f2442;color:#fff;cursor:pointer;white-space:nowrap';
+ if(!r.length){b.innerHTML=`<div style="font-size:12px;margin:8px 0 4px;font-weight:800">🏛️ لم نجد «${esc(q)}» بين الوزارات والدوائر. اختر وزارة:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${PR.map((p,m)=>`<button type="button" style="${bt};background:#e2e8f0;color:#0f2442" onclick="dbxAskAll.pick(${m},0)">${esc(p.name)}</button>`).join('')}</div>`;return}
+ b.innerHTML=`<div style="font-size:12px;margin:10px 0 2px;font-weight:800">🏛️ في الوزارات والدوائر (${r.length})</div>`+r.map(e=>{const p=PR[e.m];const nm=e.d<0?`<b>${esc(p.name)}</b>`:`<b>${esc(p.depts[e.d].name)}</b><br><small style="color:#64748b">${esc(p.name)}</small>`;
+  return `<div style="${card}"><div>${nm}</div><button type="button" style="${bt}" onclick="dbxAskAll.pick(${e.m},${Math.max(0,e.d)})">احجز</button></div>`}).join('')}
+window.dbxAskAll={pick(m,d){try{const tb=document.querySelector('#dbxTabs button[data-t=svc]');if(tb)tb.click();
+  setTimeout(()=>{const sm=$('gwM'),sd=$('gwD');if(!sm||!sd)return;sm.value=m;sm.onchange&&sm.onchange();sd.value=d;const c=$('dbxGwBook');if(c){c.scrollIntoView({behavior:'smooth',block:'start'});c.style.outline='3px solid #f59e0b';setTimeout(()=>c.style.outline='',2500)}},250)}catch(e){}}};
+const o=window.dbxAsk;window.dbxAsk=function(q){const r=o?o.apply(this,arguments):undefined;render(q);return r};
+/* typing live + enter / button use dbxAsk already; also update while typing */
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='dbxQ'){const v=e.target.value;if(norm(v).length>=2)render(v);else render('')}});
+}catch(e){console.error('addon26',e)}})();
+</script>
+
 </body>
 </html>
