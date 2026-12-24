@@ -5493,5 +5493,99 @@ let r=0;const rv=setInterval(()=>{relayout();if(++r>40)clearInterval(rv);},500);
 }catch(e){console.error('addon28',e)}})();
 </script>
 
+<script>
+/* DUBSAR-ADDON29: National Command Center (sovereign panel). PM monitors + issues directives; never edits department data. Demo only. */
+(function(){try{
+const $=id=>document.getElementById(id);
+const PR=ministerialProfiles,scr=$('screen-pm'),tabs=$('dbxPMtabs'),ov=$('dbxPMov');
+if(!scr||!tabs||!ov||!window.dbxPM)return;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=n=>Math.round(n).toLocaleString('en-US');
+const short=n=>n.replace(/^وزارة\s*/,'').replace(/^الهيئات\s*/,'هيئات ');
+const DAY=864e5,K='dbx_dir';
+const st=document.createElement('style');st.textContent=`
+#dbxCmd{display:block}#dbxCmd.pm-off{display:none}
+.cm-sub{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.cm-sub button{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 12px;font:800 11.5px inherit;font-family:inherit;color:#0f2a4a;cursor:pointer}
+.cm-sub button.on{background:#071120;color:#f6e29c;border-color:#071120}
+.cm-k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.cm-k div{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+.cm-k span{display:block;font-size:10.5px;color:#64748b}.cm-k b{font-size:18px;color:#071120}
+.cm-heat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cm-heat button{border:0;border-radius:11px;padding:8px 4px;font-family:inherit;cursor:pointer;font-size:10.5px;font-weight:800;line-height:1.35}
+.cm-heat .g{background:#dcfce7;color:#166534}.cm-heat .y{background:#fef3c7;color:#92400e}.cm-heat .r{background:#fee2e2;color:#991b1b}
+.cm-row{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:6px 0;border-bottom:1px dashed #e2e8f0}
+.cm-row em{flex:1;font-style:normal;font-weight:700}.cm-row b{min-width:48px;text-align:left}
+.cm-bar{flex:0 0 70px;height:7px;background:#e2e8f0;border-radius:5px;overflow:hidden}.cm-bar u{display:block;height:100%;background:#dc2626}
+.cm-f{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font-family:inherit;font-size:12px;margin:3px 0 8px;background:#fff}
+.cm-b{border:0;border-radius:10px;padding:9px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;background:#071120;color:#f6e29c}
+.cm-b.s{background:#e2e8f0;color:#0f2a4a}.cm-b.r{background:#fee2e2;color:#991b1b}.cm-b.g{background:#dcfce7;color:#166534}
+.cm-d{border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:8px;background:#fff;font-size:12px}
+.cm-t{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800}
+.cm-hist{font-size:10.5px;color:#64748b;margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:5px}
+.cm-note{font-size:10.5px;color:#92400e;background:#fffbeb;border-radius:10px;padding:7px 9px;margin-top:8px}`;
+document.head.appendChild(st);
+const cm=document.createElement('div');cm.id='dbxCmd';ov.after(cm);
+const btn=document.createElement('button');btn.type='button';btn.dataset.g='cmd';btn.textContent='🎯 القيادة';btn.setAttribute('onclick',"dbxPM('cmd')");tabs.insertBefore(btn,tabs.firstChild);
+let sub='nat',pre=null;
+// ---- data
+function ms(){return PR.map((p,i)=>{const d=p.depts.reduce((a,x)=>a+x.doneCount,0),l=p.depts.reduce((a,x)=>a+x.lagCount,0);return{i,n:p.name,d,l,lag:l/(d+l)*100,depts:p.depts};});}
+const lvl=l=>l>=10?'r':l>=6.5?'y':'g';
+function dirs(){return L(K,[]);}
+function stOf(x){if(x.st==='closed')return['مغلق','#e2e8f0','#334155'];if(x.st==='replied')return['تم الرد','#dcfce7','#166534'];if(Date.now()>x.due)return['متأخر','#fee2e2','#991b1b'];if(x.st==='ack')return['قيد التنفيذ','#dbeafe','#1e40af'];return['جديد','#fef3c7','#92400e'];}
+function wf(){const w=L('dbx_wf',{tx:[],log:[]});const tx=w.tx||[];const by={};tx.forEach(t=>{const a=t.agent||t.proxy;if(a)by[a]=(by[a]||0)+1});return{n:tx.length,br:Object.values(by).filter(v=>v>3).length,wrong:w.wrong||0,log:(w.log||[]).length};}
+function bl(){const b=L('dbx_bl',[]);return{n:b.length,esc:b.filter(r=>!r.responded&&Date.now()>r.created+DAY).length};}
+// ---- renderers
+function head(){return `<div class="cm-sub">${[['nat','🌍 نظرة وطنية'],['perf','📊 الأداء'],['fin','💼 الرقابة المالية'],['dir','📨 التوجيهات']].map(([k,t])=>`<button type="button" class="${sub===k?'on':''}" onclick="dbxCmd.go('${k}')">${t}</button>`).join('')}</div>`;}
+function nat(){const R=ms(),D=R.reduce((a,r)=>a+r.d,0),Lg=R.reduce((a,r)=>a+r.l,0),red=R.filter(r=>r.lag>=10).length,w=wf(),b=bl(),dr=dirs(),open=dr.filter(x=>x.st!=='closed'&&x.st!=='replied'),late=open.filter(x=>Date.now()>x.due).length;
+ return `<div class="cm-k"><div><span>الوزارات والهيئات</span><b>${R.length}</b></div><div><span>معدل الإنجاز الوطني</span><b>${(D/(D+Lg)*100).toFixed(1)}%</b></div><div><span>وزارات بحالة حمراء</span><b style="color:#dc2626">${red}</b></div><div><span>بلاغات لم يُستجب لها 24س</span><b style="color:${b.esc?'#dc2626':'#059669'}">${b.esc}</b></div><div><span>توجيهات مفتوحة / متأخرة</span><b>${open.length} / <span style="display:inline;color:#dc2626;font-size:18px">${late}</span></b></div><div><span>وسطاء مُعلَّمون (بوابة الدوائر)</span><b style="color:${w.br?'#dc2626':'#059669'}">${w.br}</b></div></div>
+ <div class="pmc"><h4>🗺️ خريطة حرارية للوزارات (اضغط وزارة لإصدار توجيه)</h4><div class="cm-heat">${R.map(r=>`<button type="button" class="${lvl(r.lag)}" onclick="dbxCmd.newFor(${r.i})">${esc(short(r.n))}<br>${r.lag.toFixed(1)}% تلكؤ</button>`).join('')}</div><div class="cm-note">🟢 أقل من 6.5% · 🟡 من 6.5 إلى 10% · 🔴 أكثر من 10%. أرقام تجريبية.</div></div>`;}
+function perf(){const R=ms().sort((a,b)=>b.lag-a.lag),w=wf(),mx=R[0].lag||1;
+ const dep=[];R.forEach(r=>r.depts.forEach(d=>dep.push({m:r.n,n:d.name,lag:d.lagCount/(d.doneCount+d.lagCount)*100})));dep.sort((a,b)=>b.lag-a.lag);
+ return `<div class="pmc"><h4>⚠️ الوزارات الأكثر تلكؤاً (الأسوأ أولاً)</h4>${R.slice(0,8).map(r=>`<div class="cm-row"><em>${esc(short(r.n))}</em><span class="cm-bar"><u style="width:${Math.round(r.lag/mx*100)}%"></u></span><b>${r.lag.toFixed(1)}%</b></div>`).join('')}</div>
+ <div class="pmc"><h4>🏢 أكثر 6 دوائر تأخراً</h4>${dep.slice(0,6).map(d=>`<div class="cm-row"><em>${esc(d.n)}<br><small style="color:#64748b">${esc(short(d.m))}</small></em><b>${d.lag.toFixed(1)}%</b></div>`).join('')}</div>
+ <div class="pmc"><h4>🛡️ مؤشرات النزاهة (من بوابة الدوائر)</h4><div class="cm-row"><em>معاملات مسجّلة عبر البوابة</em><b>${w.n}</b></div><div class="cm-row"><em>محاولات فتح فاشلة</em><b>${w.wrong}</b></div><div class="cm-row"><em>سجلات دخول مسجّلة</em><b>${w.log}</b></div><div class="cm-row"><em>وسطاء مُعلَّمون (أكثر من 3 معاملات بالنيابة)</em><b style="color:${w.br?'#dc2626':'#059669'}">${w.br}</b></div><div class="cm-note">القراءة فقط: رئيس الوزراء يرى المؤشرات ولا يعدّل أي معاملة.</div></div>`;}
+// simulated sovereign revenue indicators (deterministic)
+const FIN=[['المنافذ الحدودية',412,398],['الاستيراد والتخليص',655,601],['الجمارك',530,527],['الضرائب',720,655]];
+function fin(){const rows=FIN.map(([n,e,c])=>{const g=(e-c)/e*100;return`<div class="cm-row"><em>${n}<br><small style="color:#64748b">متوقع ${e} مليار · محصّل ${c} مليار</small></em><span class="cm-t" style="background:${g>=8?'#fee2e2':g>=3?'#fef3c7':'#dcfce7'};color:${g>=8?'#991b1b':g>=3?'#92400e':'#166534'}">فجوة ${g.toFixed(1)}%</span><button class="cm-b s" onclick="dbxCmd.newText('استيضاح فجوة تحصيل: ${n}')">توجيه</button></div>`}).join('');
+ return `<div class="pmc"><h4>💼 ملخص الرقابة على الإيرادات السيادية</h4>${rows}<div class="cm-note">⚠️ أرقام محاكاة. التفصيل الكامل (منافذ، استيراد، جمارك، ضرائب، موازنات الوزارات) سيكون في <b>موقع الرقابة المالية المستقل</b> (المرحلة التالية) وتقرأ منه هذه اللوحة فقط. الفجوة مؤشر وليست دليلاً، والحكم لجهات الرقابة والتحقيق.</div></div>`;}
+function dir(){const dr=dirs().slice().reverse(),opts=`<option value="-1">كل الوزارات</option>`+PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ const f=`<div class="pmc"><h4>✍️ توجيه جديد</h4><select class="cm-f" id="cmM">${opts}</select><input class="cm-f" id="cmT" placeholder="عنوان التوجيه"><textarea class="cm-f" id="cmB" rows="3" placeholder="نص التوجيه المطلوب تنفيذه"></textarea><select class="cm-f" id="cmD"><option value="1">مهلة: يوم واحد</option><option value="3" selected>مهلة: 3 أيام</option><option value="7">مهلة: أسبوع</option><option value="30">مهلة: شهر</option></select><button class="cm-b" onclick="dbxCmd.create()">إصدار التوجيه</button><div id="cmMsg"></div></div>`;
+ const list=dr.length?dr.map(x=>{const s=stOf(x);return`<div class="cm-d"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(x.t)}</b><span class="cm-t" style="background:${s[1]};color:${s[2]}">${s[0]}</span></div><div style="color:#475569;margin:4px 0">إلى: ${x.m<0?'كل الوزارات':esc(PR[x.m].name)} · المهلة: ${new Date(x.due).toLocaleDateString('ar-IQ')}</div><div>${esc(x.b)}</div>${x.reply?`<div style="background:#f0fdf4;border-radius:10px;padding:7px;margin-top:6px"><b>رد الوزارة:</b> ${esc(x.reply)}</div>`:''}
+ ${x.st!=='closed'?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${x.st==='replied'?`<button class="cm-b g" onclick="dbxCmd.act('${x.id}','close')">قبول الرد وإغلاق</button><button class="cm-b s" onclick="dbxCmd.act('${x.id}','more')">طلب إيضاح إضافي</button>`:''}${Date.now()>x.due&&x.st!=='replied'?`<button class="cm-b r" onclick="dbxCmd.act('${x.id}','esc')">تصعيد / إحالة لجهة رقابية</button>`:''}<button class="cm-b s" onclick="dbxCmd.act('${x.id}','close0')">إغلاق بسبب</button></div>`:''}
+ <div class="cm-hist">${x.hist.map(h=>'• '+new Date(h[0]).toLocaleString('ar-IQ')+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="cm-note" style="background:#f1f5f9;color:#475569">لا توجد توجيهات بعد.</div>';
+ return f+`<div class="pmc"><h4>📋 سجل التوجيهات والقرارات (لا يُحذف)</h4>${list}</div>`;}
+function render(){cm.innerHTML=head()+({nat,perf,fin,dir}[sub])();if(pre!==null&&sub==='dir'){const m=$('cmM');if(m)m.value=pre.m;if(pre.t&&$('cmT'))$('cmT').value=pre.t;pre=null;}}
+window.dbxCmd={
+ go(k){sub=k;render();},
+ newFor(i){pre={m:i};sub='dir';render();},
+ newText(t){pre={m:-1,t};sub='dir';render();},
+ create(){const t=$('cmT').value.trim(),b=$('cmB').value.trim();if(!t||!b){$('cmMsg').innerHTML='<div class="cm-note">اكتب العنوان والنص.</div>';return;}
+  const a=dirs(),now=Date.now();a.push({id:'D-'+(1000+a.length+1),m:+$('cmM').value,t,b,due:now+(+$('cmD').value)*DAY,st:'new',hist:[[now,'صدر التوجيه من رئاسة الوزراء']]});S(K,a);sub='dir';render();try{minCard()}catch(e){}},
+ act(id,w){const a=dirs(),x=a.find(z=>z.id===id);if(!x)return;const now=Date.now();
+  if(w==='close'){x.st='closed';x.hist.push([now,'قُبل الرد وأُغلق التوجيه'])}
+  else if(w==='more'){const r=prompt('ما الإيضاح المطلوب؟');if(!r)return;x.st='new';x.due=now+3*DAY;x.hist.push([now,'طُلب إيضاح إضافي: '+r])}
+  else if(w==='esc'){const r=prompt('سبب التصعيد / الجهة المحال إليها؟');if(!r)return;x.hist.push([now,'تصعيد وإحالة: '+r])}
+  else if(w==='close0'){const r=prompt('سبب الإغلاق (إلزامي):');if(!r)return;x.st='closed';x.hist.push([now,'أُغلق بسبب: '+r])}
+  S(K,a);render();try{minCard()}catch(e){}}
+};
+// ---- minister side: receive directives & reply
+function minCard(){const ms_=$('screen-ministerial');if(!ms_)return;let c=$('dbxDirMin');const hero=$('dbxMNhero');
+ if(!c){c=document.createElement('section');c.id='dbxDirMin';c.className='clean-card';(hero||ms_.firstChild).after(c);}
+ const sel=$('ministerialMinistrySelect'),i=sel?+sel.value:0;const mine=dirs().filter(x=>(x.m===i||x.m<0)&&x.st!=='closed').slice().reverse();
+ c.innerHTML=`<h3 style="margin:0 0 6px">📨 توجيهات رئاسة الوزراء <small style="color:#64748b">(${mine.length})</small></h3>`+(mine.length?mine.map(x=>{const s=stOf(x);return`<div class="cm-d"><div style="display:flex;justify-content:space-between"><b>${esc(x.t)}</b><span class="cm-t" style="background:${s[1]};color:${s[2]}">${s[0]}</span></div><div style="margin:4px 0">${esc(x.b)}</div><small style="color:#64748b">المهلة: ${new Date(x.due).toLocaleDateString('ar-IQ')}</small>${x.st==='replied'?`<div style="background:#f0fdf4;border-radius:10px;padding:7px;margin-top:6px"><b>ردّكم:</b> ${esc(x.reply)} (بانتظار قبول الرئاسة)</div>`:`<textarea class="cm-f" id="cmR_${x.id}" rows="2" placeholder="ردّ الوزارة الموثّق"></textarea><button class="cm-b" onclick="dbxCmd.reply('${x.id}')">إرسال الرد</button>`}</div>`}).join(''):'<div style="font-size:12px;color:#64748b">لا توجد توجيهات مفتوحة لوزارتك.</div>');}
+window.dbxCmd.reply=function(id){const t=($('cmR_'+id)||{}).value;if(!t||!t.trim())return;const a=dirs(),x=a.find(z=>z.id===id);if(!x)return;x.st='replied';x.reply=t.trim();x.hist.push([Date.now(),'ردّت الوزارة']);S(K,a);minCard();try{if(sub)render()}catch(e){}};
+const sel=$('ministerialMinistrySelect');if(sel)sel.addEventListener('change',()=>setTimeout(minCard,30));
+// ---- wire into panel
+const o=window.dbxPM;
+window.dbxPM=function(g){if(g==='cmd'){o.call(this,'ov');ov.classList.add('pm-off');cm.classList.remove('pm-off');tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g==='cmd'));render();retitle();return;}cm.classList.add('pm-off');const r=o.apply(this,arguments);retitle();return r;};
+function retitle(){const h=document.querySelector('#dbxPMhero h2');if(h)h.textContent='مركز القيادة الوطني';}
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='pm'){dbxPM('cmd');}if(role==='ministerial')minCard();return r;};
+const chips=document.querySelectorAll('.role-chip');if(chips[4])chips[4].textContent='👑 مركز القيادة';
+cm.classList.add('pm-off');minCard();setInterval(()=>{if(!cm.classList.contains('pm-off')&&sub!=='dir'){}},60000);
+}catch(e){console.error('addon29',e)}})();
+</script>
+
 </body>
 </html>
