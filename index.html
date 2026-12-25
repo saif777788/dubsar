@@ -5600,6 +5600,7 @@ const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short'}
 const PH={k:'ph',l:'هاتف المواطن (إلزامي)',t:'tel',req:1},NM={k:'nm',l:'اسم المواطن',t:'text',req:1};
 const MOD={
  tx:{ic:'🎫',t:'المعاملات والحجوزات'},
+ look:{ic:'🔍',t:'استعلام عن مواطن'},
  bill:{ic:'💳',t:'الجباية والتسديد'},
  case:{ic:'⚖️',t:'القضايا والجلسات',item:'دعوى',cit:1,f:[NM,PH,{k:'ty',l:'نوع الدعوى',t:'sel',o:['جنح','تحقيق','جنايات (عدا الجرائم الكبرى)','بداءة','مدنية','أحوال شخصية','تنفيذ']},{k:'pa',l:'الأطراف',t:'text'},{k:'ss',l:'موعد الجلسة',t:'date'}],st:['تسجيل الدعوى','تحديد الجلسة','انعقاد الجلسة','صدور القرار','التبليغ'],ap:3},
  patient:{ic:'🏥',t:'ملف المريض والمواعيد',item:'ملف مريض',cit:1,f:[NM,PH,{k:'cp',l:'الشكوى',t:'text',req:1},{k:'cl',l:'العيادة',t:'sel',o:['الباطنية','الجراحة','الأطفال','النسائية','العظام','الطوارئ','المختبر والأشعة']}],st:['استقبال','فحص','علاج أو إحالة','خروج'],ap:-1},
@@ -5625,7 +5626,7 @@ const MAP=[
  [['complaint'],['permit'],['project']],[['project'],['project'],['project']],
  [['benefit'],['benefit'],['issue']],[['issue'],['project'],['project']]];
 const KIND=[['bill','فاتورة'],['fine','غرامة'],['fee','رسم'],['tax','ضريبة']];
-const modsOf=(m,d)=>['tx'].concat((MAP[m]&&MAP[m][d])||['complaint']);
+const modsOf=(m,d)=>['tx','look'].concat((MAP[m]&&MAP[m][d])||['complaint']);
 /* ---- state ---- */
 let DB=L('dbx_wb',{seq:100,recs:[],bat:[]}),mi=0,di=0,mod='tx',mgr=false,msg='';
 const save=()=>S('dbx_wb',{seq:DB.seq,recs:DB.recs.slice(-600),bat:DB.bat.slice(-120)});
@@ -5672,6 +5673,19 @@ function vRec(){const d=MOD[mod],rs=mine(mod).slice().reverse();
  <div style="color:#475569;margin-top:3px">${Object.entries(r.v).filter(([k])=>k!=='nm'&&r.v[k]).map(([k,v])=>`${esc(((d.f.find(x=>x.k===k)||{}).l)||k)}: ${esc(v)}`).join(' · ')}</div>${stages(r)}
  ${r.done?'':`<div style="display:flex;gap:6px;flex-wrap:wrap">${aprv&&!mgr?'<span class="wn" style="margin:0">⏳ بانتظار اعتماد المدير</span>':`<button class="wb${aprv?' g':''}" onclick="dbxWB.adv('${r.id}')">${aprv?'✔ اعتماد المدير':'← المرحلة التالية'}</button>`}${r.s>0?`<button class="wb s" onclick="dbxWB.back('${r.id}')">↩ إرجاع</button>`:''}<button class="wb r" onclick="dbxWB.rej('${r.id}')">رفض</button></div>`}
  <div class="wh2">${r.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد سجلات بعد.</div>'}`;}
+
+/* citizen data-access lookup: every lookup is logged and the citizen is notified (unless a court/security order delays it) */
+const RS=[['حضوري','مراجعة حضورية للمواطن'],['مستندات','تدقيق مستندات معاملة'],['شكوى','متابعة شكوى'],['قضائي','أمر قضائي أو تحقيقي (يتطلب رقم الأمر)'],['رقابي','تدقيق إداري أو رقابي'],['أخرى','سبب آخر']];
+const ACC=()=>L('dbx_acc',[]),SAVEA=a=>S('dbx_acc',a.slice(-500));
+function vLook(){const all=ACC().filter(a=>a.m===mi&&a.d===di).slice().reverse(),today=ACC().filter(a=>a.m===mi&&a.d===di&&Date.now()-a.t<DAY).length;
+ return `<div class="wc"><b>🔍 استعلام عن بيانات مواطن</b><div class="wn">كل استعلام يُسجَّل بسببه، ويصل <b>المواطن إشعار</b> بمن اطّلع على بياناته ولماذا، ما لم يُؤجَّل بأمر قضائي موثّق. الاستعلام برقم هاتف المواطن فقط.</div>
+ <label>هاتف المواطن *<input id="wl_p" type="tel" placeholder="07XXXXXXXXX"></label>
+ <label>سبب الاطلاع *<select id="wl_r" onchange="dbxWB.lkr()">${RS.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select></label>
+ <label>تفاصيل السبب (10 أحرف على الأقل) *<input id="wl_d"></label>
+ <label id="wl_ow" style="display:none">رقم الأمر القضائي أو الكتاب الرسمي *<input id="wl_o"></label>
+ <label id="wl_dw" style="display:none;font-size:11px"><input id="wl_x" type="checkbox" style="width:auto;margin:0 0 0 6px">تأجيل إشعار المواطن 30 يوماً (بأمر يمنع الإخطار)</label>
+ <button class="wb" onclick="dbxWB.look()">استعلام وتسجيل</button><div class="wh2">استعلامات هذه الدائرة اليوم: <b>${today}</b> ${today>10?'<span style="color:#dc2626">⚠️ مرتفع، رُفع للرقابة</span>':''}</div></div>
+ <div class="wc"><b>📒 سجل الاستعلامات (لا يُحذف)</b>${all.length?all.slice(0,10).map(a=>`<div style="padding:6px 0;border-bottom:1px dashed #e2e8f0"><b>${esc(a.id)}</b> — ${esc(a.ph.slice(0,4))}***${esc(a.ph.slice(-3))} · ${esc(a.rl)} <span class="wt" style="background:${a.sus?'#fee2e2':a.ack?'#dcfce7':a.nf>Date.now()?'#fef3c7':'#e2e8f0'}">${a.sus?'🚩 المواطن أبلغ عنه':a.ack?'المواطن أكّد معرفته':a.nf>Date.now()?'إشعار مؤجّل':'أُشعر المواطن'}</span><div style="color:#64748b;font-size:10.5px">${dt(a.t)} ${tm(a.t)} — ${esc(a.dt)}</div></div>`).join(''):'<div style="color:#64748b">لا توجد استعلامات بعد.</div>'}</div>`;}
 /* bill module */
 const dep=()=>PR[mi].depts[di].name;
 function vBill(){const bs=DB.bat.filter(b=>b.m===mi&&b.d===di).slice().reverse(),all=window.dbxDue.all();
@@ -5688,21 +5702,28 @@ function vBill(){const bs=DB.bat.filter(b=>b.m===mi&&b.d===di).slice().reverse()
  ${b.st==='pend'?(mgr?`<div style="display:flex;gap:6px"><button class="wb g" onclick="dbxWB.appr('${b.id}')">✔ اعتماد ونشر للمواطنين</button><button class="wb r" onclick="dbxWB.brej('${b.id}')">رفض مع سبب</button></div>`:`<div style="display:flex;gap:6px;align-items:center"><span class="wn" style="margin:0">⏳ بانتظار المدير</span><button class="wb s" onclick="dbxWB.brej('${b.id}')">سحب الدفعة</button></div>`):''}
  <div class="wh2">${b.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد دفعات بعد.</div>'}`;}
 function render(){const m=modsOf(mi,di);if(m.indexOf(mod)<0)mod=m[0];window.mi_=mi;
- wb.innerHTML=head()+kpis()+modTabs()+(msg?`<div class="wn k">${msg}</div>`:'')+(mod==='tx'?vTx():mod==='bill'?vBill():vRec());msg='';}
+ wb.innerHTML=head()+kpis()+modTabs()+(msg?`<div class="wn k">${msg}</div>`:'')+(mod==='tx'?vTx():mod==='look'?vLook():mod==='bill'?vBill():vRec());msg='';}
 const LOG=(o,t)=>o.h.push([Date.now(),t]);
 window.dbxWB={
  tab(on){scr.classList.toggle('wb-on',!!on);tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(+b.dataset.w)===(on?1:0)));if(on)render();},
  pick(m,d){mi=m;di=d;mod='tx';render();},mod(x){mod=x;render();},role(m){mgr=m;render();},
+ lkr(){const v=$('wl_r').value,j=v==='قضائي';$('wl_ow').style.display=j?'block':'none';$('wl_dw').style.display=j?'block':'none';},
+ look(){const g=i=>($(i)||{}).value||'',ph=g('wl_p').replace(/\s/g,''),rs=g('wl_r'),dd=g('wl_d').trim(),ow=g('wl_o').trim();let bad='';
+  if(!/^07\d{9}$/.test(ph))bad='رقم الهاتف غير صحيح: الاستعلام برقم هاتف المواطن فقط.';else if(dd.length<10)bad='اكتب سبب الاطلاع بوضوح (10 أحرف على الأقل).';else if(rs==='قضائي'&&!ow)bad='أدخل رقم الأمر القضائي أو الكتاب الرسمي.';
+  if(bad){wb.querySelectorAll('.wn.e').forEach(e=>{if(e.dataset.v)e.remove()});try{window.scrollTo({top:0})}catch(e){}wb.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">'+bad+'</div>');return;}
+  const a=ACC(),dl=rs==='قضائي'&&$('wl_x')&&$('wl_x').checked;
+  const id='A-'+(++DB.seq);a.push({id,m:mi,d:di,ph,rs,rl:(RS.find(x=>x[0]===rs)||[])[1]||rs,dt:dd,ow,t:Date.now(),nf:dl?Date.now()+30*DAY:Date.now(),mn:PR[mi].name,dn:PR[mi].depts[di].name,ack:0,sus:0,exp:0});const f=DB.recs.filter(r=>r.m===mi&&r.d===di&&(r.v||{}).ph===ph&&!r.done).length;a[a.length-1].exp=(f>0&&['حضوري','مستندات','شكوى'].indexOf(rs)>-1)?1:0;SAVEA(a);save();
+  msg='✔ سُجّل الاستعلام '+id+(dl?' (إشعار المواطن مؤجّل بأمر موثّق ويظهر لمركز القيادة للرقابة)':' وأُرسل إشعار إلى المواطن بالسبب')+'. معاملات هذا المواطن في دائرتك: '+f+'.';render();},
  add(){const d=MOD[mod],v={};let bad='';d.f.forEach(x=>{const e=$('wf_'+x.k);v[x.k]=e?e.value.trim():'';if(x.req&&!v[x.k])bad='أكمل الحقول الإلزامية (*).'});
   if(d.cit){if(!/^07\d{9}$/.test((v.ph||'').replace(/\s/g,'')))bad='رقم الهاتف غير صحيح: لا تُسجَّل معاملة بلا هاتف موثّق للمواطن.';else v.ph=v.ph.replace(/\s/g,'');}
-  if(bad){msg='';render();wb.insertAdjacentHTML('afterbegin','<div class="wn e">'+bad+'</div>');return;}
+  if(bad){msg='';wb.querySelectorAll('.wn.e').forEach(e=>{if(e.dataset.v)e.remove()});try{window.scrollTo({top:0})}catch(e){}wb.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">'+bad+'</div>');return;}
   const r={id:'R-'+(++DB.seq),m:mi,d:di,mod,v,s:0,done:0,h:[],sn:d.st,mt:d.t,mn:PR[mi].name,dn:PR[mi].depts[di].name,cit:d.cit?1:0,ap:d.ap};LOG(r,'سُجّل '+d.item+' — '+d.st[0]);DB.recs.push(r);save();msg='✔ سُجّل '+r.id;render();},
  adv(id){const r=DB.recs.find(x=>x.id===id),d=MOD[r.mod];if(d.ap===r.s&&!mgr){msg='';render();return;}
   const was=r.s;r.s++;if(r.s>=d.st.length){r.s=d.st.length-1;r.done=1;LOG(r,(d.ap===was?'اعتمد المدير و':'')+'اكتملت المعاملة')}else LOG(r,(d.ap===was?'اعتمد المدير — ':'')+'انتقلت إلى: '+d.st[r.s]);save();render();},
  back(id){const r=DB.recs.find(x=>x.id===id),t=prompt('سبب الإرجاع (إلزامي):');if(!t)return;r.s=Math.max(0,r.s-1);LOG(r,'أُعيدت إلى '+MOD[r.mod].st[r.s]+' — السبب: '+t);save();render();},
  rej(id){const r=DB.recs.find(x=>x.id===id),t=prompt('سبب الرفض (إلزامي):');if(!t)return;r.done=1;r.rej=1;LOG(r,'رُفضت — السبب: '+t);save();render();},
  upload(){const g=i=>$(i).value,n=Math.min(60,Math.max(5,+g('wb_n')||0)),av=+g('wb_a'),due=g('wb_d'),t=g('wb_t').trim();
-  if(!t||!(av>0)||!due||new Date(due).getTime()<Date.now()-DAY){msg='';render();wb.insertAdjacentHTML('afterbegin','<div class="wn e">أكمل العنوان والمبلغ وتاريخ استحقاق غير سابق.</div>');return;}
+  if(!t||!(av>0)||!due||new Date(due).getTime()<Date.now()-DAY){msg='';wb.querySelectorAll('.wn.e').forEach(e=>{if(e.dataset.v)e.remove()});try{window.scrollTo({top:0})}catch(e){}wb.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">أكمل العنوان والمبلغ وتاريخ استحقاق غير سابق.</div>');return;}
   const id='B-'+(++DB.seq),items=[];let s=DB.seq*7919;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
   for(let i=0;i<n;i++){const am=Math.max(1000,Math.round(av*(.65+rnd()*.7)/500)*500);items.push({ref:'مشترك '+(1000+Math.floor(rnd()*8999))+'-'+(100+i),am,mine:0});}
   if(g('wb_c')&&$('wb_c').checked)items[0]={ref:'مشترك 4471-203',am:items[0].am,mine:1};
@@ -5752,6 +5773,40 @@ setInterval(poll,1500);window.addEventListener('storage',poll);
 const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='citizen')setTimeout(poll,200);return r;};
 setTimeout(poll,800);
 }catch(e){console.error('addon31',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON32: citizen data-access transparency. Every lookup of the citizen by any department is logged; citizen is notified with the reason; can confirm or report. Demo (same phone/browser). */
+(function(){try{
+const $=id=>document.getElementById(id),scr=$('screen-citizen');if(!scr)return;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dg=s=>String(s||'').replace(/\D/g,''),myPh=()=>{const p=L('dbx_phone',{num:'0780 123 4567'});return dg(p&&p.num?p.num:'07801234567')};
+const vis=()=>L('dbx_acc',[]).filter(a=>dg(a.ph)===myPh()&&a.nf<=Date.now());
+const st=document.createElement('style');st.textContent=`#dbxAccC .ac{border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0;background:#fff;font-size:12px}#dbxAccC .ac.n{border-color:#fcd34d;background:#fffbeb}#dbxAccC button{border:0;border-radius:10px;padding:8px 11px;font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer;margin-top:7px;margin-left:6px}`;document.head.appendChild(st);
+let box=null;
+function ensure(){const ap=$('dbxAppsCard');if(!ap)return null;if(box&&box.isConnected)return box;box=document.createElement('div');box.id='dbxAccC';const w=$('dbxWBc'),g=$('dbxGwCard');(w||g)?(w||g).after(box):ap.insertBefore(box,ap.firstChild);return box;}
+function render(){const b=ensure();if(!b)return;const a=vis().slice().reverse(),seen=L('dbx_acc_seen',{});
+ const nw=a.filter(x=>!x.ack&&!x.sus&&!x.exp).length;
+ b.innerHTML=`<div style="font-weight:900;font-size:13px;margin:12px 0 4px">🛡️ من اطّلع على بياناتي <small style="color:#64748b">(${a.length})${nw?` · <span style="color:#b45309">${nw} بانتظار ردّك</span>`:''}</small></div><div style="font-size:10.8px;color:#64748b;margin-bottom:4px">كل مرة تبحث دائرة عن اسمك أو بياناتك، يصلك إشعار بالسبب. إذا لم تعرف السبب، اضغط «لم أطلب شيئاً» ليُحال البلاغ إلى الرقابة.</div>`+
+ (a.length?a.map(x=>`<div class="ac${!x.ack&&!x.sus&&!x.exp?' n':''}"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(x.mn)}</b><small style="color:#64748b">${new Date(x.t).toLocaleString('ar-IQ')}</small></div><div style="color:#475569">${esc(x.dn)}</div>
+ <div style="margin-top:4px"><b>السبب:</b> ${esc(x.rl)} — ${esc(x.dt)}${x.ow?`<br><b>رقم الأمر:</b> ${esc(x.ow)}`:''}</div>
+ ${x.sus?'<div style="margin-top:6px;color:#991b1b;font-weight:800">🚩 أبلغتَ عن هذا الاستعلام. أُحيل للرقابة.</div>':x.ack?'<div style="margin-top:6px;color:#166534;font-weight:800">✔ أكّدتَ معرفتك بالسبب.</div>':x.exp?'<div style="margin-top:6px;color:#475569">متوقع: لديك معاملة مفتوحة في هذه الدائرة.</div>':`<button style="background:#dcfce7;color:#166534" onclick="dbxAcc.ack('${x.id}')">✔ أعرف السبب</button><button style="background:#fee2e2;color:#991b1b" onclick="dbxAcc.sus('${x.id}')">🚩 لم أطلب شيئاً — أبلغ</button>`}</div>`).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px 0">لم يطّلع أحد على بياناتك.</div>');}
+function toast(t){let e=$('dbxAccT');if(!e){e=document.createElement('div');e.id='dbxAccT';e.style.cssText='position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);z-index:9996;max-width:400px;width:calc(100% - 24px);background:#3b0a0a;color:#fff;border:1px solid #f59e0b;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.7;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .45s;cursor:pointer';e.onclick=()=>{e.style.transform='translate(-50%,-160%)'};document.body.appendChild(e);}
+ e.innerHTML=t;requestAnimationFrame(()=>e.style.transform='translate(-50%,0)');clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.transform='translate(-50%,-160%)',9000);}
+function poll(){const a=vis(),sn=L('dbx_acc_seen',null);if(sn===null){const m={};a.forEach(x=>m[x.id]=1);S('dbx_acc_seen',m);render();return;}
+ const act=scr.classList.contains('active');let nn=null;a.forEach(x=>{if(!sn[x.id]&&act){sn[x.id]=1;if(!x.exp)nn=x;}});
+ if(nn){S('dbx_acc_seen',sn);toast('🛡️ <b>جرى الاطلاع على بياناتك</b><br>'+esc(nn.mn)+' — '+esc(nn.dn)+'<br>السبب: '+esc(nn.rl)+'. افتح «أدواتي ← معاملاتي» للرد.');}
+ render();}
+window.dbxAcc={ack(id){const a=L('dbx_acc',[]),x=a.find(z=>z.id===id);if(x){x.ack=1;S('dbx_acc',a);}render();},sus(id){const a=L('dbx_acc',[]),x=a.find(z=>z.id===id);if(x){x.sus=1;S('dbx_acc',a);}render();}};
+setInterval(poll,1500);window.addEventListener('storage',poll);setTimeout(poll,900);
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='citizen')setTimeout(poll,200);return r;};
+/* command center: oversight card */
+function cmCard(){const c=$('dbxCmd');if(!c||c.classList.contains('pm-off')||!/خريطة حرارية/.test(c.innerText)||$('cmAcc'))return;const a=L('dbx_acc',[]);if(!a.length&&!1){}
+ const by={};a.forEach(x=>by[x.mn+' — '+x.dn]=(by[x.mn+' — '+x.dn]||0)+1);const top=Object.entries(by).sort((p,q)=>q[1]-p[1]).slice(0,3),sus=a.filter(x=>x.sus).length,dl=a.filter(x=>x.nf>Date.now()).length,hi=Object.values(by).filter(v=>v>10).length;
+ const d=document.createElement('div');d.className='pmc';d.id='cmAcc';d.innerHTML=`<h4>🛡️ حماية بيانات المواطنين</h4><div class="cm-row"><em>استعلامات عن مواطنين</em><b>${a.length}</b></div><div class="cm-row"><em>بلاغات المواطنين «لم أطلب شيئاً»</em><b style="color:${sus?'#dc2626':'#059669'}">${sus}</b></div><div class="cm-row"><em>إشعارات مؤجّلة بأمر موثّق</em><b>${dl}</b></div><div class="cm-row"><em>دوائر بنمط استعلام مرتفع (أكثر من 10)</em><b style="color:${hi?'#dc2626':'#059669'}">${hi}</b></div>${top.length?'<div style="font-size:10.5px;color:#64748b;margin-top:6px">الأكثر استعلاماً: '+top.map(t=>esc(t[0])+' ('+t[1]+')').join('، ')+'</div>':''}`;c.appendChild(d);}
+new MutationObserver(cmCard).observe(document.body,{childList:true,subtree:true,attributes:false});setInterval(cmCard,1500);
+}catch(e){console.error('addon32',e)}})();
 </script>
 
 </body>
