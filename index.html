@@ -5948,7 +5948,7 @@ const BK=window.dbxBk={
  sim(m,d,w){if(w==='in')post(m,d,'in',5e6,'إيراد خدمات','','SEED');else post(m,d,'out',45e6,'وقود','مورّد الخليج',null);if(window.dbxBank)window.dbxBank('');rerender();},
  pick(v){const[m,d]=v.split(':').map(Number);BK.bm=m;BK.bd=d;if(window.dbxBank)window.dbxBank('');}
 };
-BK.bm=0;BK.bd=0;
+BK.bm=0;BK.bd=0;BK.core={alerts,all,sums,mm,nm,aCard:(x)=>aCard(x,0,0),PR};
 function rerender(){try{if(window.dbxCmd&&$('dbxCmd')&&!$('dbxCmd').classList.contains('pm-off'))dbxCmd.go(window.dbxCmd._s||'bk');}catch(e){}try{fin()}catch(e){}}
 /* ---- PM view ---- */
 function aCard(a,i,pm){const t=sevT(a.sev);return `<div class="cm-d"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(a.ty)}</b><span class="cm-t" style="background:${t[1]};color:${t[2]}">${t[0]}</span></div><div style="color:#475569;margin:3px 0">${esc(nm(a.m,a.d))}</div><div>${esc(a.tx)}</div>
@@ -5972,6 +5972,84 @@ window.dbxBkBank=function(){const m=BK.bm,d=BK.bd,a=acc(m,d),s=sums(a),tx=a.tx.s
 if(window.dbxCmd){const g0=dbxCmd.go;dbxCmd.go=function(k){dbxCmd._s=k;return g0.apply(this,arguments)};}
 fin();setInterval(fin,5000);
 }catch(e){console.error('addon34',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON35: Financial Oversight screen redesign (read-only dashboard). */
+(function(){try{
+const $=id=>document.getElementById(id),sf=$('screen-fin'),BK=window.dbxBk&&window.dbxBk.core,F=window.dbxFz;if(!sf||!BK||!F)return;
+const {alerts,all,sums,mm,nm,PR}=BK;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=document.createElement('style');st.textContent=`
+#dbxFinUI{direction:rtl}
+#dbxFinUI .fx-h{background:linear-gradient(135deg,#06201d 0%,#0b3d38 55%,#145a50 100%);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(6,32,29,.35)}
+#dbxFinUI .fx-h:before{content:"";position:absolute;left:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(212,175,55,.18)}
+#dbxFinUI .fx-t{display:flex;align-items:center;gap:10px;position:relative}#dbxFinUI .fx-t i{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f6e29c,#d4af37);display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;color:#06201d}
+#dbxFinUI .fx-t b{font-size:16px;display:block}#dbxFinUI .fx-t small{color:#a7f3d0;font-size:10.5px}
+#dbxFinUI .fx-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;position:relative}
+#dbxFinUI .fx-k div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 10px}
+#dbxFinUI .fx-k span{display:block;font-size:10.5px;color:#cbd5e1}#dbxFinUI .fx-k b{font-size:17px;color:#fff}#dbxFinUI .fx-k b small{font-size:10px;color:#a7f3d0;font-weight:700}
+#dbxFinUI .fx-ro{display:inline-block;margin-top:10px;font-size:10.5px;background:rgba(212,175,55,.2);color:#f6e29c;border-radius:999px;padding:3px 10px;position:relative}
+#dbxFinUI .fx-tb{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;position:sticky;top:0;background:#f1f5f9;z-index:5;margin:0 -2px}
+#dbxFinUI .fx-tb button{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 13px;font-family:inherit;font-weight:800;font-size:12px;color:#0f2a4a;cursor:pointer;display:flex;gap:5px;align-items:center}
+#dbxFinUI .fx-tb button.on{background:#0b3d38;color:#f6e29c;border-color:#0b3d38}#dbxFinUI .fx-tb em{font-style:normal;background:#dc2626;color:#fff;border-radius:999px;font-size:10px;padding:0 6px;min-width:16px;text-align:center}
+#dbxFinUI .fx-c{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:13px;margin-bottom:11px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+#dbxFinUI .fx-c h4{margin:0 0 10px;font-size:13px;color:#06201d;font-weight:900}
+#dbxFinUI .fx-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
+#dbxFinUI .fx-s{border-radius:16px;padding:11px 8px;text-align:center;border:1px solid transparent}#dbxFinUI .fx-s b{display:block;font-size:20px}#dbxFinUI .fx-s span{font-size:10.5px}
+#dbxFinUI .fx-s.r{background:#fef2f2;color:#991b1b;border-color:#fecaca}#dbxFinUI .fx-s.y{background:#fffbeb;color:#92400e;border-color:#fde68a}#dbxFinUI .fx-s.g{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}#dbxFinUI .fx-s.b{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+#dbxFinUI .fx-bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:11.5px}#dbxFinUI .fx-bar em{flex:0 0 92px;font-style:normal;font-weight:700;color:#334155;line-height:1.35}
+#dbxFinUI .fx-bar u{flex:1;height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;display:block;position:relative}#dbxFinUI .fx-bar u i{position:absolute;right:0;top:0;bottom:0;border-radius:6px}
+#dbxFinUI .fx-bar b{flex:0 0 66px;text-align:left;font-size:10.5px;color:#0f2a4a}
+#dbxFinUI .fx-lg{display:flex;gap:12px;font-size:10.5px;color:#64748b;margin-bottom:6px}#dbxFinUI .fx-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:4px}
+#dbxFinUI .fx-m{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff}
+#dbxFinUI .fx-m>button{width:100%;border:0;background:#fff;padding:11px;font-family:inherit;text-align:right;cursor:pointer;display:block}
+#dbxFinUI .fx-m>button b{display:flex;justify-content:space-between;font-size:12.5px;color:#06201d}
+#dbxFinUI .fx-m .fx-n{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px;font-size:10.5px;color:#64748b;text-align:center}#dbxFinUI .fx-m .fx-n div b{display:block;font-size:12px;color:#0f2a4a}
+#dbxFinUI .fx-d{background:#f8fafc;padding:8px 11px;border-top:1px dashed #e2e8f0;font-size:11.5px}
+#dbxFinUI .fx-al{border-radius:16px;padding:12px;margin-bottom:9px;border:1px solid #e2e8f0;background:#fff;border-right-width:5px}
+#dbxFinUI .fx-al.s3{border-right-color:#dc2626}#dbxFinUI .fx-al.s2{border-right-color:#f59e0b}#dbxFinUI .fx-al.s1{border-right-color:#0ea5e9}
+#dbxFinUI .fx-ch{display:flex;gap:6px;margin-bottom:9px}#dbxFinUI .fx-ch button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}#dbxFinUI .fx-ch button.on{background:#06201d;color:#fff;border-color:#06201d}
+#dbxFinUI .fx-tg{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800}
+#dbxFinUI .fx-nt{font-size:10.8px;color:#92400e;background:#fffbeb;border-radius:12px;padding:8px 10px;line-height:1.7}
+#dbxFinUI .fx-in{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:9px;font-family:inherit;font-size:12px;margin-bottom:9px}`;document.head.appendChild(st);
+const ui=document.createElement('div');ui.id='dbxFinUI';sf.insertBefore(ui,sf.firstChild);
+const old=$('dbxBkFin');if(old)old.style.display='none';
+[...sf.children].forEach(e=>{if(e!==ui&&e.id!=='dbxSpendAcc'&&e.id!=='dbxBkFin'&&e.tagName==='SECTION')e.style.display='none';});
+const sp=$('dbxSpendAcc');
+let tab='ov',flt=0,open=-1,q='';
+function agg(){let I=0,O=0,B=0;const cat={};const ms=PR.map((p,m)=>({m,i:0,o:0,b:0}));all().forEach(a=>{const s=sums(a);I+=s.i;O+=s.o;B+=s.b;const r=ms[a.m];r.i+=s.i;r.o+=s.o;r.b+=s.b;a.tx.filter(x=>x.type==='out').forEach(x=>cat[x.cat]=(cat[x.cat]||0)+x.amt);});return{I,O,B,cat,ms};}
+const act=()=>alerts().filter(x=>!x.dis);
+function hero(g,al){return `<div class="fx-h"><div class="fx-t"><i>💼</i><div><b>الرقابة المالية الوطنية</b><small>الحسابات المصرفية للوزارات والدوائر</small></div></div>
+ <div class="fx-k"><div><span>إجمالي العائد</span><b>${mm(g.I)} <small>د.ع</small></b></div><div><span>إجمالي المصروف</span><b>${mm(g.O)} <small>د.ع</small></b></div><div><span>إجمالي المتبقي</span><b>${mm(g.B)} <small>د.ع</small></b></div><div><span>تنبيهات مفتوحة</span><b style="color:${al.length?'#fca5a5':'#6ee7b7'}">${al.length}</b></div></div>
+ <span class="fx-ro">🔒 قراءة فقط · المصدر: محاكي المصرف · آخر 60 يوماً</span></div>`;}
+function ov(g,al){const d=F.data(),fz=d.ord.filter(o=>o.st==='active').length,bl=d.pay.filter(p=>p.st==='blocked').length,un=al.filter(x=>x.ty==='سحب بلا طلب صرف').length,red=al.filter(x=>x.sev>=3).length,yel=al.filter(x=>x.sev===2).length;
+ const top=g.ms.slice().sort((a,b)=>b.o-a.o).slice(0,6),mx=Math.max.apply(null,top.map(r=>Math.max(r.i,r.o)))||1;
+ const cm={'مشتريات':'#0ea5e9','صيانة':'#f59e0b','وقود':'#dc2626','رواتب':'#059669','أخرى':'#94a3b8'},cs=Object.entries(g.cat).sort((a,b)=>b[1]-a[1]),cx=cs[0]?cs[0][1]:1;
+ return `<div class="fx-g3"><div class="fx-s r"><b>${red}</b><span>تنبيه خطر</span></div><div class="fx-s y"><b>${yel}</b><span>تنبيه متوسط</span></div><div class="fx-s b"><b>${fz}</b><span>أوامر تقييد فعّالة</span></div></div>
+ <div class="fx-g3"><div class="fx-s r"><b>${un}</b><span>سحب بلا طلب</span></div><div class="fx-s y"><b>${bl}</b><span>صرف رفضه المصرف</span></div><div class="fx-s g"><b>${PR.length}</b><span>وزارة وهيئة</span></div></div>
+ <div class="fx-c"><h4>📊 أعلى 6 وزارات صرفاً</h4><div class="fx-lg"><span><i style="background:#059669"></i>العائد</span><span><i style="background:#dc2626"></i>الصرف</span></div>${top.map(r=>`<div class="fx-bar"><em>${esc(PR[r.m].name.replace('وزارة ',''))}</em><u><i style="background:#059669;opacity:.35;width:${Math.round(r.i/mx*100)}%"></i><i style="background:#dc2626;width:${Math.round(r.o/mx*100)}%;height:50%;top:25%"></i></u><b>${mm(r.o)}</b></div>`).join('')}</div>
+ <div class="fx-c"><h4>🧾 الصرف حسب البند</h4>${cs.map(([c,v])=>`<div class="fx-bar"><em>${esc(c)}</em><u><i style="background:${cm[c]||'#94a3b8'};width:${Math.round(v/cx*100)}%"></i></u><b>${mm(v)}</b></div>`).join('')}</div>
+ <div class="fx-c"><h4>🚨 أخطر التنبيهات</h4>${al.slice(0,3).map(a=>BK.aCard(a)).join('')||'<div class="fx-nt" style="background:#ecfdf5;color:#065f46">لا توجد تنبيهات.</div>'}${al.length>3?`<button class="fx-ch" style="border:0;background:none;color:#0b3d38;font-weight:800;font-family:inherit;cursor:pointer" onclick="dbxFinUI.go('al')">عرض كل التنبيهات (${al.length}) ←</button>`:''}</div>`;}
+function alt(al){const l=al.filter(x=>!flt||(flt===3?x.sev>=3:x.sev===flt));
+ return `<div class="fx-ch">${[[0,'الكل'],[3,'خطر'],[2,'متوسط'],[1,'تنبيه']].map(([k,t])=>`<button class="${flt===k?'on':''}" onclick="dbxFinUI.flt(${k})">${t}</button>`).join('')}</div><div class="fx-nt" style="margin-bottom:9px">التنبيه مؤشر وليس دليلاً. القرار بالتقييد أو الإحالة لرئيس الوزراء وجهات الرقابة.</div>${l.map(a=>BK.aCard(a)).join('')||'<div class="fx-nt" style="background:#ecfdf5;color:#065f46">لا توجد تنبيهات بهذا التصنيف.</div>'}`;}
+function accs(g){const ms=g.ms.filter(r=>!q||PR[r.m].name.indexOf(q)>-1||PR[r.m].depts.some(d=>d.name.indexOf(q)>-1)),als=alerts().filter(x=>!x.dis);
+ return `<input class="fx-in" placeholder="🔍 ابحث عن وزارة أو دائرة" value="${esc(q)}" oninput="dbxFinUI.q(this.value)">`+ms.map(r=>{const n=als.filter(x=>x.m===r.m).length,pct=r.i?Math.min(100,Math.round(r.o/r.i*100)):0;
+ return `<div class="fx-m"><button onclick="dbxFinUI.open(${r.m})"><b><span>${esc(PR[r.m].name)}</span>${n?`<span class="fx-tg" style="background:#fee2e2;color:#991b1b">${n} تنبيه</span>`:'<span class="fx-tg" style="background:#dcfce7;color:#166534">سليم</span>'}</b>
+ <div class="fx-n"><div>العائد<b>${mm(r.i)}</b></div><div>الصرف<b>${mm(r.o)}</b></div><div>المتبقي<b>${mm(r.b)}</b></div></div><div class="fx-bar" style="margin:8px 0 0"><u><i style="background:${pct>110?'#dc2626':pct>90?'#f59e0b':'#059669'};width:${Math.min(100,pct)}%"></i></u><b style="flex:0 0 40px">${pct}%</b></div></button>
+ ${open===r.m?`<div class="fx-d">${all().filter(a=>a.m===r.m).map(a=>{const s=sums(a),dn=als.filter(x=>x.m===a.m&&x.d===a.d).length;return `<div style="padding:7px 0;border-bottom:1px dashed #e2e8f0"><b>${esc(PR[a.m].depts[a.d].name)}</b>${dn?` <span class="fx-tg" style="background:#fee2e2;color:#991b1b">${dn}</span>`:''}<div style="display:flex;justify-content:space-between;color:#475569;margin-top:3px"><span>عائد ${mm(s.i)}</span><span>صرف ${mm(s.o)}</span><span>متبقٍ ${mm(s.b)}</span></div></div>`}).join('')}</div>`:''}</div>`}).join('');}
+function frz(){const d=F.data(),a=d.ord.slice().reverse().slice(0,8),b=d.pay.filter(p=>p.st==='blocked').slice(-6).reverse();
+ return `<div class="fx-nt" style="margin-bottom:10px">التقييد يشمل المشتريات والصيانة والوقود فقط. يصدره رئيس الوزراء وينفذه المصرف.</div><div class="fx-c"><h4>🧊 أوامر التقييد</h4>${a.length?a.map(o=>`<div style="padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:12px"><b>${o.id}</b> — ${esc(nm(o.m,o.d<0?0:o.d)).split(' — ')[0]}${o.d<0?' (كل الدوائر)':' — '+esc(PR[o.m].depts[o.d].name)} <span class="fx-tg" style="background:${o.st==='active'?'#fee2e2':'#e2e8f0'};color:${o.st==='active'?'#991b1b':'#334155'}">${o.st==='active'?'فعّال':o.st==='lifted'?'رُفع':'انتهى'}</span><div style="color:#475569">${o.cats.join('، ')} — ${esc(o.reason)}</div></div>`).join(''):'<div style="color:#64748b;font-size:12px">لا توجد أوامر.</div>'}</div>
+ <div class="fx-c"><h4>⛔ صرف رفضه المصرف</h4>${b.length?b.map(p=>`<div style="padding:6px 0;border-bottom:1px dashed #e2e8f0;font-size:12px"><b>${p.id}</b> — ${mm(p.amt)} د.ع (${esc(p.cat)}) · ${esc(nm(p.m,p.d))}</div>`).join(''):'<div style="color:#64748b;font-size:12px">لا توجد محاولات مرفوضة.</div>'}</div>`;}
+function render(){const g=agg(),al=act();if(sp&&sp.parentNode!==sf){sp.style.display='none';sf.appendChild(sp);}
+ ui.innerHTML=hero(g,al)+`<div class="fx-tb">${[['ov','📊 نظرة عامة'],['al','🚨 التنبيهات'+(al.length?`<em>${al.length}</em>`:'')],['ac','🏦 الحسابات'],['sp','🧾 الصرفيات'],['fz','🧊 التقييد']].map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="dbxFinUI.go('${k}')">${t}</button>`).join('')}</div><div id="fxPane">${tab==='ov'?ov(g,al):tab==='al'?alt(al):tab==='ac'?accs(g):tab==='fz'?frz():''}</div>`;
+ if(tab==='sp'&&sp){sp.style.display='';$('fxPane').appendChild(sp);}else if(sp){sp.style.display='none';}}
+window.dbxFinUI={go(k){tab=k;render();try{window.scrollTo({top:0})}catch(e){}},flt(k){flt=k;render();},open(m){open=open===m?-1:m;render();},q(v){q=v;const pos=document.activeElement&&document.activeElement.selectionStart;render();const i=ui.querySelector('.fx-in');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}};
+if(sp)sp.style.display='none';
+render();
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='fin')render();return r;};
+setInterval(()=>{if(sf.classList.contains('active')&&tab!=='sp'&&!(document.activeElement&&document.activeElement.tagName==='INPUT'))render();},6000);
+}catch(e){console.error('addon35',e)}})();
 </script>
 
 </body>
