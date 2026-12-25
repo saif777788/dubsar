@@ -5537,7 +5537,7 @@ function stOf(x){if(x.st==='closed')return['مغلق','#e2e8f0','#334155'];if(x.
 function wf(){const w=L('dbx_wf',{tx:[],log:[]});const tx=w.tx||[];const by={};tx.forEach(t=>{const a=t.agent||t.proxy;if(a)by[a]=(by[a]||0)+1});return{n:tx.length,br:Object.values(by).filter(v=>v>3).length,wrong:w.wrong||0,log:(w.log||[]).length};}
 function bl(){const b=L('dbx_bl',[]);return{n:b.length,esc:b.filter(r=>!r.responded&&Date.now()>r.created+DAY).length};}
 // ---- renderers
-function head(){return `<div class="cm-sub">${[['nat','🌍 نظرة وطنية'],['perf','📊 الأداء'],['fin','💼 الرقابة المالية'],['dir','📨 التوجيهات']].map(([k,t])=>`<button type="button" class="${sub===k?'on':''}" onclick="dbxCmd.go('${k}')">${t}</button>`).join('')}</div>`;}
+function head(){return `<div class="cm-sub">${[['nat','🌍 نظرة وطنية'],['perf','📊 الأداء'],['fin','💼 الرقابة المالية'],['dir','📨 التوجيهات'],['bk','🏦 الحسابات والتنبيهات'],['fz','🧊 التقييد المالي']].map(([k,t])=>`<button type="button" class="${sub===k?'on':''}" onclick="dbxCmd.go('${k}')">${t}</button>`).join('')}</div>`;}
 function nat(){const R=ms(),D=R.reduce((a,r)=>a+r.d,0),Lg=R.reduce((a,r)=>a+r.l,0),red=R.filter(r=>r.lag>=10).length,w=wf(),b=bl(),dr=dirs(),open=dr.filter(x=>x.st!=='closed'&&x.st!=='replied'),late=open.filter(x=>Date.now()>x.due).length;
  return `<div class="cm-k"><div><span>الوزارات والهيئات</span><b>${R.length}</b></div><div><span>معدل الإنجاز الوطني</span><b>${(D/(D+Lg)*100).toFixed(1)}%</b></div><div><span>وزارات بحالة حمراء</span><b style="color:#dc2626">${red}</b></div><div><span>بلاغات لم يُستجب لها 24س</span><b style="color:${b.esc?'#dc2626':'#059669'}">${b.esc}</b></div><div><span>توجيهات مفتوحة / متأخرة</span><b>${open.length} / <span style="display:inline;color:#dc2626;font-size:18px">${late}</span></b></div><div><span>وسطاء مُعلَّمون (بوابة الدوائر)</span><b style="color:${w.br?'#dc2626':'#059669'}">${w.br}</b></div></div>
  <div class="pmc"><h4>🗺️ خريطة حرارية للوزارات (اضغط وزارة لإصدار توجيه)</h4><div class="cm-heat">${R.map(r=>`<button type="button" class="${lvl(r.lag)}" onclick="dbxCmd.newFor(${r.i})">${esc(short(r.n))}<br>${r.lag.toFixed(1)}% تلكؤ</button>`).join('')}</div><div class="cm-note">🟢 أقل من 6.5% · 🟡 من 6.5 إلى 10% · 🔴 أكثر من 10%. أرقام تجريبية.</div></div>`;}
@@ -5556,9 +5556,11 @@ function dir(){const dr=dirs().slice().reverse(),opts=`<option value="-1">كل �
  ${x.st!=='closed'?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${x.st==='replied'?`<button class="cm-b g" onclick="dbxCmd.act('${x.id}','close')">قبول الرد وإغلاق</button><button class="cm-b s" onclick="dbxCmd.act('${x.id}','more')">طلب إيضاح إضافي</button>`:''}${Date.now()>x.due&&x.st!=='replied'?`<button class="cm-b r" onclick="dbxCmd.act('${x.id}','esc')">تصعيد / إحالة لجهة رقابية</button>`:''}<button class="cm-b s" onclick="dbxCmd.act('${x.id}','close0')">إغلاق بسبب</button></div>`:''}
  <div class="cm-hist">${x.hist.map(h=>'• '+new Date(h[0]).toLocaleString('ar-IQ')+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="cm-note" style="background:#f1f5f9;color:#475569">لا توجد توجيهات بعد.</div>';
  return f+`<div class="pmc"><h4>📋 سجل التوجيهات والقرارات (لا يُحذف)</h4>${list}</div>`;}
-function render(){cm.innerHTML=head()+({nat,perf,fin,dir}[sub])();if(pre!==null&&sub==='dir'){const m=$('cmM');if(m)m.value=pre.m;if(pre.t&&$('cmT'))$('cmT').value=pre.t;pre=null;}}
+function fz(){return window.dbxFzPM?window.dbxFzPM():''}
+function bk(){return window.dbxBkPM?window.dbxBkPM():''}
+function render(){cm.innerHTML=head()+({nat,perf,fin,dir,fz,bk}[sub])()+(sub==='nat'&&window.dbxBkNat?window.dbxBkNat():'');if(pre!==null&&sub==='dir'){const m=$('cmM');if(m)m.value=pre.m;if(pre.t&&$('cmT'))$('cmT').value=pre.t;pre=null;}}
 window.dbxCmd={
- go(k){sub=k;render();},
+ go(k){sub=k;render();},_s:'bk',
  newFor(i){pre={m:i};sub='dir';render();},
  newText(t){pre={m:-1,t};sub='dir';render();},
  create(){const t=$('cmT').value.trim(),b=$('cmB').value.trim();if(!t||!b){$('cmMsg').innerHTML='<div class="cm-note">اكتب العنوان والنص.</div>';return;}
@@ -5601,6 +5603,7 @@ const PH={k:'ph',l:'هاتف المواطن (إلزامي)',t:'tel',req:1},NM={k
 const MOD={
  tx:{ic:'🎫',t:'المعاملات والحجوزات'},
  look:{ic:'🔍',t:'استعلام عن مواطن'},
+ fin:{ic:'💸',t:'طلبات الصرف'},
  bill:{ic:'💳',t:'الجباية والتسديد'},
  case:{ic:'⚖️',t:'القضايا والجلسات',item:'دعوى',cit:1,f:[NM,PH,{k:'ty',l:'نوع الدعوى',t:'sel',o:['جنح','تحقيق','جنايات (عدا الجرائم الكبرى)','بداءة','مدنية','أحوال شخصية','تنفيذ']},{k:'pa',l:'الأطراف',t:'text'},{k:'ss',l:'موعد الجلسة',t:'date'}],st:['تسجيل الدعوى','تحديد الجلسة','انعقاد الجلسة','صدور القرار','التبليغ'],ap:3},
  patient:{ic:'🏥',t:'ملف المريض والمواعيد',item:'ملف مريض',cit:1,f:[NM,PH,{k:'cp',l:'الشكوى',t:'text',req:1},{k:'cl',l:'العيادة',t:'sel',o:['الباطنية','الجراحة','الأطفال','النسائية','العظام','الطوارئ','المختبر والأشعة']}],st:['استقبال','فحص','علاج أو إحالة','خروج'],ap:-1},
@@ -5626,7 +5629,7 @@ const MAP=[
  [['complaint'],['permit'],['project']],[['project'],['project'],['project']],
  [['benefit'],['benefit'],['issue']],[['issue'],['project'],['project']]];
 const KIND=[['bill','فاتورة'],['fine','غرامة'],['fee','رسم'],['tax','ضريبة']];
-const modsOf=(m,d)=>['tx','look'].concat((MAP[m]&&MAP[m][d])||['complaint']);
+const modsOf=(m,d)=>['tx','fin','look'].concat((MAP[m]&&MAP[m][d])||['complaint']);
 /* ---- state ---- */
 let DB=L('dbx_wb',{seq:100,recs:[],bat:[]}),mi=0,di=0,mod='tx',mgr=false,msg='';
 const save=()=>S('dbx_wb',{seq:DB.seq,recs:DB.recs.slice(-600),bat:DB.bat.slice(-120)});
@@ -5686,6 +5689,16 @@ function vLook(){const all=ACC().filter(a=>a.m===mi&&a.d===di).slice().reverse()
  <label id="wl_dw" style="display:none;font-size:11px"><input id="wl_x" type="checkbox" style="width:auto;margin:0 0 0 6px">تأجيل إشعار المواطن 30 يوماً (بأمر يمنع الإخطار)</label>
  <button class="wb" onclick="dbxWB.look()">استعلام وتسجيل</button><div class="wh2">استعلامات هذه الدائرة اليوم: <b>${today}</b> ${today>10?'<span style="color:#dc2626">⚠️ مرتفع، رُفع للرقابة</span>':''}</div></div>
  <div class="wc"><b>📒 سجل الاستعلامات (لا يُحذف)</b>${all.length?all.slice(0,10).map(a=>`<div style="padding:6px 0;border-bottom:1px dashed #e2e8f0"><b>${esc(a.id)}</b> — ${esc(a.ph.slice(0,4))}***${esc(a.ph.slice(-3))} · ${esc(a.rl)} <span class="wt" style="background:${a.sus?'#fee2e2':a.ack?'#dcfce7':a.nf>Date.now()?'#fef3c7':'#e2e8f0'}">${a.sus?'🚩 المواطن أبلغ عنه':a.ack?'المواطن أكّد معرفته':a.nf>Date.now()?'إشعار مؤجّل':'أُشعر المواطن'}</span><div style="color:#64748b;font-size:10.5px">${dt(a.t)} ${tm(a.t)} — ${esc(a.dt)}</div></div>`).join(''):'<div style="color:#64748b">لا توجد استعلامات بعد.</div>'}</div>`;}
+
+/* spending requests: employee drafts, manager approves and sends to the bank; bank enforces PM restriction */
+function vFin(){const F=window.dbxFz,x=F.data(),act=F.activeFor(mi,di),rs=x.pay.filter(p=>p.m===mi&&p.d===di).slice().reverse();
+ const ban=act.length?act.map(o=>`<div class="wn e">⛔ <b>التقييد المالي ${o.id}</b> بأمر رئاسة الوزراء على: ${o.cats.join('، ')}<br>السبب: ${esc(o.reason)}<br>ينتهي: ${new Date(o.exp).toLocaleString('ar-IQ')}<br>${mgr?`<button class="wb s" style="margin-top:6px" onclick="dbxWB.obj('${o.id}')">تقديم اعتراض</button>`:'<small>الاعتراض من صلاحية المدير.</small>'}</div>`).join(''):'<div class="wn k">لا يوجد تقييد مالي على هذه الدائرة.</div>';
+ return ban+`<div class="wc"><b>➕ طلب صرف جديد</b><label>بند الصرف<select id="wp_c">${F.ALLC.map(c=>`<option>${c}</option>`).join('')}</select></label><label>المبلغ (د.ع) *<input id="wp_a" type="number"></label><label>التفاصيل (المورّد/المستند) *<input id="wp_d"></label><button class="wb" onclick="dbxWB.padd()">تسجيل الطلب</button></div>
+ ${rs.length?rs.map(p=>{const tg={draft:['بانتظار اعتماد المدير','#fef3c7'],sent:['عند المصرف','#dbeafe'],paid:['نُفّذ','#dcfce7'],blocked:['رفضه المصرف: مقيّد','#fee2e2'],cancel:['ملغى','#e2e8f0']}[p.st];
+ return `<div class="wc"><div style="display:flex;justify-content:space-between"><b>${p.id} — ${M(p.amt)} د.ع</b><span class="wt" style="background:${tg[1]}">${tg[0]}</span></div><div style="color:#475569;margin:3px 0">${esc(p.cat)} — ${esc(p.ds)}</div>
+ ${p.st==='draft'?(mgr?`<button class="wb g" onclick="dbxWB.psend('${p.id}')">✔ اعتماد وإرسال للمصرف</button> `:'<span class="wn" style="margin:0">⏳ بانتظار المدير</span> ')+`<button class="wb s" onclick="dbxWB.pcan('${p.id}')">إلغاء</button>`:''}
+ ${p.st==='blocked'?'<div class="wn e">رفض المصرف الصرف لوجود تقييد من رئاسة الوزراء. يمكن إلغاء الطلب أو انتظار انتهاء الأمر.</div><button class="wb s" onclick="dbxWB.pcan(\''+p.id+'\')">إلغاء الطلب</button>':''}
+ <div class="wh2">${p.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):''}`;}
 /* bill module */
 const dep=()=>PR[mi].depts[di].name;
 function vBill(){const bs=DB.bat.filter(b=>b.m===mi&&b.d===di).slice().reverse(),all=window.dbxDue.all();
@@ -5702,11 +5715,16 @@ function vBill(){const bs=DB.bat.filter(b=>b.m===mi&&b.d===di).slice().reverse()
  ${b.st==='pend'?(mgr?`<div style="display:flex;gap:6px"><button class="wb g" onclick="dbxWB.appr('${b.id}')">✔ اعتماد ونشر للمواطنين</button><button class="wb r" onclick="dbxWB.brej('${b.id}')">رفض مع سبب</button></div>`:`<div style="display:flex;gap:6px;align-items:center"><span class="wn" style="margin:0">⏳ بانتظار المدير</span><button class="wb s" onclick="dbxWB.brej('${b.id}')">سحب الدفعة</button></div>`):''}
  <div class="wh2">${b.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد دفعات بعد.</div>'}`;}
 function render(){const m=modsOf(mi,di);if(m.indexOf(mod)<0)mod=m[0];window.mi_=mi;
- wb.innerHTML=head()+kpis()+modTabs()+(msg?`<div class="wn k">${msg}</div>`:'')+(mod==='tx'?vTx():mod==='look'?vLook():mod==='bill'?vBill():vRec());msg='';}
+ wb.innerHTML=head()+kpis()+modTabs()+(msg?`<div class="wn k">${msg}</div>`:'')+(mod==='tx'?vTx():mod==='fin'?vFin():mod==='look'?vLook():mod==='bill'?vBill():vRec());msg='';}
 const LOG=(o,t)=>o.h.push([Date.now(),t]);
 window.dbxWB={
  tab(on){scr.classList.toggle('wb-on',!!on);tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(+b.dataset.w)===(on?1:0)));if(on)render();},
  pick(m,d){mi=m;di=d;mod='tx';render();},mod(x){mod=x;render();},role(m){mgr=m;render();},
+ padd(){const c=$('wp_c').value,a=+$('wp_a').value,d=$('wp_d').value.trim();if(!(a>0)||d.length<3){wb.querySelectorAll('.wn.e[data-v]').forEach(e=>e.remove());wb.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">أدخل مبلغاً صحيحاً وتفاصيل الطلب.</div>');return;}
+  window.dbxFz.pay.add({m:mi,d:di,cat:c,amt:a,ds:d});const o=window.dbxFz.active(mi,di,c);msg=o?'⚠️ سُجّل الطلب، لكن هذا البند مقيّد بأمر '+o.id+' وسيرفضه المصرف.':'✔ سُجّل طلب الصرف بانتظار اعتماد المدير.';render();},
+ psend(id){if(!mgr)return;window.dbxFz.pay.send(id);msg='✔ أُرسل إلى المصرف للتنفيذ.';render();},
+ pcan(id){const t=prompt('سبب الإلغاء:');if(!t)return;window.dbxFz.pay.cancel(id,t);render();},
+ obj(id){const t=prompt('نص الاعتراض (سبب الحاجة للصرف):');if(!t||t.length<5)return;window.dbxFz.objection(id,t);msg='✔ أُرسل اعتراضك إلى رئاسة الوزراء.';render();},
  lkr(){const v=$('wl_r').value,j=v==='قضائي';$('wl_ow').style.display=j?'block':'none';$('wl_dw').style.display=j?'block':'none';},
  look(){const g=i=>($(i)||{}).value||'',ph=g('wl_p').replace(/\s/g,''),rs=g('wl_r'),dd=g('wl_d').trim(),ow=g('wl_o').trim();let bad='';
   if(!/^07\d{9}$/.test(ph))bad='رقم الهاتف غير صحيح: الاستعلام برقم هاتف المواطن فقط.';else if(dd.length<10)bad='اكتب سبب الاطلاع بوضوح (10 أحرف على الأقل).';else if(rs==='قضائي'&&!ow)bad='أدخل رقم الأمر القضائي أو الكتاب الرسمي.';
@@ -5807,6 +5825,153 @@ function cmCard(){const c=$('dbxCmd');if(!c||c.classList.contains('pm-off')||!/�
  const d=document.createElement('div');d.className='pmc';d.id='cmAcc';d.innerHTML=`<h4>🛡️ حماية بيانات المواطنين</h4><div class="cm-row"><em>استعلامات عن مواطنين</em><b>${a.length}</b></div><div class="cm-row"><em>بلاغات المواطنين «لم أطلب شيئاً»</em><b style="color:${sus?'#dc2626':'#059669'}">${sus}</b></div><div class="cm-row"><em>إشعارات مؤجّلة بأمر موثّق</em><b>${dl}</b></div><div class="cm-row"><em>دوائر بنمط استعلام مرتفع (أكثر من 10)</em><b style="color:${hi?'#dc2626':'#059669'}">${hi}</b></div>${top.length?'<div style="font-size:10.5px;color:#64748b;margin-top:6px">الأكثر استعلاماً: '+top.map(t=>esc(t[0])+' ('+t[1]+')').join('، ')+'</div>':''}`;c.appendChild(d);}
 new MutationObserver(cmCard).observe(document.body,{childList:true,subtree:true,attributes:false});setInterval(cmCard,1500);
 }catch(e){console.error('addon32',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON33: financial restriction (operational spending only: purchases / maintenance / fuel) ordered by the PM, enforced at the bank interface. SIMULATION: real enforcement happens at the treasury/banks through official channels. */
+(function(){try{
+const $=id=>document.getElementById(id),PR=ministerialProfiles;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=n=>Math.round(n).toLocaleString('en-US'),H=36e5;
+const CATS=['مشتريات','صيانة','وقود'],ALLC=['مشتريات','صيانة','وقود','رواتب','أدوية ومستلزمات طبية','طوارئ','أخرى'];
+const K='dbx_fz',DBF=()=>L(K,{seq:500,ord:[],pay:[]}),SV=d=>S(K,{seq:d.seq,ord:d.ord.slice(-200),pay:d.pay.slice(-400)});
+const nm=(m,d)=>PR[m].name+(d>=0?' — '+PR[m].depts[d].name:' (كل الدوائر)');
+const fmt=t=>new Date(t).toLocaleString('ar-IQ',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function sync(d){let ch=0;d.ord.forEach(o=>{if(o.st==='active'&&Date.now()>=o.exp){o.st='expired';o.h.push([Date.now(),'انتهت المدة تلقائياً وعاد الصرف']);ch=1}});if(ch)SV(d);return d;}
+const api=window.dbxFz={
+ CATS,ALLC,
+ data:()=>sync(DBF()),
+ active(m,d,cat){return sync(DBF()).ord.find(o=>o.st==='active'&&o.m===m&&(o.d<0||o.d===d)&&o.cats.indexOf(cat)>-1)||null;},
+ activeFor(m,d){return sync(DBF()).ord.filter(o=>o.st==='active'&&o.m===m&&(o.d<0||o.d===d));},
+ freeze(p){const x=DBF();const o={id:'FZ-'+(++x.seq),m:p.m,d:p.d,cats:p.cats,reason:p.reason,t:Date.now(),exp:Date.now()+p.hours*H,st:'active',obj:[],h:[[Date.now(),'أصدر رئيس الوزراء أمر تقييد الصرف على: '+p.cats.join('، ')+' — السبب: '+p.reason]]};x.ord.push(o);SV(x);return o;},
+ lift(id,r){const x=DBF(),o=x.ord.find(z=>z.id===id);if(!o||o.st!=='active')return;o.st='lifted';o.h.push([Date.now(),'رُفع التقييد — '+r]);SV(x);},
+ extend(id,hours){const x=DBF(),o=x.ord.find(z=>z.id===id);if(!o||o.st!=='active')return;o.exp+=hours*H;o.h.push([Date.now(),'مُدِّد التقييد '+hours+' ساعة']);SV(x);},
+ objection(id,t){const x=DBF(),o=x.ord.find(z=>z.id===id);if(!o)return;o.obj.push({t:Date.now(),tx:t});o.h.push([Date.now(),'اعتراض من الدائرة: '+t]);SV(x);},
+ pay:{
+  add(p){const x=DBF(),r={id:'PY-'+(++x.seq),m:p.m,d:p.d,cat:p.cat,amt:p.amt,ds:p.ds,st:'draft',t:Date.now(),h:[[Date.now(),'أنشأ الموظف طلب الصرف']]};x.pay.push(r);SV(x);return r;},
+  send(id){const x=DBF(),r=x.pay.find(z=>z.id===id);if(!r||r.st!=='draft')return;r.st='sent';r.h.push([Date.now(),'اعتمد مدير الدائرة وأُرسل إلى المصرف']);SV(x);},
+  cancel(id,t){const x=DBF(),r=x.pay.find(z=>z.id===id);if(!r||(r.st!=='draft'&&r.st!=='blocked'))return;r.st='cancel';r.h.push([Date.now(),'أُلغي — '+t]);SV(x);},
+  bank(id){const x=sync(DBF()),r=x.pay.find(z=>z.id===id);if(!r||r.st!=='sent')return null;const o=x.ord.find(z=>z.st==='active'&&z.m===r.m&&(z.d<0||z.d===r.d)&&z.cats.indexOf(r.cat)>-1);
+   if(o){r.st='blocked';r.ord=o.id;r.h.push([Date.now(),'⛔ رفضه المصرف: الحساب مقيّد بأمر '+o.id+' ('+r.cat+')']);SV(x);return{ok:0,o};}
+   r.st='paid';r.h.push([Date.now(),'✔ نفّذ المصرف الصرف']);SV(x);return{ok:1};}}
+};
+/* ---------- PM sub-tab (inside the command center) ---------- */
+window.dbxFzPM=function(){const x=api.data(),act=x.ord.filter(o=>o.st==='active').slice().reverse(),old=x.ord.filter(o=>o.st!=='active').slice(-5).reverse();
+ const ms='<option value="-1:-1">اختر وزارة…</option>'+PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ const blocked=x.pay.filter(p=>p.st==='blocked').length,objs=x.ord.filter(o=>o.st==='active'&&o.obj.length).length;
+ return `<div class="cm-k"><div><span>أوامر تقييد فعّالة</span><b>${act.length}</b></div><div><span>صرف رُفض في المصرف</span><b style="color:${blocked?'#dc2626':'#059669'}">${blocked}</b></div></div>
+ <div class="pmc"><h4>🧊 تقييد صرف دائرة أو وزارة</h4><div class="cm-note" style="margin:0 0 8px">يشمل التقييد <b>المشتريات والصيانة والوقود فقط</b>. الرواتب والأدوية والطوارئ لا تتأثر. المصرف يرفض أي صرف على هذه البنود فور صدور الأمر.</div>
+ <select class="cm-f" id="fzM" onchange="dbxFzPMd()">${ms}</select><select class="cm-f" id="fzD"><option value="-1">كل دوائر الوزارة</option></select>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:2px 0 8px">${CATS.map(c=>`<label><input type="checkbox" class="fzC" value="${c}" checked style="width:auto;margin-left:4px">${c}</label>`).join('')}</div>
+ <textarea class="cm-f" id="fzR" rows="2" placeholder="سبب التقييد (إلزامي، 10 أحرف على الأقل)"></textarea>
+ <select class="cm-f" id="fzH"><option value="24">المدة: 24 ساعة</option><option value="72" selected>المدة: 72 ساعة</option><option value="168">المدة: 7 أيام</option></select>
+ <button class="cm-b r" onclick="dbxFzGo()">🧊 تقييد الصرف الآن</button><div id="fzMsg"></div></div>
+ <div class="pmc"><h4>🔒 الأوامر الفعّالة (${act.length})</h4>${act.length?act.map(o=>`<div class="cm-d"><div style="display:flex;justify-content:space-between"><b>${o.id} — ${esc(nm(o.m,o.d))}</b><span class="cm-t" style="background:#fee2e2;color:#991b1b">فعّال</span></div><div style="margin:4px 0">البنود: ${o.cats.join('، ')} · ينتهي ${fmt(o.exp)}</div><div>السبب: ${esc(o.reason)}</div>${o.obj.length?`<div style="background:#fffbeb;border-radius:10px;padding:7px;margin-top:6px"><b>اعتراض الدائرة:</b> ${esc(o.obj[o.obj.length-1].tx)}</div>`:''}
+ <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="cm-b g" onclick="dbxFzLift('${o.id}')">رفع التقييد</button><button class="cm-b s" onclick="dbxFz.extend('${o.id}',72);dbxCmd.go('fz')">تمديد 72 ساعة</button></div><div class="cm-hist">${o.h.map(h=>'• '+fmt(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`).join(''):'<div class="cm-note" style="background:#f1f5f9;color:#475569">لا توجد أوامر فعّالة.</div>'}</div>
+ ${old.length?`<div class="pmc"><h4>📋 آخر الأوامر المنتهية</h4>${old.map(o=>`<div class="cm-row"><em>${o.id} — ${esc(nm(o.m,o.d))}</em><b>${o.st==='lifted'?'رُفع':'انتهى'}</b></div>`).join('')}</div>`:''}`;};
+window.dbxFzPMd=function(){const m=+$('fzM').value;$('fzD').innerHTML='<option value="-1">كل دوائر الوزارة</option>'+(m>=0?PR[m].depts.map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join(''):'');};
+window.dbxFzGo=function(){const m=+$('fzM').value,d=+$('fzD').value,cats=[...document.querySelectorAll('.fzC:checked')].map(e=>e.value),r=$('fzR').value.trim(),msg=$('fzMsg');
+ let bad='';if(!(m>=0))bad='اختر وزارة.';else if(!cats.length)bad='اختر بنداً واحداً على الأقل.';else if(r.length<10)bad='اكتب سبب التقييد بوضوح (10 أحرف على الأقل).';
+ if(bad){msg.innerHTML='<div class="cm-note" style="background:#fef2f2;color:#991b1b">'+bad+'</div>';return;}
+ api.freeze({m,d,cats,reason:r,hours:+$('fzH').value});dbxCmd.go('fz');};
+window.dbxFzLift=function(id){const r=prompt('سبب رفع التقييد (إلزامي):');if(!r)return;api.lift(id,r);dbxCmd.go('fz');};
+/* ---------- bank interface ---------- */
+const scr=document.createElement('main');scr.className='screen';scr.id='screen-bank';
+const after=$('screen-fin')||$('screen-pm');after.after(scr);
+const strip=document.querySelector('.role-strip');if(strip){const b=document.createElement('button');b.type='button';b.className='role-chip';b.setAttribute('onclick',"switchRole('bank', this)");b.textContent='🏦 المصرف';strip.appendChild(b);}
+const st=document.createElement('style');st.textContent=`#screen-bank .bk{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin-bottom:10px;font-size:12px}#screen-bank .bh{background:linear-gradient(135deg,#052e2b,#0f4c45);color:#fff;border-radius:18px;padding:14px;margin-bottom:10px}#screen-bank .bh small{display:block;color:#a7f3d0;font-size:10.5px;margin-top:4px;line-height:1.6}
+#screen-bank .bb{border:0;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;background:#047857;color:#fff;margin-top:6px}#screen-bank .bb:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
+#screen-bank .bt{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800}#screen-bank .bf{border-radius:10px;padding:8px;margin:6px 0;font-size:11.5px;background:#fef2f2;color:#991b1b;font-weight:700}#screen-bank .bo{border-radius:10px;padding:8px;margin:6px 0;font-size:11.5px;background:#ecfdf5;color:#065f46;font-weight:700}`;document.head.appendChild(st);
+function bank(){const x=api.data(),q=x.pay.filter(p=>p.st==='sent'||p.st==='blocked'||p.st==='paid').slice().reverse(),pend=x.pay.filter(p=>p.st==='sent').length,act=x.ord.filter(o=>o.st==='active');
+ scr.innerHTML=`<div class="bh"><b style="font-size:15px">🏦 واجهة المصرف — دوبسار</b><small>شاشة مسؤول الصرف في المصرف الحكومي. تظهر طلبات الصرف المعتمدة من مديري الدوائر، ويفحص النظام أوامر تقييد رئاسة الوزراء قبل التنفيذ. (محاكاة: بالواقع يُربط عبر قنوات وزارة المالية والبنك المركزي الرسمية).</small></div>
+ <div class="bk"><b>🔒 أوامر التقييد الفعّالة (${act.length})</b>${act.length?act.map(o=>`<div class="bf">${o.id} — ${esc(nm(o.m,o.d))}<br>البنود: ${o.cats.join('، ')} · ينتهي ${fmt(o.exp)}</div>`).join(''):'<div style="color:#64748b;margin-top:4px">لا توجد أوامر تقييد.</div>'}</div>
+ <div class="bk"><b>📥 طلبات الصرف (${pend} بانتظار التنفيذ)</b>${q.length?q.map(p=>{const o=p.st==='sent'?api.active(p.m,p.d,p.cat):null,tag=p.st==='paid'?['نُفّذ','#dcfce7','#166534']:p.st==='blocked'?['مرفوض: مقيّد','#fee2e2','#991b1b']:o?['مقيّد','#fee2e2','#991b1b']:['جاهز للتنفيذ','#fef3c7','#92400e'];
+  return `<div style="border-top:1px dashed #e2e8f0;padding:8px 0"><div style="display:flex;justify-content:space-between"><b>${p.id} — ${M(p.amt)} د.ع</b><span class="bt" style="background:${tag[1]};color:${tag[2]}">${tag[0]}</span></div>
+  <div style="color:#475569">${esc(nm(p.m,p.d))}<br>البند: ${esc(p.cat)} — ${esc(p.ds)}</div>
+  ${o?`<div class="bf">⛔ الحساب مقيّد بأمر رئاسة الوزراء ${o.id}<br>السبب: ${esc(o.reason)}<br>ينتهي: ${fmt(o.exp)}</div>`:''}${p.st==='blocked'?`<div class="bf">رُفض الصرف بأمر ${esc(p.ord)}. أُبلغت الدائرة ومركز القيادة.</div>`:''}${p.st==='paid'?'<div class="bo">✔ تم الصرف</div>':''}
+  ${p.st==='sent'?`<button class="bb" onclick="dbxBank('${p.id}')">${o?'محاولة التنفيذ (سيُرفض)':'تنفيذ الصرف'}</button>`:''}</div>`}).join(''):'<div style="color:#64748b;margin-top:4px">لا توجد طلبات.</div>'}</div>`+(window.dbxBkBank?window.dbxBkBank():'');}
+window.dbxBank=function(id){api.pay.bank(id);bank();};
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='bank')bank();return r;};
+setInterval(()=>{if(scr.classList.contains('active'))bank();},3000);
+}catch(e){console.error('addon33',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON34: bank-linked oversight (SIMULATED bank feed). Accounts per department -> income / spent / balance; detectors flag possible manipulation; the PM can restrict spending (purchases/maintenance/fuel) from the alert in one tap. */
+(function(){try{
+const $=id=>document.getElementById(id),PR=ministerialProfiles,F=window.dbxFz;if(!F)return;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY=864e5,NOW0=Date.now(),THR=1e7,CATS=F.CATS;
+const mm=n=>(Math.round(n/1e5)/10).toLocaleString('en-US')+' مليون';
+const nm=(m,d)=>PR[m].name.replace('وزارة ','')+' — '+PR[m].depts[d].name;
+const VEN=['شركة الرافدين للتوريد','مؤسسة دجلة التجارية','مقاولات النهر','شركة الفجر','مكتب السلام للخدمات','شركة بابل للمعدات','مؤسسة الفرات','شركة النخيل','مورّد الخليج','شركة الأمل','مؤسسة الشروق','شركة الأهوار'];
+const OCAT=['مشتريات','صيانة','وقود','رواتب','أخرى'];
+/* ---- deterministic seed of bank movements ---- */
+const SEEDED=[];(function(){PR.forEach((p,m)=>p.depts.forEach((dd,d)=>{let s=(m*37+d*11+7)*2654435761%2147483647||7;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ const t=[];let id=0;const T=(day,type,amt,cat,ven,ref)=>t.push({id:'S'+m+'-'+d+'-'+(++id),m,d,t:NOW0-day*DAY,type,amt:Math.round(amt/1e4)*1e4,cat,ven,ref});
+ for(let k=0;k<8;k++)T(58-k*7-Math.floor(r()*2),'in',3e6+r()*14e6,'إيراد خدمات','','SEED');
+ for(let k=0;k<14;k++){const c=OCAT[(k+m+d)%5];T(58-k*4,'out',1e6+r()*3e6,c,VEN[(k*5+m+d*3)%12],'SEED');}
+ SEEDED.push({m,d,start:2e8+r()*7e8,t});}));
+ const add=(m,d,fn)=>{const a=SEEDED.find(x=>x.m===m&&x.d===d);fn(a.t,(day,type,amt,cat,ven,ref)=>a.t.push({id:'X'+m+'-'+d+'-'+a.t.length,m,d,t:NOW0-day*DAY,type,amt,cat,ven,ref}));};
+ add(14,2,(t,T)=>{for(let k=0;k<3;k++)T(9-k*3,'out',25e6,'صيانة','شركة بابل للمعدات','SEED');});
+ add(9,1,(t,T)=>{for(let k=0;k<4;k++)T(5-k,'out',9.7e6,'مشتريات','شركة الفجر','SEED');});
+ add(15,0,(t,T)=>{T(2,'out',45e6,'وقود','مورّد الخليج',null);});
+ add(7,1,(t,T)=>{for(let i=t.length-1;i>=0;i--)if(t[i].type==='in'&&NOW0-t[i].t<17*DAY)t.splice(i,1);});
+ add(8,2,(t,T)=>{for(let k=0;k<6;k++)T(25-k*4,'out',4.5e6,'صيانة','مقاولات النهر','SEED');});})();
+const EXTK='dbx_bk',EX=()=>L(EXTK,{seq:0,tx:[]});
+const all=()=>{const x=EX().tx;return SEEDED.map(a=>({m:a.m,d:a.d,start:a.start,tx:a.t.concat(x.filter(q=>q.m===a.m&&q.d===a.d))}));};
+const acc=(m,d)=>all().find(a=>a.m===m&&a.d===d);
+const sums=a=>{const i=a.tx.filter(x=>x.type==='in').reduce((p,x)=>p+x.amt,0),o=a.tx.filter(x=>x.type==='out').reduce((p,x)=>p+x.amt,0);return{i,o,b:a.start+i-o};};
+function post(m,d,type,amt,cat,ven,ref){const x=EX();x.tx.push({id:'N'+(++x.seq),m,d,t:Date.now(),type,amt,cat,ven,ref});S(EXTK,{seq:x.seq,tx:x.tx.slice(-300)});}
+/* executed bank payments (Dubsar request -> bank) post a matched withdrawal */
+if(F.pay&&F.pay.bank){const ob=F.pay.bank;F.pay.bank=function(id){const x=F.data().pay.find(z=>z.id===id),r=ob.apply(this,arguments);if(r&&r.ok&&x)post(x.m,x.d,'out',x.amt,x.cat,x.ds,x.id);return r;};}
+/* ---- detectors ---- */
+function alerts(){const dis=L('dbx_bkdis',{}),out=[],ords=F.data().ord;
+ all().forEach(a=>{const o=a.tx.filter(x=>x.type==='out'),now=Date.now();
+  o.filter(x=>!x.ref&&now-x.t<30*DAY).forEach(x=>out.push({k:'un'+x.id,m:a.m,d:a.d,sev:3,ty:'سحب بلا طلب صرف',tx:`سحب ${mm(x.amt)} د.ع (${x.cat}) لـ«${x.ven}» بدون طلب صرف مقابل في دوبسار.`,cats:CATS.slice()}));
+  const sp={};o.filter(x=>x.cat==='مشتريات'&&x.amt>=THR*.9&&x.amt<THR&&now-x.t<10*DAY).forEach(x=>(sp[x.ven]=sp[x.ven]||[]).push(x));
+  Object.entries(sp).forEach(([v,l])=>{if(l.length>=3)out.push({k:'sp'+a.m+'-'+a.d+v,m:a.m,d:a.d,sev:3,ty:'تجزئة مشتريات تحت حد المناقصة',tx:`${l.length} دفعات متتالية (${mm(l.reduce((p,x)=>p+x.amt,0))} د.ع) لـ«${v}» كل واحدة أقل بقليل من ${mm(THR)} د.ع.`,cats:['مشتريات']});});
+  CATS.forEach(c=>{const l14=o.filter(x=>x.cat===c&&now-x.t<14*DAY).reduce((p,x)=>p+x.amt,0),pr=o.filter(x=>x.cat===c&&now-x.t>=14*DAY).reduce((p,x)=>p+x.amt,0)/((60-14)/14);if(l14>15e6&&l14>3*pr)out.push({k:'spk'+a.m+'-'+a.d+c,m:a.m,d:a.d,sev:2,ty:'قفزة غير طبيعية بالصرف',tx:`صرف «${c}» خلال 14 يوماً بلغ ${mm(l14)} د.ع، وهو أعلى بـ${(l14/Math.max(pr,1)).toFixed(1)} مرة من المعتاد.`,cats:[c]});});
+  const vc={};o.filter(x=>now-x.t<30*DAY&&x.ven).forEach(x=>(vc[x.ven]=vc[x.ven]||[]).push(x));Object.entries(vc).forEach(([v,l])=>{if(l.length>=5)out.push({k:'vc'+a.m+'-'+a.d+v,m:a.m,d:a.d,sev:2,ty:'تركّز التعاقد مع مورّد واحد',tx:`${l.length} دفعات خلال 30 يوماً (${mm(l.reduce((p,x)=>p+x.amt,0))} د.ع) لـ«${v}».`,cats:['مشتريات','صيانة']});});
+  const ins=a.tx.filter(x=>x.type==='in');if(ins.length&&now-Math.max.apply(null,ins.map(x=>x.t))>10*DAY)out.push({k:'gap'+a.m+'-'+a.d,m:a.m,d:a.d,sev:1,ty:'تأخر توريد الإيرادات',tx:`لا يوجد إيداع إيرادات منذ ${Math.floor((now-Math.max.apply(null,ins.map(x=>x.t)))/DAY)} يوماً.`,cats:CATS.slice()});});
+ out.forEach(x=>{x.dis=dis[x.k];x.fr=ords.find(o=>o.st==='active'&&o.m===x.m&&(o.d<0||o.d===x.d)&&x.cats.some(c=>o.cats.indexOf(c)>-1));});
+ return out.sort((p,q)=>q.sev-p.sev);}
+const sevT=s=>s>=3?['خطر','#fee2e2','#991b1b']:s===2?['متوسط','#fef3c7','#92400e']:['تنبيه','#e0f2fe','#075985'];
+/* ---- PM actions ---- */
+const BK=window.dbxBk={
+ freeze(i){const a=alerts().filter(x=>!x.dis&&!x.fr)[i];if(!a)return;F.freeze({m:a.m,d:a.d,cats:a.cats,reason:'تنبيه رقابي «'+a.ty+'»: '+a.tx,hours:72});rerender();},
+ ask(i){const a=alerts().filter(x=>!x.dis&&!x.fr)[i];if(!a)return;const dr=L('dbx_dir',[]),now=Date.now();dr.push({id:'D-'+(1000+dr.length+1),m:a.m,t:'استيضاح: '+a.ty,b:nm(a.m,a.d)+' — '+a.tx+' يُرجى الإيضاح والمستندات.',due:now+3*DAY,st:'new',hist:[[now,'صدر التوجيه من رئاسة الوزراء بناءً على تنبيه رقابي']]});S('dbx_dir',dr);rerender();},
+ dis(k){const r=prompt('سبب تجاهل التنبيه (إلزامي):');if(!r)return;const d=L('dbx_bkdis',{});d[k]=r;S('dbx_bkdis',d);rerender();},
+ open(m){BK.sel=BK.sel===m?-1:m;rerender();},sel:-1,
+ sim(m,d,w){if(w==='in')post(m,d,'in',5e6,'إيراد خدمات','','SEED');else post(m,d,'out',45e6,'وقود','مورّد الخليج',null);if(window.dbxBank)window.dbxBank('');rerender();},
+ pick(v){const[m,d]=v.split(':').map(Number);BK.bm=m;BK.bd=d;if(window.dbxBank)window.dbxBank('');}
+};
+BK.bm=0;BK.bd=0;
+function rerender(){try{if(window.dbxCmd&&$('dbxCmd')&&!$('dbxCmd').classList.contains('pm-off'))dbxCmd.go(window.dbxCmd._s||'bk');}catch(e){}try{fin()}catch(e){}}
+/* ---- PM view ---- */
+function aCard(a,i,pm){const t=sevT(a.sev);return `<div class="cm-d"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(a.ty)}</b><span class="cm-t" style="background:${t[1]};color:${t[2]}">${t[0]}</span></div><div style="color:#475569;margin:3px 0">${esc(nm(a.m,a.d))}</div><div>${esc(a.tx)}</div>
+ ${a.fr?`<div class="cm-note k" style="background:#ecfdf5;color:#065f46">🧊 الصرف مقيّد حالياً بأمر ${a.fr.id}.</div>`:a.dis?`<div class="cm-hist">تجاهل: ${esc(a.dis)}</div>`:pm?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="cm-b r" onclick="dbxBk.freeze(${i})">🧊 تجميد الصرف فوراً (72 ساعة)</button><button class="cm-b s" onclick="dbxBk.ask(${i})">استيضاح</button><button class="cm-b s" onclick="dbxBk.dis('${a.k}')">تجاهل بسبب</button></div>`:'<div class="cm-hist">القرار لرئيس الوزراء.</div>'}</div>`;}
+function table(){const R=PR.map((p,m)=>{let i=0,o=0,b=0;all().filter(a=>a.m===m).forEach(a=>{const s=sums(a);i+=s.i;o+=s.o;b+=s.b});return{m,i,o,b,n:alerts().filter(x=>x.m===m&&!x.dis).length};});
+ return `<div class="pmc"><h4>🏦 الحسابات المصرفية للوزارات (آخر 60 يوماً · أرقام محاكاة)</h4>${R.map(r=>`<div class="cm-row" style="cursor:pointer" onclick="dbxBk.open(${r.m})"><em>${esc(PR[r.m].name.replace('وزارة ',''))}${r.n?` <span class="cm-t" style="background:#fee2e2;color:#991b1b">${r.n}</span>`:''}</em><b style="min-width:150px;font-size:10.5px;text-align:right">عائد ${mm(r.i)} · صرف ${mm(r.o)} · متبقٍ ${mm(r.b)}</b></div>${BK.sel===r.m?all().filter(a=>a.m===r.m).map(a=>{const s=sums(a);return `<div class="cm-row" style="background:#f8fafc;padding-right:14px"><em>${esc(PR[a.m].depts[a.d].name)}</em><b style="min-width:150px;font-size:10.5px;text-align:right">عائد ${mm(s.i)} · صرف ${mm(s.o)} · متبقٍ ${mm(s.b)}</b></div>`}).join(''):''}`).join('')}</div>`;}
+window.dbxBkPM=function(){const al=alerts(),act=al.filter(x=>!x.dis&&!x.fr);const idx=x=>act.indexOf(x);
+ return `<div class="cm-note" style="margin:0 0 8px">⚠️ المصدر: <b>محاكي المصرف</b>. بالواقع تصل الحركات من المصارف عبر الربط الرسمي. التنبيه مؤشر وليس دليلاً، والقرار النهائي لجهات الرقابة والتحقيق. والتجميد هنا يشمل المشتريات والصيانة والوقود فقط.</div>
+ <div class="pmc"><h4>🚨 تنبيهات تلاعب محتمل (${act.length})</h4>${act.length?act.map((a,i)=>aCard(a,i,1)).join(''):'<div class="cm-note" style="background:#ecfdf5;color:#065f46">لا توجد تنبيهات مفتوحة.</div>'}</div>`+(al.filter(x=>x.fr).length?`<div class="pmc"><h4>🧊 تنبيهات صرفها مقيّد</h4>${al.filter(x=>x.fr).map(a=>aCard(a,0,0)).join('')}</div>`:'')+table();};
+window.dbxBkNat=function(){const act=alerts().filter(x=>!x.dis&&!x.fr),red=act.filter(x=>x.sev>=3).length;return `<div class="pmc" style="border-color:${red?'#fecaca':'#bbf7d0'}"><h4>🚨 التنبيهات المصرفية: ${act.length} مفتوحة${red?` (<span style="color:#dc2626">${red} خطر</span>)`:''}</h4>${act.slice(0,2).map(a=>`<div class="cm-row"><em>${esc(a.ty)}<br><small style="color:#64748b">${esc(nm(a.m,a.d))}</small></em></div>`).join('')}<button class="cm-b" style="margin-top:8px" onclick="dbxCmd.go('bk')">فتح الحسابات والتنبيهات</button></div>`;};
+/* ---- oversight screen (read-only) ---- */
+const sf=$('screen-fin');let box=null;
+function fin(){if(!sf)return;if(!box||!box.isConnected){box=document.createElement('section');box.className='clean-card';box.id='dbxBkFin';sf.insertBefore(box,sf.firstChild);}
+ const al=alerts().filter(x=>!x.dis);box.innerHTML=`<h3 style="margin:0 0 6px">💼 الرقابة المالية — الحسابات المصرفية</h3><div class="cm-note" style="margin:0 0 8px">للقراءة فقط. التنبيهات تُرفع لرئيس الوزراء الذي يملك قرار التقييد. المصدر محاكي مصرف.</div>${al.length?al.map(a=>aCard(a,0,0)).join(''):'<div class="cm-note" style="background:#ecfdf5;color:#065f46">لا توجد تنبيهات.</div>'}${table()}`;}
+/* ---- bank screen: accounts + simulated events ---- */
+window.dbxBkBank=function(){const m=BK.bm,d=BK.bd,a=acc(m,d),s=sums(a),tx=a.tx.slice().sort((p,q)=>q.t-p.t).slice(0,6);
+ return `<div class="bk"><b>📒 حسابات الدوائر</b><select style="width:100%;margin:6px 0;padding:8px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit" onchange="dbxBk.pick(this.value)">${PR.map((p,i)=>p.depts.map((dd,j)=>`<option value="${i}:${j}"${i===m&&j===d?' selected':''}>${esc(p.name.replace('وزارة ',''))} — ${esc(dd.name)}</option>`).join('')).join('')}</select>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center"><div style="background:#ecfdf5;border-radius:10px;padding:7px">عائد<br><b>${mm(s.i)}</b></div><div style="background:#fef2f2;border-radius:10px;padding:7px">صرف<br><b>${mm(s.o)}</b></div><div style="background:#eff6ff;border-radius:10px;padding:7px">متبقٍ<br><b>${mm(s.b)}</b></div></div>
+ ${tx.map(x=>`<div style="padding:5px 0;border-bottom:1px dashed #e2e8f0">${x.type==='in'?'⬆️':'⬇️'} ${mm(x.amt)} — ${esc(x.cat)}${x.ven?' · '+esc(x.ven):''} ${x.ref?'':'<span style="color:#dc2626;font-weight:800">(بلا طلب صرف)</span>'}<small style="color:#64748b;display:block">${new Date(x.t).toLocaleDateString('ar-IQ')}</small></div>`).join('')}
+ <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="bb" onclick="dbxBk.sim(${m},${d},'in')">محاكاة: إيداع إيرادات</button><button class="bb" style="background:#b91c1c" onclick="dbxBk.sim(${m},${d},'out')">محاكاة: سحب بدون طلب صرف</button></div></div>`;};
+if(window.dbxCmd){const g0=dbxCmd.go;dbxCmd.go=function(k){dbxCmd._s=k;return g0.apply(this,arguments)};}
+fin();setInterval(fin,5000);
+}catch(e){console.error('addon34',e)}})();
 </script>
 
 </body>
