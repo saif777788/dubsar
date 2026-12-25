@@ -4529,7 +4529,7 @@ function vRcpt(){const d=D.find(x=>x.id===cur);if(!d||!d.paid)return vList();
 function vNot(){const n=notices();setSheet('🔔 إشعارات الدوائر','ما يصلك من الدوائر: مطالبات جديدة وتذكير بالمواعيد وإشعارات التأخير والسداد.',
   (n.map(x=>`<div class="du-n${x.t>SEEN0?' u':''}" onclick="dbxDue.go('det','${x.d}')"><i>${x.ic}</i><div>${x.txt}<small>${dt(x.t)} ${tm(x.t)}</small></div></div>`).join('')||'<div style="text-align:center;color:#64748b;font-size:12px;padding:14px">لا توجد إشعارات.</div>')+
   `<button class="du-g" style="width:100%;border:0;border-radius:12px;padding:10px;font:inherit;font-weight:800;margin-top:8px;cursor:pointer" onclick="dbxDue.go('list')">← مستحقاتي</button>`);}
-window.dbxDue={open,go:(w,id)=>{v=w;if(id)cur=id;msg='';if(w==='not'){SEEN0=SEEN;SEEN=Date.now();S('dbx_due_seen',SEEN);refresh();}render();},flt:x=>{f=x;render();},pm:m=>{PM=m;render();},
+window.dbxDue={open,add:o=>{D.push(o);save();refresh();},all:()=>D,go:(w,id)=>{v=w;if(id)cur=id;msg='';if(w==='not'){SEEN0=SEEN;SEEN=Date.now();S('dbx_due_seen',SEEN);refresh();}render();},flt:x=>{f=x;render();},pm:m=>{PM=m;render();},
   top:()=>{BAL+=100000;S('dbx_due_bal',BAL);render();},
   pay:ids=>{const ds=ids.map(i=>D.find(x=>x.id===i)).filter(d=>d&&!d.paid),tot=ds.reduce((a,d)=>a+owed(d),0);
     if(PM==='wal'&&BAL<tot){msg='رصيد دوبسار غير كافٍ. اشحن الرصيد أو اختر طريقة دفع أخرى.';render();return;}
@@ -5585,6 +5585,173 @@ const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(thi
 const chips=document.querySelectorAll('.role-chip');if(chips[4])chips[4].textContent='👑 مركز القيادة';
 cm.classList.add('pm-off');minCard();setInterval(()=>{if(!cm.classList.contains('pm-off')&&sub!=='dir'){}},60000);
 }catch(e){console.error('addon29',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON30: Department Workbench — one employee interface; modules per ministry/department (24 ministries, 72 depts). Demo/simulation. */
+(function(){try{
+const $=id=>document.getElementById(id);
+const PR=ministerialProfiles,scr=$('screen-employee');if(!scr||!window.dbxDue)return;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=n=>Math.round(n).toLocaleString('en-US'),DAY=864e5;
+const dt=t=>new Date(t).toLocaleDateString('ar-IQ',{day:'numeric',month:'short'}),tm=t=>new Date(t).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'});
+/* ---- module definitions ---- */
+const PH={k:'ph',l:'هاتف المواطن (إلزامي)',t:'tel',req:1},NM={k:'nm',l:'اسم المواطن',t:'text',req:1};
+const MOD={
+ tx:{ic:'🎫',t:'المعاملات والحجوزات'},
+ bill:{ic:'💳',t:'الجباية والتسديد'},
+ case:{ic:'⚖️',t:'القضايا والجلسات',item:'دعوى',cit:1,f:[NM,PH,{k:'ty',l:'نوع الدعوى',t:'sel',o:['جنح','تحقيق','جنايات (عدا الجرائم الكبرى)','بداءة','مدنية','أحوال شخصية','تنفيذ']},{k:'pa',l:'الأطراف',t:'text'},{k:'ss',l:'موعد الجلسة',t:'date'}],st:['تسجيل الدعوى','تحديد الجلسة','انعقاد الجلسة','صدور القرار','التبليغ'],ap:3},
+ patient:{ic:'🏥',t:'ملف المريض والمواعيد',item:'ملف مريض',cit:1,f:[NM,PH,{k:'cp',l:'الشكوى',t:'text',req:1},{k:'cl',l:'العيادة',t:'sel',o:['الباطنية','الجراحة','الأطفال','النسائية','العظام','الطوارئ','المختبر والأشعة']}],st:['استقبال','فحص','علاج أو إحالة','خروج'],ap:-1},
+ issue:{ic:'📜',t:'إصدار الوثائق والمعاملات',item:'معاملة',cit:1,f:[NM,PH,{k:'dc',l:'نوع الوثيقة أو المعاملة',t:'text',req:1},{k:'nt',l:'ملاحظات',t:'text'}],st:['استلام','تدقيق المستندات','اعتماد المدير','إصدار','تسليم'],ap:2},
+ result:{ic:'🎓',t:'النتائج والاعتراضات والشؤون الدراسية',item:'طلب',cit:1,f:[NM,PH,{k:'ty',l:'نوع الطلب',t:'sel',o:['اعتراض على نتيجة','تصديق شهادة','نقل طالب','تسجيل/قبول','إعادة تدقيق']},{k:'nt',l:'تفاصيل',t:'text'}],st:['استلام الطلب','إعادة التدقيق','قرار اللجنة','إبلاغ المواطن'],ap:2},
+ permit:{ic:'🏭',t:'التراخيص والإجازات والتفتيش',item:'ترخيص',cit:1,f:[NM,PH,{k:'ty',l:'نوع الترخيص',t:'text',req:1},{k:'lc',l:'الموقع',t:'text'}],st:['استلام الطلب','كشف ميداني','اعتماد المدير','إصدار الإجازة'],ap:2},
+ benefit:{ic:'🤝',t:'المنافع والاستحقاقات',item:'استحقاق',cit:1,f:[NM,PH,{k:'ty',l:'نوع المنفعة',t:'text',req:1},{k:'am',l:'المبلغ (د.ع)',t:'num'}],st:['تقديم','بحث وتدقيق','اعتماد المدير','صرف'],ap:2},
+ complaint:{ic:'📣',t:'الشكاوى والبلاغات',item:'شكوى',cit:1,f:[NM,PH,{k:'tp',l:'موضوع الشكوى',t:'text',req:1},{k:'lc',l:'الموقع',t:'text'}],st:['استلام','إحالة للقسم','معالجة','إبلاغ المواطن','إغلاق'],ap:4},
+ project:{ic:'🏗️',t:'المشاريع والمتابعة',item:'مشروع',cit:0,f:[{k:'nm',l:'اسم المشروع',t:'text',req:1},{k:'co',l:'الكلفة التقديرية (د.ع)',t:'num',req:1},{k:'ex',l:'الجهة المنفذة',t:'text'}],st:['تخطيط','تنفيذ','استلام أولي','استلام نهائي','إغلاق'],ap:3}
+};
+/* every ministry (index) -> three departments -> modules (tx is always included) */
+const MAP=[
+ [['issue'],['bill','issue'],['complaint']],[['case'],['issue','bill'],['issue','case']],
+ [['patient'],['patient'],['patient','complaint']],[['result'],['result'],['issue']],
+ [['issue'],['issue'],['result']],[['benefit'],['issue'],['bill']],
+ [['benefit'],['benefit'],['benefit']],[['benefit'],['permit'],['permit','complaint']],
+ [['bill','complaint'],['permit'],['project']],[['permit'],['permit'],['permit']],
+ [['permit','complaint'],['project'],['permit']],[['complaint'],['bill','project'],['complaint']],
+ [['issue'],['issue'],['benefit']],[['issue'],['patient'],['benefit']],
+ [['bill'],['complaint'],['project']],[['issue'],['issue','bill'],['permit']],
+ [['bill','complaint'],['issue'],['permit']],[['permit'],['project'],['permit']],
+ [['benefit'],['permit'],['permit']],[['permit'],['permit'],['permit']],
+ [['complaint'],['permit'],['project']],[['project'],['project'],['project']],
+ [['benefit'],['benefit'],['issue']],[['issue'],['project'],['project']]];
+const KIND=[['bill','فاتورة'],['fine','غرامة'],['fee','رسم'],['tax','ضريبة']];
+const modsOf=(m,d)=>['tx'].concat((MAP[m]&&MAP[m][d])||['complaint']);
+/* ---- state ---- */
+let DB=L('dbx_wb',{seq:100,recs:[],bat:[]}),mi=0,di=0,mod='tx',mgr=false,msg='';
+const save=()=>S('dbx_wb',{seq:DB.seq,recs:DB.recs.slice(-600),bat:DB.bat.slice(-120)});
+const sty=document.createElement('style');sty.textContent=`
+#dbxEmpTabs{display:flex;gap:6px;margin:0 0 10px}#dbxEmpTabs button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 6px;font-family:inherit;font-weight:800;font-size:12px;color:#0f2a4a;cursor:pointer}#dbxEmpTabs button.on{background:#071120;color:#f6e29c;border-color:#071120}
+#screen-employee.wb-on>:not(#dbxEmpTabs):not(#dbxWB){display:none!important}#screen-employee:not(.wb-on) #dbxWB{display:none}
+#dbxWB .wh{background:linear-gradient(135deg,#071120,#16355f);color:#fff;border-radius:18px;padding:13px;margin-bottom:10px}
+#dbxWB .wh small{display:block;color:#cbd5e1;font-size:10.5px;line-height:1.6;margin-top:4px}
+#dbxWB select,#dbxWB input,#dbxWB textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font-family:inherit;font-size:12px;margin:3px 0 7px;background:#fff;color:#0f172a}
+#dbxWB .wh select{background:#fff}
+#dbxWB .wr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#dbxWB .wm{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}#dbxWB .wm button{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:11.5px;color:#0f2a4a;cursor:pointer}#dbxWB .wm button.on{background:#d4af37;border-color:#d4af37;color:#071120}
+#dbxWB .wk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}#dbxWB .wk div{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:8px;font-size:10.5px;color:#64748b}#dbxWB .wk b{display:block;font-size:17px;color:#071120}
+#dbxWB .wc{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:11px;margin-bottom:9px;font-size:12px}
+#dbxWB .wb{border:0;border-radius:10px;padding:8px 11px;font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer;background:#071120;color:#f6e29c}
+#dbxWB .wb.g{background:#dcfce7;color:#166534}#dbxWB .wb.r{background:#fee2e2;color:#991b1b}#dbxWB .wb.s{background:#e2e8f0;color:#0f2a4a}
+#dbxWB .wt{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800;background:#e2e8f0;color:#334155}
+#dbxWB .wn{font-size:10.5px;border-radius:10px;padding:7px 9px;margin:6px 0;background:#fffbeb;color:#92400e}#dbxWB .wn.e{background:#fef2f2;color:#991b1b}#dbxWB .wn.k{background:#ecfdf5;color:#065f46}
+#dbxWB .wp{display:flex;gap:3px;margin:7px 0}#dbxWB .wp i{flex:1;height:6px;border-radius:4px;background:#e2e8f0}#dbxWB .wp i.d{background:#059669}#dbxWB .wp i.c{background:#d4af37}
+#dbxWB .wh2{font-size:10.5px;color:#64748b;border-top:1px dashed #e2e8f0;margin-top:6px;padding-top:5px}`;
+document.head.appendChild(sty);
+const tabs=document.createElement('div');tabs.id='dbxEmpTabs';tabs.innerHTML='<button type="button" data-w="1" onclick="dbxWB.tab(1)">🏢 مساحة عمل الدائرة</button><button type="button" data-w="0" onclick="dbxWB.tab(0)">🎫 الشباك والدور</button>';
+const wb=document.createElement('div');wb.id='dbxWB';scr.insertBefore(wb,scr.firstChild);scr.insertBefore(tabs,scr.firstChild);
+const G=()=>L('dbx_wf',{tx:[]});
+const mine=(m)=>DB.recs.filter(r=>r.m===mi&&r.d===di&&r.mod===m);
+function head(){const mo=PR.map((p,i)=>`<option value="${i}"${i===mi?' selected':''}>${esc(p.name)}</option>`).join(''),de=PR[mi].depts.map((d,i)=>`<option value="${i}"${i===di?' selected':''}>${esc(d.name)}</option>`).join('');
+ return `<div class="wh"><b style="font-size:14px">مساحة عمل الدائرة</b>
+ <div class="wr"><div><select id="wbM" onchange="dbxWB.pick(+this.value,0)">${mo}</select></div><div><select id="wbD" onchange="dbxWB.pick(mi_,+this.value)">${de}</select></div></div>
+ <div class="wr"><div><select id="wbR" onchange="dbxWB.role(this.value==='m')"><option value="e"${mgr?'':' selected'}>الدور: موظف</option><option value="m"${mgr?' selected':''}>الدور: مدير الدائرة</option></select></div><div></div></div>
+ <small>🔒 بالنظام الحقيقي يُربط حساب الموظف بدائرة واحدة تعيّنها الإدارة ولا يختارها بنفسه. الاختيار هنا للعرض فقط. الاعتماد من صلاحية المدير دائماً.</small></div>`;}
+window.mi_=0;
+function kpis(){const k=['tx'].includes(mod)?null:null;const rs=DB.recs.filter(r=>r.m===mi&&r.d===di),op=rs.filter(r=>!r.done).length,dn=rs.filter(r=>r.done).length,aw=rs.filter(r=>!r.done&&MOD[r.mod].ap===r.s&&MOD[r.mod].ap>=0).length+DB.bat.filter(b=>b.m===mi&&b.d===di&&b.st==='pend').length;
+ return `<div class="wk"><div>مفتوحة<b>${op}</b></div><div>مكتملة<b>${dn}</b></div><div>بانتظار الاعتماد<b style="color:${aw?'#dc2626':'#059669'}">${aw}</b></div></div>`;}
+function modTabs(){return `<div class="wm">${modsOf(mi,di).map(x=>`<button type="button" class="${mod===x?'on':''}" onclick="dbxWB.mod('${x}')">${MOD[x].ic} ${MOD[x].t}</button>`).join('')}</div>`;}
+/* tx module */
+function vTx(){const tx=(G().tx||[]).filter(t=>t.m===mi&&t.d===di);
+ return `<div class="wc"><b>🎫 حجوزات المواطنين لهذه الدائرة</b><div class="wn">لفتح معاملة: من تبويب «الشباك والدور» ← بوابة الدخول (رمز الحجز + رمز الحضور من هاتف المواطن). لا تُنشأ معاملة لمن لا يملك هاتفاً.</div>${tx.length?tx.slice(-8).reverse().map(t=>`<div style="padding:6px 0;border-bottom:1px dashed #e2e8f0">${esc(t.id)} — ${esc(t.svc||'')} <span class="wt">${esc(t.st)}</span></div>`).join(''):'<div style="color:#64748b">لا توجد حجوزات مسجّلة لهذه الدائرة حالياً.</div>'}</div>`;}
+/* record modules */
+function stages(r){const d=MOD[r.mod];return `<div class="wp">${d.st.map((s,i)=>`<i class="${r.done||i<r.s?'d':i===r.s?'c':''}" title="${esc(s)}"></i>`).join('')}</div>`;}
+function vRec(){const d=MOD[mod],rs=mine(mod).slice().reverse();
+ const f=d.f.map(x=>x.t==='sel'?`<label>${x.l}<select id="wf_${x.k}">${x.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:`<label>${x.l}${x.req?' *':''}<input id="wf_${x.k}" type="${x.t==='num'?'number':x.t==='date'?'date':x.t==='tel'?'tel':'text'}" ${x.t==='tel'?'placeholder="07XXXXXXXXX"':''}></label>`).join('');
+ return `<div class="wc"><b>➕ ${d.item} جديد</b>${d.cit?'<div class="wn">🚫 لا تُسجَّل معاملة لمن لا يملك هاتفاً. يلزم رقم هاتف عراقي صحيح للمواطن. (للتجربة: 07801234567 هو هاتف المواطن التجريبي فتظهر معاملته في تطبيق المواطن.)</div>':''}${f}<button class="wb" onclick="dbxWB.add()">تسجيل</button></div>
+ ${rs.length?rs.map(r=>{const aprv=d.ap===r.s&&!r.done;return `<div class="wc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(r.id)} — ${esc(r.v.nm||'')}</b><span class="wt">${r.done?'مكتملة':esc(d.st[r.s])}</span></div>
+ <div style="color:#475569;margin-top:3px">${Object.entries(r.v).filter(([k])=>k!=='nm'&&r.v[k]).map(([k,v])=>`${esc(((d.f.find(x=>x.k===k)||{}).l)||k)}: ${esc(v)}`).join(' · ')}</div>${stages(r)}
+ ${r.done?'':`<div style="display:flex;gap:6px;flex-wrap:wrap">${aprv&&!mgr?'<span class="wn" style="margin:0">⏳ بانتظار اعتماد المدير</span>':`<button class="wb${aprv?' g':''}" onclick="dbxWB.adv('${r.id}')">${aprv?'✔ اعتماد المدير':'← المرحلة التالية'}</button>`}${r.s>0?`<button class="wb s" onclick="dbxWB.back('${r.id}')">↩ إرجاع</button>`:''}<button class="wb r" onclick="dbxWB.rej('${r.id}')">رفض</button></div>`}
+ <div class="wh2">${r.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد سجلات بعد.</div>'}`;}
+/* bill module */
+const dep=()=>PR[mi].depts[di].name;
+function vBill(){const bs=DB.bat.filter(b=>b.m===mi&&b.d===di).slice().reverse(),all=window.dbxDue.all();
+ const kopt=KIND.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+ return `<div class="wc"><b>📤 رفع دفعة جباية</b><div class="wn">الدفعة لا تظهر للمواطنين قبل <b>اعتماد مدير الدائرة</b>، ولا تُعدَّل بعد الاعتماد (التصحيح بقيد معاكس). التسديد الفعلي يمر بالقنوات الرسمية للدولة، ودوبسار لا يستلم الأموال.</div>
+ <label>العنوان<input id="wb_t" value="فاتورة ${esc(PR[mi].name.replace('وزارة ',''))} — الشهر الحالي"></label>
+ <div class="wr"><label>النوع<select id="wb_k">${kopt}</select></label><label>عدد المشتركين (5–60)<input id="wb_n" type="number" value="12" min="5" max="60"></label><label>متوسط المبلغ (د.ع)<input id="wb_a" type="number" value="35000"></label><label>تاريخ الاستحقاق<input id="wb_d" type="date" value="${new Date(Date.now()+20*DAY).toISOString().slice(0,10)}"></label></div>
+ <label style="display:flex;gap:6px;align-items:center;font-size:11px"><input id="wb_c" type="checkbox" checked style="width:auto;margin:0">ضمّ مشترك المواطن التجريبي (4471-203)</label>
+ <button class="wb" style="margin-top:6px" onclick="dbxWB.upload()">رفع الدفعة (محاكاة ملف)</button></div>
+ ${bs.length?bs.map(b=>{const ids=(b.ids||[]),it=ids.map(i=>all.find(x=>x.id===i)).filter(Boolean),pd=it.filter(x=>x.paid).length,tot=b.items.reduce((a,x)=>a+x.am,0);
+ return `<div class="wc"><div style="display:flex;justify-content:space-between"><b>${esc(b.id)} — ${esc(b.t)}</b><span class="wt" style="background:${b.st==='ok'?'#dcfce7':b.st==='pend'?'#fef3c7':'#fee2e2'}">${b.st==='ok'?'معتمدة':b.st==='pend'?'بانتظار الاعتماد':'ملغاة/مرفوضة'}</span></div>
+ <div style="margin:4px 0">${b.items.length} مشترك · المجموع <b>${M(tot)}</b> د.ع · المتوسط ${M(tot/b.items.length)}</div>${b.warn?`<div class="wn e">⚠️ ${esc(b.warn)}</div>`:''}
+ ${b.st==='ok'?`<div class="wn k">سُدّد ${pd} من ${it.length} · المحصّل ${M(it.filter(x=>x.paid).reduce((a,x)=>a+x.paid.total,0))} د.ع</div>`:''}
+ ${b.st==='pend'?(mgr?`<div style="display:flex;gap:6px"><button class="wb g" onclick="dbxWB.appr('${b.id}')">✔ اعتماد ونشر للمواطنين</button><button class="wb r" onclick="dbxWB.brej('${b.id}')">رفض مع سبب</button></div>`:`<div style="display:flex;gap:6px;align-items:center"><span class="wn" style="margin:0">⏳ بانتظار المدير</span><button class="wb s" onclick="dbxWB.brej('${b.id}')">سحب الدفعة</button></div>`):''}
+ <div class="wh2">${b.h.map(h=>'• '+dt(h[0])+' '+tm(h[0])+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد دفعات بعد.</div>'}`;}
+function render(){const m=modsOf(mi,di);if(m.indexOf(mod)<0)mod=m[0];window.mi_=mi;
+ wb.innerHTML=head()+kpis()+modTabs()+(msg?`<div class="wn k">${msg}</div>`:'')+(mod==='tx'?vTx():mod==='bill'?vBill():vRec());msg='';}
+const LOG=(o,t)=>o.h.push([Date.now(),t]);
+window.dbxWB={
+ tab(on){scr.classList.toggle('wb-on',!!on);tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',(+b.dataset.w)===(on?1:0)));if(on)render();},
+ pick(m,d){mi=m;di=d;mod='tx';render();},mod(x){mod=x;render();},role(m){mgr=m;render();},
+ add(){const d=MOD[mod],v={};let bad='';d.f.forEach(x=>{const e=$('wf_'+x.k);v[x.k]=e?e.value.trim():'';if(x.req&&!v[x.k])bad='أكمل الحقول الإلزامية (*).'});
+  if(d.cit){if(!/^07\d{9}$/.test((v.ph||'').replace(/\s/g,'')))bad='رقم الهاتف غير صحيح: لا تُسجَّل معاملة بلا هاتف موثّق للمواطن.';else v.ph=v.ph.replace(/\s/g,'');}
+  if(bad){msg='';render();wb.insertAdjacentHTML('afterbegin','<div class="wn e">'+bad+'</div>');return;}
+  const r={id:'R-'+(++DB.seq),m:mi,d:di,mod,v,s:0,done:0,h:[],sn:d.st,mt:d.t,mn:PR[mi].name,dn:PR[mi].depts[di].name,cit:d.cit?1:0,ap:d.ap};LOG(r,'سُجّل '+d.item+' — '+d.st[0]);DB.recs.push(r);save();msg='✔ سُجّل '+r.id;render();},
+ adv(id){const r=DB.recs.find(x=>x.id===id),d=MOD[r.mod];if(d.ap===r.s&&!mgr){msg='';render();return;}
+  const was=r.s;r.s++;if(r.s>=d.st.length){r.s=d.st.length-1;r.done=1;LOG(r,(d.ap===was?'اعتمد المدير و':'')+'اكتملت المعاملة')}else LOG(r,(d.ap===was?'اعتمد المدير — ':'')+'انتقلت إلى: '+d.st[r.s]);save();render();},
+ back(id){const r=DB.recs.find(x=>x.id===id),t=prompt('سبب الإرجاع (إلزامي):');if(!t)return;r.s=Math.max(0,r.s-1);LOG(r,'أُعيدت إلى '+MOD[r.mod].st[r.s]+' — السبب: '+t);save();render();},
+ rej(id){const r=DB.recs.find(x=>x.id===id),t=prompt('سبب الرفض (إلزامي):');if(!t)return;r.done=1;r.rej=1;LOG(r,'رُفضت — السبب: '+t);save();render();},
+ upload(){const g=i=>$(i).value,n=Math.min(60,Math.max(5,+g('wb_n')||0)),av=+g('wb_a'),due=g('wb_d'),t=g('wb_t').trim();
+  if(!t||!(av>0)||!due||new Date(due).getTime()<Date.now()-DAY){msg='';render();wb.insertAdjacentHTML('afterbegin','<div class="wn e">أكمل العنوان والمبلغ وتاريخ استحقاق غير سابق.</div>');return;}
+  const id='B-'+(++DB.seq),items=[];let s=DB.seq*7919;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  for(let i=0;i<n;i++){const am=Math.max(1000,Math.round(av*(.65+rnd()*.7)/500)*500);items.push({ref:'مشترك '+(1000+Math.floor(rnd()*8999))+'-'+(100+i),am,mine:0});}
+  if(g('wb_c')&&$('wb_c').checked)items[0]={ref:'مشترك 4471-203',am:items[0].am,mine:1};
+  const prev=DB.bat.filter(b=>b.m===mi&&b.d===di&&b.st==='ok').slice(-1)[0],tot=items.reduce((a,x)=>a+x.am,0),avg=tot/items.length;
+  let warn='';if(prev){const pa=prev.items.reduce((a,x)=>a+x.am,0)/prev.items.length,df=(avg-pa)/pa*100;if(Math.abs(df)>30)warn=`متوسط الدفعة يختلف ${df>0?'+':''}${df.toFixed(0)}% عن الدفعة المعتمدة السابقة. يلزم تدقيق المدير.`;}
+  const b={id,m:mi,d:di,t,k:g('wb_k'),due:new Date(due).getTime(),items,st:'pend',warn,h:[]};LOG(b,'رفع الموظف الدفعة ('+n+' مشترك) بانتظار الاعتماد');DB.bat.push(b);save();msg='✔ رُفعت الدفعة '+id+' وهي بانتظار اعتماد المدير. لا تظهر للمواطنين الآن.';render();},
+ appr(id){if(!mgr)return;const b=DB.bat.find(x=>x.id===id);if(!b||b.st!=='pend')return;b.ids=[];
+  b.items.forEach((x,i)=>{const did='D-'+b.id+'-'+(i+1);b.ids.push(did);window.dbxDue.add({id:did,mine:!!x.mine,mi:PR[b.m].name,dept:PR[b.m].depts[b.d].name,kind:b.k,title:b.t,ref:x.ref,amount:x.am,issued:Date.now(),due:b.due,desc:'دفعة جباية معتمدة '+b.id,by:'دفعة '+b.id,t0:Date.now()});});
+  b.st='ok';LOG(b,'اعتمد المدير الدفعة ونُشرت للمواطنين (لا تُعدَّل بعد الآن)');save();msg='✔ اعتُمدت الدفعة. وصل المواطن التجريبي إشعار بمستحقاتي.';render();},
+ brej(id){const b=DB.bat.find(x=>x.id===id);if(!b||b.st!=='pend')return;const t=prompt(mgr?'سبب رفض الدفعة (إلزامي):':'سبب سحب الدفعة (إلزامي):');if(!t)return;b.st='x';LOG(b,(mgr?'رفض المدير الدفعة':'سحب الموظف الدفعة')+' — '+t);save();render();}
+};
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='employee'){render();}return r;};
+if(typeof refreshEmp==='undefined'){}
+dbxWB.tab(1);
+}catch(e){console.error('addon30',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON31: citizen sees department-workbench records (matched by phone) + stage notifications. Demo: same phone/browser. */
+(function(){try{
+const $=id=>document.getElementById(id),scr=$('screen-citizen');if(!scr)return;
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dg=s=>String(s||'').replace(/\D/g,'');
+const myPh=()=>{const p=L('dbx_phone',{ok:true,num:'0780 123 4567'});return dg(p&&p.num?p.num:'07801234567')};
+const mineR=()=>(L('dbx_wb',{recs:[]}).recs||[]).filter(r=>r.cit&&dg(r.v&&r.v.ph)===myPh());
+const SEEN='dbx_wb_seen';
+const st=document.createElement('style');st.textContent=`#dbxWBc .rc{border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin:8px 0;background:#fff;font-size:12px}#dbxWBc .rp{display:flex;gap:3px;margin:7px 0}#dbxWBc .rp i{flex:1;height:6px;border-radius:4px;background:#e2e8f0}#dbxWBc .rp i.d{background:#059669}#dbxWBc .rp i.c{background:#d4af37}#dbxWBc .rt{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:800}#dbxWBc .rh{font-size:10.5px;color:#64748b;margin-top:5px;border-top:1px dashed #e2e8f0;padding-top:5px}
+#dbxWBt{position:fixed;top:12px;left:50%;transform:translate(-50%,-150%);z-index:9995;max-width:400px;width:calc(100% - 24px);background:#071120;color:#fff;border:1px solid #d4af37;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.7;box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .45s;cursor:pointer}#dbxWBt.on{transform:translate(-50%,0)}`;document.head.appendChild(st);
+let box=null;
+function ensure(){const ap=$('dbxAppsCard');if(!ap)return null;if(box&&box.isConnected)return box;box=document.createElement('div');box.id='dbxWBc';const g=$('dbxGwCard');if(g)g.after(box);else ap.insertBefore(box,ap.firstChild);return box;}
+function render(){const b=ensure();if(!b)return;const rs=mineR().slice().reverse();
+ b.innerHTML=`<div style="font-weight:900;font-size:13px;margin:12px 0 4px">📑 معاملاتي في الدوائر الأخرى <small style="color:#64748b">(${rs.length})</small></div>`+(rs.length?rs.map(r=>{const sn=r.sn||['استلام','معالجة','إنجاز'],fin=r.done&&!r.rej;
+  const tag=r.rej?['مرفوضة','#fee2e2','#991b1b']:r.done?['مكتملة','#dcfce7','#166534']:[sn[r.s]||'قيد المعالجة','#fef3c7','#92400e'];
+  return `<div class="rc"><div style="display:flex;justify-content:space-between;gap:6px"><b>${esc(r.id)} — ${esc(r.mt||'معاملة')}</b><span class="rt" style="background:${tag[1]};color:${tag[2]}">${esc(tag[0])}</span></div>
+  <div style="color:#475569;margin-top:2px">${esc(r.mn||'')} · ${esc(r.dn||'')}</div><div class="rp">${sn.map((s,i)=>`<i class="${r.done&&!r.rej||i<r.s?'d':i===r.s&&!r.done?'c':''}"></i>`).join('')}</div>
+  ${fin?'<div style="background:#ecfdf5;color:#065f46;border-radius:10px;padding:6px 8px;font-weight:800">✔ معاملتك جاهزة، راجع الدائرة للاستلام وبحوزتك الهوية.</div>':''}
+  <div class="rh">${(r.h||[]).slice(-3).map(h=>'• '+new Date(h[0]).toLocaleString('ar-IQ')+' — '+esc(h[1])).join('<br>')}</div></div>`}).join(''):'<div style="font-size:11.5px;color:#64748b;padding:6px 0">لا توجد معاملات مسجّلة برقم هاتفك في الدوائر.</div>');}
+function toast(t){let e=$('dbxWBt');if(!e){e=document.createElement('div');e.id='dbxWBt';e.onclick=()=>e.classList.remove('on');document.body.appendChild(e);}e.innerHTML='🔔 '+t;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),7000);}
+function poll(){const rs=mineR(),sn=L(SEEN,null);
+ if(sn===null){const m={};rs.forEach(r=>m[r.id]=(r.h||[]).length);S(SEEN,m);render();return;}
+ const act=scr.classList.contains('active');let ch=0,last='';
+ rs.forEach(r=>{const n=(r.h||[]).length;if(sn[r.id]==null){sn[r.id]=0;}if(n>sn[r.id]){if(act){last=r.id+': '+r.h[n-1][1];sn[r.id]=n;ch++;}}});
+ if(ch){S(SEEN,sn);toast(last);}
+ render();}
+setInterval(poll,1500);window.addEventListener('storage',poll);
+const sr=window.switchRole;window.switchRole=function(role){const r=sr.apply(this,arguments);if(role==='citizen')setTimeout(poll,200);return r;};
+setTimeout(poll,800);
+}catch(e){console.error('addon31',e)}})();
 </script>
 
 </body>
