@@ -5635,7 +5635,7 @@ const MAP=[
  [['complaint'],['permit'],['project']],[['project'],['project'],['project']],
  [['benefit'],['benefit'],['issue']],[['issue'],['project'],['project']]];
 const KIND=[['bill','فاتورة'],['fine','غرامة'],['fee','رسم'],['tax','ضريبة']];
-const modsOf=(m,d)=>['tx','xr','proc','fin','look'].concat((MAP[m]&&MAP[m][d])||['complaint']);
+const modsOf=(m,d)=>['tx','proc','fin','look'].concat((MAP[m]&&MAP[m][d])||['complaint']);
 /* ---- state ---- */
 let DB=L('dbx_wb',{seq:100,recs:[],bat:[]}),mi=0,di=0,mod='tx',mgr=false,msg='';
 const save=()=>S('dbx_wb',{seq:DB.seq,recs:DB.recs.slice(-600),bat:DB.bat.slice(-120)});
@@ -6492,6 +6492,7 @@ A.go=function(){const m=window.mi_,d=window.di_,mg=window.dbxWBapi.mgr();const t
 A.err=function(t){const w=$('dbxWB');w.querySelectorAll('.wn.e[data-v]').forEach(z=>z.remove());w.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">'+t+'</div>');try{window.scrollTo({top:0})}catch(x){}};
 A.ui=function(id,w,k){let a='';const pm={1:'نص الإيضاح:',2:'سبب الإلغاء:',3:'نص الرد (المعلومة أو مضمون الكتاب/الوثيقة):',4:'ما الإيضاح المطلوب؟',5:'سبب الرفض (إلزامي):',6:'لماذا يلزم حضور المواطن؟'}[k];
  if(pm){a=prompt(pm);if(!a||a.trim().length<4)return;}A.act(id,w,a);dbxWB.mod('xr');};
+window.dbxXRx={card,ST,late,code,nm,fmt,OPEN,D,TY,PR,esc};
 /* performance for the PM */
 window.dbxXRPerf=function(){const x=D().req,op=x.filter(r=>OPEN.indexOf(r.st)>-1),lt=op.filter(late),by={};lt.forEach(r=>{const k=nm(r.t.m,r.t.d);by[k]=(by[k]||0)+1;});const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4);
  const done=x.filter(r=>r.reply&&r.reply.n&&r.sentAt),av=done.length?done.reduce((a,r)=>a+(r.reply.n-r.sentAt),0)/done.length/H:0;
@@ -6499,6 +6500,48 @@ window.dbxXRPerf=function(){const x=D().req,op=x.filter(r=>OPEN.indexOf(r.st)>-1
 /* citizen sees correspondence lines */
 window.dbxXRCit=function(rid){return D().req.filter(r=>r.ref===rid&&r.st!=='cancel').map(r=>{const s=ST[r.st];return `<div style="background:#f8fafc;border-radius:10px;padding:6px 8px;margin-top:6px;font-size:11px">📨 استعلام من «${esc(nm(r.t.m,r.t.d))}» — <b style="color:${s[2]}">${r.st==='wait'?'قيد الإرسال':r.st==='sent'||r.st==='proc'?'بانتظار الرد':r.st==='pend2'?'قيد الاعتماد':s[0]}</b>${r.visit?`<br><b style="color:#b45309">⚠️ يتطلب حضورك: ${esc(r.visit)}</b>`:''}${r.reply&&r.reply.doc&&r.st!=='pend2'?`<br>📎 ${esc(r.reply.doc)} · رمز التحقق ${code(r)}`:''}</div>`}).join('');};
 }catch(e){console.error('addon39',e)}})();
+</script>
+
+<script>
+/* DUBSAR-ADDON42: inter-department correspondence lives in the "Window & Queue" tab, with a dedicated Answers box. DEMO. */
+(function(){try{
+const X=window.dbxXRx,A=window.dbxXR,API=window.dbxWBapi,scr=document.getElementById('screen-employee');if(!X||!A||!API||!scr||!window.dbxWB)return;
+const $=id=>document.getElementById(id),esc=X.esc;let sub='in';
+const css=document.createElement('style');css.textContent='#dbxXRW{display:none}#screen-employee:not(.wb-on) #dbxXRW{display:block;margin:0 0 12px}#dbxXRW .xq{display:flex;gap:6px;margin:8px 0}#dbxXRW .xq button{flex:1;border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:8px 4px;font:800 11.5px inherit;font-family:inherit;color:#0f2a4a}#dbxXRW .xq button.on{background:#0f2a4a;color:#fff;border-color:#0f2a4a}#dbxXRW textarea{width:100%;box-sizing:border-box;min-height:64px;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font-family:inherit;font-size:12px;margin-top:6px}#dbxXRW .ans{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:8px;margin-top:8px}#dbxXRW .ans b.h{font-size:12px;color:#065f46}';document.head.appendChild(css);
+const box=document.createElement('div');box.id='dbxXRW';box.className='dbx-wbwrap';const tabs=$('dbxEmpTabs');tabs.parentNode.insertBefore(box,tabs.nextSibling);
+/* reuse workbench styles: classes wc wn wk wb wr are scoped to #dbxWB, so mirror them */
+const wbcss=[...document.querySelectorAll('style')].map(s=>s.textContent).join('').match(/#dbxWB [^{}]+\{[^{}]*\}/g)||[];const mc=document.createElement('style');mc.textContent=wbcss.map(r=>r.replace(/#dbxWB /g,'#dbxXRW ')).join('\n');document.head.appendChild(mc);
+const st=()=>({mi:window.mi_||0,di:window.di_||0,mg:API.mgr()});
+function head(){const s=st(),PR=X.PR;const mo=PR.map((p,i)=>`<option value="${i}"${i===s.mi?' selected':''}>${esc(p.name)}</option>`).join(''),de=PR[s.mi].depts.map((d,i)=>`<option value="${i}"${i===s.di?' selected':''}>${esc(d.name)}</option>`).join('');
+ return `<div class="wh"><b style="font-size:14px">📨 المخاطبات بين الدوائر</b><div class="wr"><div><select onchange="dbxXRW.pick(+this.value,0)">${mo}</select></div><div><select onchange="dbxXRW.pick(window.mi_,+this.value)">${de}</select></div></div><div class="wr"><div><select onchange="dbxXRW.role(this.value==='m')"><option value="e"${s.mg?'':' selected'}>الدور: موظف</option><option value="m"${s.mg?' selected':''}>الدور: مدير الدائرة</option></select></div><div></div></div><small>🔒 بالنظام الحقيقي يُربط الموظف بدائرته تلقائياً. الاختيار هنا للعرض.</small></div>`;}
+function answerBox(r,mg){const id=r.id;
+ if(r.st==='sent'||r.st==='proc')return `<div class="ans"><b class="h">✍️ الإجابة على هذا الطلب</b>${r.st==='sent'?`<div style="margin-top:6px"><button class="wb" onclick="dbxXRW.act('${id}','take')">استلام ودراسة أولاً</button></div>`:''}<textarea id="xa_${id}" placeholder="اكتب الإجابة: المعلومة، أو مضمون الكتاب/الوثيقة المطلوبة، أو سبب الطلب إن كنت ترفض أو تطلب إيضاحاً"></textarea>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="wb g" onclick="dbxXRW.ans('${id}','reply')">إرسال الإجابة</button><button class="wb s" onclick="dbxXRW.ans('${id}','info')">طلب إيضاح</button><button class="wb r" onclick="dbxXRW.ans('${id}','rej')">رفض بسبب</button><button class="wb" style="background:#b45309" onclick="dbxXRW.ans('${id}','visit')">يتطلب حضور المواطن</button></div><small style="color:#64748b;display:block;margin-top:4px">الكتاب الرسمي والوثيقة تحتاج اعتماد مدير الدائرة قبل أن تصل المرسِلة.</small></div>`;
+ if(r.st==='pend2')return `<div class="ans"><b class="h">✍️ الإجابة المُعدّة بانتظار الاعتماد</b><div style="margin-top:4px">${esc(r.reply.tx)}</div>${mg?`<div style="margin-top:6px"><button class="wb g" onclick="dbxXRW.act('${id}','apprR')">اعتماد الإجابة وإرسالها</button></div>`:'<div class="wn">⏳ بانتظار مدير الدائرة.</div>'}</div>`;
+ return '';}
+function inView(s){const x=X.D(),inn=x.req.filter(r=>r.t.m===s.mi&&r.t.d===s.di&&r.st!=='wait'&&r.st!=='cancel').slice().reverse();const need=inn.filter(r=>['sent','proc','pend2'].indexOf(r.st)>-1),other=inn.filter(r=>need.indexOf(r)<0);
+ return `<div class="wc"><b>📥 تحتاج إجابة (${need.length})</b></div>${need.length?need.map(r=>cardIn(r,s)).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد طلبات بانتظار إجابتك.</div>'}
+ <div class="wc"><b>🗂️ طلبات أُجيب عليها أو أُغلقت (${other.length})</b></div>${other.length?other.map(r=>X.card(r,s.mi,s.di,s.mg,0)).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا يوجد.</div>'}`;}
+function cardIn(r,s){const c=X.card(r,s.mi,s.di,s.mg,0);/* replace the old action row with the answers box */return c.replace(/<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">[\s\S]*?<\/div>\s*<div class="wh2">/,answerBox(r,s.mg)+'<div class="wh2">');}
+function outView(s){const x=X.D(),out=x.req.filter(r=>r.f.m===s.mi&&r.f.d===s.di).slice().reverse(),recs=API.recs().filter(r=>r.m===s.mi&&r.d===s.di&&r.cit&&!r.done);
+ const ms='<option value="">اختر وزارة…</option>'+X.PR.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ return `<div class="wc"><b>📨 مخاطبة دائرة أخرى بدل إرسال المواطن</b><div class="wn">اطلب كتاباً أو وثيقة أو معلومة من أي دائرة. المواطن لا يتنقّل ويتابع من تطبيقه. المهلة 72 ساعة. بين وزارتين تحتاج اعتماد المدير.</div>
+ <label>معاملة المواطن *<select id="xr_r"><option value="">— اختر —</option>${recs.map(r=>`<option value="${r.id}">${r.id} — ${esc(r.v.nm||'')} (${esc(r.mt||'')})</option>`).join('')}</select></label>
+ <div class="wr"><label>الوزارة المطلوب منها *<select id="xr_m" onchange="dbxXR.deps()">${ms}</select></label><label>الدائرة *<select id="xr_d"><option value="">—</option></select></label></div>
+ <label>نوع المطلوب<select id="xr_t">${X.TY.map(t=>`<option>${t}</option>`).join('')}</select></label><label>المطلوب بالتفصيل *<input id="xr_x" placeholder="مثال: كتاب يثبت عدم وجود قيود على المواطن"></label><button class="wb" onclick="dbxXR.go()">إرسال المخاطبة</button></div>
+ <div class="wc"><b>📤 الصادرة من هذه الدائرة (${out.length})</b></div>${out.length?out.map(r=>X.card(r,s.mi,s.di,s.mg,1)).join(''):'<div class="wn" style="background:#f1f5f9;color:#475569">لا توجد مخاطبات صادرة.</div>'}`;}
+function render(){const s=st(),x=X.D(),inn=x.req.filter(r=>r.t.m===s.mi&&r.t.d===s.di&&['sent','proc','pend2'].indexOf(r.st)>-1).length;
+ box.innerHTML=head()+`<div class="wk"><div>تحتاج إجابة<b style="color:${inn?'#dc2626':'#059669'}">${inn}</b></div><div>متأخرة<b>${x.req.filter(r=>r.t.m===s.mi&&r.t.d===s.di&&X.late(r)).length}</b></div><div>صادرة مفتوحة<b>${x.req.filter(r=>r.f.m===s.mi&&r.f.d===s.di&&X.OPEN.concat(['wait','replied']).indexOf(r.st)>-1).length}</b></div></div><div class="xq"><button class="${sub==='in'?'on':''}" onclick="dbxXRW.sub('in')">✍️ الواردة والإجابات${inn?' ('+inn+')':''}</button><button class="${sub==='out'?'on':''}" onclick="dbxXRW.sub('out')">📤 مخاطبة جديدة والصادرة</button></div>`+(sub==='in'?inView(s):outView(s));}
+function err(t){box.querySelectorAll('.wn.e[data-v]').forEach(z=>z.remove());box.insertAdjacentHTML('afterbegin','<div class="wn e" data-v="1">'+t+'</div>');try{window.scrollTo({top:0})}catch(e){}}
+window.dbxXRW={render,sub(k){sub=k;render();},pick(m,d){window.dbxWB.pick(m,d);render();},role(b){window.dbxWB.role(b);render();},
+ act(id,w){A.act(id,w,'');render();},
+ ans(id,w){const t=($('xa_'+id)||{}).value||'';if(t.trim().length<4)return err('اكتب نصاً واضحاً في خانة الإجابة (4 أحرف على الأقل).');A.act(id,w,t.trim());render();}};
+A.go=function(){const s=st();const tm=$('xr_m').value,td=$('xr_d').value;if(tm===''||td==='')return err('اختر الوزارة والدائرة المطلوب منها.');const e=A.send([s.mi,s.di],[+tm,+td],$('xr_t').value,$('xr_x').value,$('xr_r').value,s.mg);if(e)return err(e);render();};
+A.ui=function(id,w,k){let a='';const pm={1:'نص الإيضاح:',2:'سبب الإلغاء:'}[k];if(pm){a=prompt(pm);if(!a||a.trim().length<4)return;}A.act(id,w,a);render();};
+const t0=window.dbxWB.tab;window.dbxWB.tab=function(on){t0.apply(this,arguments);if(!on)render();};
+setInterval(()=>{if(scr.classList.contains('wb-on')||!scr.classList.contains('active'))return;const f=document.activeElement;if(f&&box.contains(f)&&/INPUT|TEXTAREA|SELECT/.test(f.tagName))return;render();},3000);
+render();
+}catch(e){console.error('addon42',e)}})();
 </script>
 
 </body>
